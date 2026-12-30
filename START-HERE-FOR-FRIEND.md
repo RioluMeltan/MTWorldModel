@@ -13,7 +13,7 @@ The original user prompt is in `project/inputs/ORIGINAL-PROMPT.txt`. It mentions
 
 ## What the human teammate needs to do
 
-- Use the new GitHub repository https://github.com/RioluMeltan/MTWorldModel for `project/`. The ZIP contains files, not Git history. Clone the remote for collaboration and treat this package as a readable snapshot.
+- Use the new GitHub repository https://github.com/RioluMeltan/MTWorldModel for `project/`. An unauthenticated Git read of `main` passed on 30 December 2026. The ZIP contains files, not Git history; clone the remote for collaboration and treat this package as a readable snapshot.
 - The seat prompts already point to the new repository; send them to the assigned teammates.
 - Register through the [official Cyberport page](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/) immediately. Confirmation and an application ID can take three working days; the listed entry deadline is **3 January 2027**. Keep personal and application details out of Git.
 - Decide which human/model operates which seat. The package's default allocation is Rho (coordination/proposal), Videx (learner UI), Khepra (engine and evaluation), and the user as lead.
