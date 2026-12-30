@@ -36,7 +36,7 @@ Lead registration R-00 stays actionable across engineering stages until complete
 
 | ID | Rung | Owner | Deps | Acceptance evidence | Est | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| R-10 | PPT proposal | I | R-04, R-08 | PPT/PPTX in Chinese or English covers project/team, pain point and learner, agent architecture/tool flow, novelty, expected value, limitations and old/new work disclosure; lead reviews every factual claim. | 3–5 h | [ ] |
+| R-10 | PPT proposal | I | R-04, R-08 | PPT/PPTX in Chinese or English covers project/team, pain point and learner, agent architecture/tool flow, novelty, expected value, limitations and old/new work disclosure; lead reviews every factual claim. | 3–5 h | [~] |
 | R-11 | Video storyboard and capture support | P | R-08 | `docs/06-DEMO.md` matches the running UI; record a clean walkthrough or provide capture instructions to lead; video has visible recommendation, probe outcome, ambiguity and reveal; playback checked. | 2–4 h | [~] |
 | R-12 | Reproducible package | E | R-09 | Fresh-clone instructions run the lesson and checks; final commit/hash, dependencies and report command recorded; no secrets; external demo link tested if one is offered. | 1–3 h | [x] |
 | R-13 | Editorial and submission review | I | R-10, R-11, R-12 | PPT, video, repo and official submission email inventory agree; no unsupported field-accuracy or teaching-effectiveness claim; lead signs checklist in `progress/lead.md` without private identifiers. | 1–2 h | [ ] |
