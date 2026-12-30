@@ -29,3 +29,4 @@ Record a decision with UTC date, caller, reason, affected files and whether a ru
 `<UTC> · <caller> · DECISION <ID>: <choice> · because <reason> · affects <files/rungs> · verification <check>`
 
 2026-12-30 04:13 UTC · L · DECISION D-08: register seat C (Forge, local OpenCode) for code problems and keep Rho on generalist documentation/proposal/evidence/integration work · because the lead split the DeepSeek seat by problem type · affects `AGENTS.md`, `docs/05-WORKFLOW.md`, `docs/10-STACK.md`, `progress/forge.md` · verification docs-only; no rung status changed.
+2026-12-30 04:24 UTC · L · DECISION D-11: every seat commits and pushes directly to `main`; no rung branches and no PRs · because the lead asked for one place to look and the remote held 18 stale `r/*` branches · affects `AGENTS.md`, `docs/05-WORKFLOW.md`, `docs/09-WRAP.md`, `skills/rung/SKILL.md`, `prompts/*` · verification docs-only; merged `r/*` branches deleted.
