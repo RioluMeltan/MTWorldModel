@@ -1,18 +1,33 @@
-# 06 — Demo and video plan
+# 06 — Live demo and video capture guide
 
-The contest asks for a demo video and accepts an online link. No organizer time limit is stated in the source reviewed; **two to three minutes** is our production target, not a rule. Record the actual app after S1. A screen recording of a scripted fixture must be labelled as such, and narration must not claim a live agent result it did not compute.
+The competition asks for a demo video and accepts an online link. The source reviewed states no duration limit; **two to three minutes** is our production target. Capture the real local app in `lab/ui/index.html`, not the older fixture wireframe or prior BLACK BOX video. The UI displays simulated sensor readings; it has no ball animation. Label it a bounded synthetic lesson.
 
-| Beat | What viewer sees | Point to make | Evidence |
+## Prepare
+
+1. From the repository root, install dependencies from `uv.lock` and run `uv run uvicorn lab.web:app --host 127.0.0.1 --port 8765`. Open `http://127.0.0.1:8765/` at desktop width. If `uv` is unavailable, use a Python 3.11+ environment with `numpy`, `fastapi` and `uvicorn`, then run `python -m uvicorn lab.web:app --host 127.0.0.1 --port 8765`.
+2. Run `python tools/smoke_lab.py` in a second terminal. Start the screen capture only after it passes. The app uses `seed=0` in the browser, so starting a new lesson reproduces its simulated readings.
+3. Use a fresh browser tab with readable zoom. Keep the candidate bars, recommendation, forecast and lesson review on screen. Do not show private student documents, application ID or browser notifications.
+
+## Capture sequence
+
+| Time target | On-screen action | Narration or caption | Evidence to show |
 | --- | --- | --- | --- |
-| 1. Problem | Learner faces hidden board; objective is to find out what can be known with a limited experiment budget. | Students often choose tests without knowing what each test can rule out. | Learner task shown in UI. |
-| 2. Agent suggestion | Agent highlights a legal probe and shows the computed difference it can make. Learner can choose it or choose another. | This is a closed-loop agent choosing a useful next experiment. | Score and current candidate set. |
-| 3. Observation | Ball launches; sensor outputs appear; candidate possibilities update. | The recommendation changes when the evidence changes. | Before/after belief trace. |
-| 4. Prediction | An unused probe has a forecast committed before its result is revealed. | The model predicts a test it has not yet run. | Saved forecast timestamp/order. |
-| 5. Honest limit | Remaining pair agrees on all available probes; agent says it cannot distinguish them and shows a justified extra measurement. | It knows when its tools are insufficient. | Verified pair and suggestion. |
-| 6. Reveal and feedback | Hidden layout opens; learner sees which experiments were helpful and what conclusion the evidence supported. | This is a learning workflow, not a hidden-answer guessing trick. | End-screen trace. |
+| 0:00–0:15 | Show the sealed board and the two candidate bars in **Two separable boards**. Click **Start lesson**. | “The learner is investigating a hidden simulated board.” | Two candidates begin at 50% each and 1.00 bit of uncertainty. |
+| 0:15–0:35 | Click **Ask the agent**. Pause on its selected launch and explanation. | “The agent chooses a legal probe for expected uncertainty reduction.” | The computed expected-bit score and reason, including comparison or tie wording. |
+| 0:35–0:55 | Click **Forecast selected probe**. Pause before running it, then click **Run selected probe**. | “The forecast is saved before the noisy sensor reading arrives.” | 90% forecast interval appears first; then observation, candidate bars and entropy update. No animation is implied. |
+| 0:55–1:10 | Click **Reveal board** and show **Lesson review**. | “The review links the learner’s choice, agent advice and remaining model uncertainty.” | Actual layout and one-step trace appear only after reveal. |
+| 1:10–1:35 | Select **Two boards standard launches cannot separate**, click **Start lesson**, then **Ask the agent**. | “Some candidate boards cannot be separated by any of the 27 standard launches.” | The unresolved message, zero expected gain, and proposed added angle. |
+| 1:35–1:55 | Click **Forecast selected probe**, **Run selected probe**, then **Reveal board**. | “The added angle is a verified suggestion, not currently a legal learner action.” | Candidate bars remain near 50/50; review states the structural limit. |
+| 1:55–2:15 | End on a simple title card or the app with the report caption. | “In 12 synthetic two-world cases, the chosen probe averaged 1.000 expected bits versus 0.667 for a seeded random and fixed-first probe. Human learning is not measured yet.” | Exact R-09 sample, seed and limits from `reports/lab_evaluation.md`. |
 
-## Capture and rehearsal
+## What the recording must communicate
 
-Use a reproducible seed in the video and name it in the caption. Capture the full browser window or app, not mock slides. Check 375 px and desktop views beforehand. Record from a fresh session, then watch the exported file once with sound and once without sound. Keep on-screen words sufficient to understand the essential result without narration. If a beat is not implemented, remove it rather than using a misleading visual. Store the file or durable view link in the final package; test it from a second machine/account if access is restricted.
+- The learner can choose their own launch. The agent suggests one and explains its computed information value.
+- The forecast is visible **before** the observation. The synthetic observation updates the belief.
+- An unresolved state is an honest result: the pair is equivalent under standard probes in the noiseless model. The suggested `entry=1, angle=-45, speed=2` launch is outside the current legal 27 and was independently checked to separate the pair.
+- The hidden layout is not in ordinary learner responses. Reveal is an explicit end action.
+- The prototype has no measured learning gain, teacher pilot or deployed classroom use.
 
-The live walkthrough and PPT must agree on counts, terminology, and limitations. The lead approves the final video. The source project’s 90-second World Model demo can be referenced as prior work, but it is not the video for this educational agent entry.
+## Review before delivery
+
+Watch the exported video once with sound and once muted. Confirm all text is readable, the two lesson modes are distinguishable, and the final review remains on screen long enough to read. Verify the video file or share link from another account/device. The lead supplies the final video and link to the organizer; no video is recorded or submitted by this document.
