@@ -4,7 +4,7 @@ If you received the ZIP from a teammate, begin with `START-HERE-FOR-FRIEND.md` a
 
 This repository plans an **adaptive investigation coach** for the Hong Kong AI Agents Challenge. A learner explores a hidden simulated system. The agent recommends an informative next experiment, explains the remaining possibilities, predicts an untried experiment, and says when the available measurements cannot settle the answer. The initial lesson uses the existing BLACK BOX ball-board simulator. It is an educational prototype, not a validated diagnostic tool.
 
-**Current state:** the prior BLACK BOX engine is imported, and a small live learner loop can recommend and run experiments. Prediction, ambiguity guidance, final feedback, evaluation, registration, video, and submission remain open. See [baseline provenance](docs/11-BASELINE.md) before treating old engine results as evidence for this entry.
+**Current state:** the prior BLACK BOX engine is imported, and the live learner loop supports recommendations, forecasts, ambiguity guidance, experiments and a lesson review. Registration, teammate walkthrough, evaluation report, video and submission are separate open tasks. See [baseline provenance](docs/11-BASELINE.md) before treating old engine results as evidence for this entry.
 
 ## Start here
 
@@ -15,9 +15,9 @@ This repository plans an **adaptive investigation coach** for the Hong Kong AI A
 
 Run `python tools/ladder_status.py` to see ready and blocked rungs in the open stage. The script reads the ladder; it never claims work or edits statuses.
 
-The [learner wireframe](lab/ui/wireframe.html) is a fixture-backed six-step preview. It clearly labels its data as sample content. The [live page](lab/ui/index.html) implements the first experiment loop through R-06.
+The [learner wireframe](lab/ui/wireframe.html) is a fixture-backed six-step preview. It clearly labels its data as sample content. The [live page](lab/ui/index.html) implements the integrated lesson through R-08.
 
-To try the **live** two-candidate lesson after installing dependencies: `uv run uvicorn lab.web:app --host 127.0.0.1 --port 8765`, then open `http://127.0.0.1:8765/`. In another terminal, `python tools/smoke_lab.py` checks the recommendation, observation, belief update, and hidden-state boundary. The six-step wireframe remains a design reference; R-07 and R-08 will add the remaining live steps.
+To try the **live** two-candidate lesson after installing dependencies: `uv run uvicorn lab.web:app --host 127.0.0.1 --port 8765`, then open `http://127.0.0.1:8765/`. Choose either the separable or ambiguity lesson. In another terminal, `python tools/smoke_lab.py` checks the HTTP flow and hidden-state boundary. Run `python -m tools.evaluate_lab` to regenerate the bounded synthetic evaluation after R-09 is merged.
 
 ## Submission clock
 
