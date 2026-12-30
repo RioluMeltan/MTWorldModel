@@ -17,7 +17,7 @@ Run `python tools/ladder_status.py` to see ready and blocked rungs in the open s
 
 The [learner wireframe](lab/ui/wireframe.html) is a fixture-backed six-step preview. It clearly labels its data as sample content. The [live page](lab/ui/index.html) implements the integrated lesson through R-08.
 
-To try the **live** two-candidate lesson after installing dependencies: `uv run uvicorn lab.web:app --host 127.0.0.1 --port 8765`, then open `http://127.0.0.1:8765/`. Choose either the separable or ambiguity lesson. In another terminal, `python tools/smoke_lab.py` checks the HTTP flow and hidden-state boundary. Run `python -m tools.evaluate_lab` to regenerate the bounded synthetic evaluation after R-09 is merged.
+To try the **live** two-candidate lesson, follow the [verified clean-clone setup](docs/12-REPRODUCE.md). Choose either the separable or ambiguity lesson. The smoke check covers the HTTP flow and hidden-state boundary; `python -m tools.evaluate_lab` regenerates the bounded synthetic evaluation.
 
 ## Submission clock
 

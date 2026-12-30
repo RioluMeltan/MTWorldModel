@@ -30,7 +30,7 @@ The page reviewed did not expose a stable direct URL for the competition form in
 | Team eligibility | lead’s private check | pending |
 | PPT | `slides/` after R-10 | pending |
 | Demo video/link | final lead-approved capture after R-11 | pending |
-| Working repo link | `https://github.com/RioluMeltan/MTWorldModel` | supplied; app pending |
-| Existing/new work disclosure | PPT + `docs/08-DECISIONS.md` | pending |
-| Technical evidence | `reports/` after R-09 | pending |
+| Working repo link | `https://github.com/RioluMeltan/MTWorldModel` | app on `main`; public access from a second account unverified |
+| Existing/new work disclosure | PPT + `docs/08-DECISIONS.md` | source provenance recorded; PPT disclosure pending |
+| Technical evidence | `reports/lab_evaluation.md` | generated; synthetic cases only |
 | Email delivery | lead’s sent email | pending |
