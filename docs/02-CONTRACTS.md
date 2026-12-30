@@ -2,7 +2,9 @@
 
 These are interface targets, not claims that the application exists yet. The adapter owner finalizes exact Python types in rung R-02 and records changes in `docs/08-DECISIONS.md` before other seats depend on them.
 
-**R-02 seam now available:** `lab.session.LessonStore` implements `create_lesson`, `state`, `recommend`, `submit_probe`, and `reveal` as an in-memory Python interface with JSON-ready public responses. `predict` and `advise_limit` remain R-07; web transport and persistence remain later integration work. Videx can use the R-02 fixture while building the learner UI.
+**R-02 seam now available:** `lab.session.LessonStore` implements `create_lesson`, `state`, `recommend`, `submit_probe`, and `reveal` as an in-memory Python interface with JSON-ready public responses. `predict` and `advise_limit` remain R-07; session persistence remains later integration work.
+
+**R-06 transport:** `lab.web` now exposes `POST /api/lessons`, `GET /api/lessons/{token}`, `GET /api/lessons/{token}/recommend`, `POST /api/lessons/{token}/probe`, and explicit `POST /api/lessons/{token}/reveal`. Sessions are in memory. Public state includes candidate probabilities but not the chosen hidden layout. The browser page is `lab/ui/index.html`.
 
 ## Existing engine seam
 

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLACK BOX Lab</title>
+  <style>
+    :root{font:16px/1.45 system-ui,sans-serif;background:#08151c;color:#e7f4f4;color-scheme:dark}*{box-sizing:border-box}body{margin:0}.shell{max-width:1080px;margin:auto;padding:1.2rem}header{border-bottom:1px solid #36626b;padding-bottom:1rem}.eyebrow{color:#8bceca;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:.2rem 0}h2{font-size:1.2rem}.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:1rem;margin-top:1rem}.panel{background:#102630;border:1px solid #36626b;border-radius:1rem;padding:1rem;min-width:0}button,select{font:inherit;color:inherit;background:#173a45;border:1px solid #78c8c3;border-radius:.65rem;padding:.65rem .8rem}button{cursor:pointer}button:hover,button:focus-visible,select:focus-visible{outline:2px solid #d5f174;outline-offset:2px}button:disabled{opacity:.5;cursor:default}.primary{background:#d5f174;color:#0a1920;font-weight:700}.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:.85rem 0}.board{min-height:190px;border:1px dashed #6caaa9;border-radius:.8rem;background:repeating-linear-gradient(0deg,#12313a,#12313a 23px,#173740 24px);display:grid;place-items:center;text-align:center;padding:1rem}.note{border-left:4px solid #d5f174;background:#183640;padding:.7rem;margin:1rem 0}.muted{color:#b2c9ca}label{display:block;margin:.8rem 0 .4rem}select{width:100%;max-width:420px}.bar{margin:.5rem 0}.track{height:.6rem;background:#29434a;border-radius:1rem;overflow:hidden}.fill{height:100%;background:#d5f174}ol{padding-left:1.3rem}li{margin:.4rem 0}[hidden]{display:none!important}@media(max-width:680px){.grid{grid-template-columns:1fr}.shell{padding:.8rem}}
+  </style>
+</head>
+<body><div class="shell">
+  <header><p class="eyebrow">BLACK BOX Lab · Live prototype</p><h1>Choose the next experiment</h1><p class="muted">The board is hidden. Ask the agent for a test or choose one yourself. Each result updates the possible explanations.</p></header>
+  <div class="grid"><main class="panel">
+    <h2>Investigate the board</h2><div class="board" id="board">Start a lesson to seal a simulated board.</div>
+    <div class="actions"><button class="primary" id="start">Start lesson</button><button id="ask" disabled>Ask the agent</button></div>
+    <label for="probe">Your next launch</label><select id="probe" disabled><option>Select a probe</option></select>
+    <div class="actions"><button id="run" disabled>Run selected probe</button><button id="reveal" disabled>Reveal board</button></div>
+    <div id="advice" class="note" hidden></div><div id="outcome" class="note" hidden></div><p id="error" role="alert"></p>
+  </main><aside class="panel"><p class="eyebrow">Evidence notebook</p><h2>Current explanations</h2><p id="uncertainty">No lesson started.</p><div id="candidates"></div><h2>Experiments</h2><ol id="history"><li>Start a lesson.</li></ol><p class="muted">This is a bounded synthetic lesson. It does not diagnose real equipment or establish learning gains.</p></aside></div>
+</div>
+<script>
+  const $=id=>document.getElementById(id);let token=null,legal=[],used=new Set(),selected=null;
+  const key=p=>`${p.entry}/${p.angle}/${p.speed}`;
+  async function request(path,method='GET',body){const r=await fetch(path,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});const data=await r.json();if(!r.ok)throw Error(data.detail||`HTTP ${r.status}`);return data}
+  async function act(fn){$('error').textContent='';try{await fn()}catch(e){$('error').textContent=e.message}}
+  function label(p){return `Entry ${p.entry+1} · ${p.angle>0?'+':''}${p.angle}° · speed ${p.speed}`}
+  function setProbes(){const select=$('probe');select.replaceChildren(new Option('Choose a launch',''));for(const p of legal){if(!used.has(key(p)))select.add(new Option(label(p),key(p)))}selected=null;select.disabled=false;$('run').disabled=true}
+  function renderBelief(data){$('uncertainty').textContent=`Uncertainty: ${data.entropy_bits.toFixed(2)} bits across ${data.candidate_count||data.candidate_probabilities.length} candidate worlds.`;const box=$('candidates');box.replaceChildren();data.candidate_probabilities.forEach((prob,i)=>{const div=document.createElement('div');div.className='bar';const txt=document.createElement('div');txt.textContent=`Candidate ${i+1}: ${(prob*100).toFixed(1)}%`;const track=document.createElement('div');track.className='track';const fill=document.createElement('div');fill.className='fill';fill.style.width=`${Math.max(0,Math.min(100,prob*100))}%`;track.append(fill);div.append(txt,track);box.append(div)})}
+  $('start').onclick=()=>act(async()=>{const data=await request('/api/lessons?seed=0','POST');token=data.token;legal=data.legal_probes;used=new Set();$('board').textContent='Sealed simulated board · evidence only until reveal';$('ask').disabled=false;$('reveal').disabled=false;$('history').replaceChildren();$('advice').hidden=true;$('outcome').hidden=true;setProbes();renderBelief(await request(`/api/lessons/${token}`))});
+  $('probe').onchange=()=>{selected=legal.find(p=>key(p)===$('probe').value)||null;$('run').disabled=!selected};
+  $('ask').onclick=()=>act(async()=>{const a=await request(`/api/lessons/${token}/recommend`);$('advice').hidden=false;$('advice').textContent=`Agent suggests ${label(a.probe)}. ${a.reason}`;const option=[...$('probe').options].find(o=>o.value===key(a.probe));if(option){$('probe').value=option.value;selected=a.probe;$('run').disabled=false}});
+  $('run').onclick=()=>act(async()=>{if(!selected)return;const chosen=selected;const result=await request(`/api/lessons/${token}/probe`,'POST',chosen);used.add(key(chosen));$('outcome').hidden=false;$('outcome').textContent=`${label(chosen)} → exit ${result.observation.exit_x.toFixed(2)}, speed ${result.observation.exit_speed.toFixed(2)}, time ${result.observation.flight_time.toFixed(2)}${result.observation.timeout?' (timeout)':''}.`;const li=document.createElement('li');li.textContent=$('outcome').textContent;$('history').append(li);$('advice').hidden=true;setProbes();renderBelief({...result,candidate_count:result.candidate_probabilities.length})});
+  $('reveal').onclick=()=>act(async()=>{const data=await request(`/api/lessons/${token}/reveal`,'POST');$('board').textContent=`Revealed: ${data.hidden_world.features.map(f=>`${f.kind} at slot ${f.slot}`).join(', ')}.`;$('ask').disabled=true;$('run').disabled=true;$('probe').disabled=true;$('reveal').disabled=true});
+</script></body></html>

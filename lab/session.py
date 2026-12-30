@@ -60,9 +60,11 @@ class LessonStore:
 
     def state(self, token: str) -> dict:
         session = self._sessions[token]
+        weights = session.belief.posterior()
         return {
             "observations": list(session.history),
             "candidate_count": len(session.worlds),
+            "candidate_probabilities": [float(weight) for weight in weights],
             "entropy_bits": session.belief.entropy(),
             "revealed": session.revealed,
         }
@@ -112,7 +114,12 @@ class LessonStore:
         session.belief = session.belief.update(selected, observed, self._sensor)
         entry = {"probe": selected.to_dict(), "observation": observed.to_dict()}
         session.history.append(entry)
-        return {"observation": observed.to_dict(), "entropy_bits": session.belief.entropy(), "probe_count": len(session.history)}
+        return {
+            "observation": observed.to_dict(),
+            "entropy_bits": session.belief.entropy(),
+            "candidate_probabilities": [float(weight) for weight in session.belief.posterior()],
+            "probe_count": len(session.history),
+        }
 
     def reveal(self, token: str) -> dict:
         session = self._sessions[token]

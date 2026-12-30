@@ -3,3 +3,5 @@
 2026-12-30 03:21 UTC · JOIN Videx · lead continuation requested learner-interface progress.
 2026-12-30 03:21 UTC · CLAIM R-03 · branch `r/R-03-learner-wireframe`.
 2026-12-30 03:24 UTC · ACCEPT R-03 · clicked through all six states in Chrome, including ask-agent, selection, prediction, unresolved, and reveal; visually checked at desktop and Chrome responsive 375 px. All data explicitly labelled fixture, no live-agent claim.
+2026-12-30 03:30 UTC · CLAIM R-06 · branch `r/R-06-live-learner-ui`.
+2026-12-30 03:35 UTC · ACCEPT R-06 · live FastAPI lesson page starts, recommends, runs a selected probe, and updates probabilities in Chrome at desktop and 375 px. `python tools/smoke_lab.py` passed against localhost, confirming ordinary HTTP responses omit hidden layout until explicit reveal. Prediction, ambiguity, and feedback remain R-07/R-08.
