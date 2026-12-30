@@ -10,9 +10,10 @@ from uuid import uuid4
 
 import numpy as np
 
-from bbx.belief import ExactBelief
+from bbx.belief import ExactBelief, complete_counterfactual, predict_counterfactual
 from bbx.contracts import Probe, ProbeSpace, SensorConfig, WorldSpec
 from bbx.family import enumerate_family
+from bbx.identify import equivalence_classes, sensor_advisor, unresolved
 from bbx.selectors import ExpectedInfoGainSelector
 from bbx.sim import BoardSimulator
 
@@ -25,6 +26,7 @@ class _Session:
     belief: ExactBelief
     rng: np.random.Generator
     history: list[dict] = field(default_factory=list)
+    predictions: dict[Probe, dict] = field(default_factory=dict)
     revealed: bool = False
 
 
@@ -58,6 +60,13 @@ class LessonStore:
         )
         return {"token": token, "task": "Investigate the hidden board", "legal_probes": [p.to_dict() for p in self._probes]}
 
+    def create_ambiguity_lesson(self, seed: int = 0) -> dict:
+        """Known pair identical under all standard launches but split by an added angle."""
+        family = enumerate_family()
+        result = self.create_lesson(seed, worlds=(family[193], family[1194]))
+        result["task"] = "Investigate a board that may be unidentifiable with standard launches"
+        return result
+
     def state(self, token: str) -> dict:
         session = self._sessions[token]
         weights = session.belief.posterior()
@@ -67,6 +76,7 @@ class LessonStore:
             "candidate_probabilities": [float(weight) for weight in weights],
             "entropy_bits": session.belief.entropy(),
             "revealed": session.revealed,
+            "limit": self.advise_limit(token),
         }
 
     def recommend(self, token: str) -> dict:
@@ -99,6 +109,32 @@ class LessonStore:
             "reason": reason,
         }
 
+    def predict(self, token: str, probe: dict) -> dict:
+        session = self._sessions[token]
+        if session.revealed:
+            raise ValueError("lesson ended")
+        selected = Probe.from_dict(probe)
+        if selected not in self._probes:
+            raise ValueError("probe is outside the legal lesson space")
+        if any(h["probe"] == selected.to_dict() for h in session.history):
+            raise ValueError("probe was already used")
+        if selected not in session.predictions:
+            session.predictions[selected] = predict_counterfactual(session.belief, selected, self._sim.simulate_grid, self._sensor)
+        return dict(session.predictions[selected])
+
+    def advise_limit(self, token: str) -> dict:
+        session = self._sessions[token]
+        classes = equivalence_classes(session.worlds, self._probes, self._sim.simulate_grid)
+        group = unresolved(session.belief, classes)
+        if not group:
+            return {"unresolved": False, "reason": "The candidate worlds can be separated by at least one standard launch.", "extra_measurement": None}
+        options = sensor_advisor(session.worlds, self._probes, self._sim.simulate_grid, group)
+        return {
+            "unresolved": True,
+            "reason": f"These {len(group)} candidate worlds produce the same noiseless result for every standard launch. More standard launches cannot distinguish them.",
+            "extra_measurement": options[0] if options else None,
+        }
+
     def submit_probe(self, token: str, probe: dict) -> dict:
         session = self._sessions[token]
         if session.revealed:
@@ -112,13 +148,17 @@ class LessonStore:
         actual = self._sim.run(session.hidden, selected)
         observed = self._sensor.corrupt(actual, self._sim.board, session.rng)
         session.belief = session.belief.update(selected, observed, self._sensor)
-        entry = {"probe": selected.to_dict(), "observation": observed.to_dict()}
+        forecast = session.predictions.pop(selected, None)
+        completed = complete_counterfactual(forecast, observed) if forecast else None
+        entry = {"probe": selected.to_dict(), "observation": observed.to_dict(), "forecast": completed}
         session.history.append(entry)
         return {
             "observation": observed.to_dict(),
             "entropy_bits": session.belief.entropy(),
             "candidate_probabilities": [float(weight) for weight in session.belief.posterior()],
             "probe_count": len(session.history),
+            "forecast": completed,
+            "limit": self.advise_limit(token),
         }
 
     def reveal(self, token: str) -> dict:

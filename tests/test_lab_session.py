@@ -6,7 +6,7 @@ import pytest
 
 from lab.session import LessonStore
 from bbx.belief import ExactBelief
-from bbx.contracts import ProbeSpace, SensorConfig
+from bbx.contracts import Probe, ProbeSpace, SensorConfig
 from bbx.family import enumerate_family
 from bbx.selectors import ExpectedInfoGainSelector
 from bbx.sim import BoardSimulator
@@ -70,3 +70,41 @@ def test_noninformative_probe_and_tie_wording():
     assert advice["expected_info_bits"] == pytest.approx(0)
     assert advice["tied"] is True
     assert "No remaining legal test" in advice["reason"]
+
+
+def test_forecast_is_saved_before_observation_and_completed_after():
+    store = LessonStore()
+    public = store.create_lesson(seed=3)
+    token, probe = public["token"], public["legal_probes"][0]
+    prediction = store.predict(token, probe)
+    assert "actual" not in prediction
+    assert prediction == store.predict(token, probe)
+    result = store.submit_probe(token, probe)
+    assert result["forecast"]["mean"] == prediction["mean"]
+    assert result["forecast"]["actual"] == pytest.approx([result["observation"][name] for name in ("exit_x", "exit_speed", "flight_time")])
+    assert "features" not in json.dumps(prediction)
+    with pytest.raises(ValueError, match="already used"):
+        store.predict(token, probe)
+
+
+def test_ambiguous_lesson_and_extra_probe_are_verified_independently():
+    store = LessonStore()
+    public = store.create_ambiguity_lesson(seed=3)
+    token = public["token"]
+    limit = store.advise_limit(token)
+    assert limit["unresolved"] is True
+    assert "every standard launch" in limit["reason"]
+    assert limit["extra_measurement"]["info_bits"] > 0
+    pair = (enumerate_family()[193], enumerate_family()[1194])
+    sim = BoardSimulator()
+    for probe in ProbeSpace().probes():
+        assert sim.run(pair[0], probe).vector() == pytest.approx(sim.run(pair[1], probe).vector(), abs=1e-6)
+    # Independently parse the advisor's proposed launch and compare the simulator outputs.
+    suggestion = limit["extra_measurement"]["where"]
+    entry, angle, speed = (float(part.split("=")[1]) for part in suggestion.removeprefix("probe(").removesuffix(")").split(", "))
+    extra = Probe(int(entry), angle, speed)
+    assert sim.run(pair[0], extra).vector() != pytest.approx(sim.run(pair[1], extra).vector(), abs=1e-6)
+    assert "features" not in json.dumps(limit)
+    store.reveal(token)
+    with pytest.raises(ValueError, match="lesson ended"):
+        store.predict(token, public["legal_probes"][0])

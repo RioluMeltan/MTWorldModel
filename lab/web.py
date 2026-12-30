@@ -28,7 +28,11 @@ def home():
 
 
 @app.post("/api/lessons")
-def create_lesson(seed: int = 0):
+def create_lesson(seed: int = 0, scenario: str = "standard"):
+    if scenario == "ambiguity":
+        return store.create_ambiguity_lesson(seed)
+    if scenario != "standard":
+        raise HTTPException(status_code=400, detail="unknown scenario")
     return store.create_lesson(seed)
 
 
@@ -45,6 +49,16 @@ def recommend(token: str):
 @app.post("/api/lessons/{token}/probe")
 def submit_probe(token: str, probe: dict = Body(...)):
     return public_call(store.submit_probe, token, probe)
+
+
+@app.post("/api/lessons/{token}/predict")
+def predict(token: str, probe: dict = Body(...)):
+    return public_call(store.predict, token, probe)
+
+
+@app.get("/api/lessons/{token}/limit")
+def advise_limit(token: str):
+    return public_call(store.advise_limit, token)
 
 
 @app.post("/api/lessons/{token}/reveal")

@@ -9,3 +9,4 @@
 2026-12-30 03:23 UTC · ACCEPT R-02 · `lab.session.LessonStore` plus `tests/test_lab_session.py`; existing project venv `python -m pytest -q tests/test_lab_session.py` passed (2 tests). Web transport, predict and ambiguity advice are later rungs.
 2026-12-30 03:27 UTC · CLAIM R-05 · branch `r/R-05-grounded-recommendation`.
 2026-12-30 03:28 UTC · ACCEPT R-05 · recommendation now returns computed best and runner-up expected information, gap wording and tie/zero-value wording. `python -m pytest -q tests/test_lab_session.py` passed (4 tests), including informative-vs-useless probe and changed recommendation after observation.
+2026-12-30 · ACCEPT R-07 · pre-observation forecast stored in session and completed with actual vector; structurally ambiguous pair 193/1194 labelled unresolved, with an independently checked extra-angle suggestion. Six session tests pass; live browser walkthrough covered start, advice, forecast, observation and explicit reveal.
