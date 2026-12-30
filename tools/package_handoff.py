@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT.parent / "HACKATHON" / "MTTWorldModel"
 OUTPUT = ROOT / "BLACK-BOX-Lab-handoff-2026-12-30.zip"
 SOURCE_COMMIT = "b81eeaefd29c357015a33dfddcf145f897444ace"
-SKIP_DIRS = {".git", ".venv", "__pycache__", ".pytest_cache", "private", "secrets", "demo-out"}
 
 
 def digest(data: bytes) -> str:
@@ -28,14 +27,9 @@ def main() -> None:
     if actual_commit != SOURCE_COMMIT:
         raise SystemExit(f"Reference HEAD changed: {actual_commit}; review snapshot first")
 
-    project_files = sorted(
-        p for p in ROOT.rglob("*")
-        if p.is_file()
-        and not any(part in SKIP_DIRS for part in p.relative_to(ROOT).parts)
-        and p != OUTPUT
-        and p.suffix.lower() != ".zip"
-        and not p.name.startswith(".env")
-    )
+    project_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    project_names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).split(b"\0")
+    project_files = sorted(ROOT / name.decode("utf-8") for name in project_names if name)
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=REFERENCE).split(b"\0")
     reference_files = [REFERENCE / name.decode("utf-8") for name in tracked if name]
 
@@ -58,8 +52,9 @@ def main() -> None:
                 entries.append({"path": arcname, "bytes": len(data), "sha256": digest(data)})
         manifest = {
             "created_utc": datetime.now(timezone.utc).isoformat(),
+            "project_commit": project_commit,
             "reference_commit": SOURCE_COMMIT,
-            "note": "Project is an uncommitted scaffold. Reference is tracked prior MIT work.",
+            "note": "Project is the tracked working app snapshot. Reference is tracked prior MIT work. Neither directory includes Git history or private application details.",
             "files": entries,
         }
         package.writestr("MANIFEST.json", json.dumps(manifest, indent=2) + "\n")
