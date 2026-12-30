@@ -7,13 +7,14 @@ Record a decision with UTC date, caller, reason, affected files and whether a ru
 | D-01 | Working product is BLACK BOX Lab, an adaptive investigation coach using the synthetic ball board first. | L | provisional; can change before source import |
 | D-02 | Target Open Track Student Group. Confirm every team member's eligibility; mixed student/nonstudent teams need organizer clarification. | L | open |
 | D-03 | Imported 58 tracked files (`bbx/**`, `tests/**`, `LICENSE`, `pyproject.toml`, `uv.lock`) from `HACKATHON/MTTWorldModel` commit `b81eeaefd29c357015a33dfddcf145f897444ace`. Existing MIT licence retained. No `.git`, local logs, old README, or old submission documents copied. See `docs/11-BASELINE.md`. Do not claim this older work was created for this competition. | E | R-01 accepted 30 Dec 2026 |
-| D-04 | Maintain one repo for the new entry, with one branch per rung and separate module ownership. | L | adopted for scaffold |
+| D-04 | Maintain one repo for the new entry, with one branch per rung and separate module ownership. | L | adopted for scaffold; branch rule superseded by D-11 (30 Dec 2026) |
 | D-05 | No human learning-effect claim without a new user check. | All | adopted |
 | D-06 | GitHub remote URL for this repository: `https://github.com/RioluMeltan/MTWorldModel`. Separate from prior `MTTWorldModel`. | L | supplied 30 Dec 2026 |
 | D-07 | Video format/length beyond organizer's stated video requirement. | I | internal target 2–3 min; organizer rule not known |
 | D-08 | Register seat C (Forge, local OpenCode) for code problems; Rho keeps documentation, proposal, evidence and integration coordination. | L | adopted 30 Dec 2026 |
 | D-09 | R-11 demo-video capture assigned to seat C (Forge) by the lead; the rung's owner stays P (Videx) and the storyboard in `docs/06-DEMO.md` stays the capture spec. | L/I | lead instruction 30 Dec 2026; prompt `prompts/05-forge-demo-video.md` |
 | D-10 | Team name for the proposal: **Barmp**; affiliations and individual roles still to be confirmed by the lead. | L | given 30 Dec 2026; deck updated |
+| D-11 | Commit and push directly to `main` for every change; no `r/<rung>-<slug>` branches and no pull requests. Old rung branches on the remote are history and were deleted. | L | adopted 30 Dec 2026; `AGENTS.md`, `docs/05-WORKFLOW.md`, `docs/09-WRAP.md`, `skills/rung/SKILL.md`, `prompts/*` updated |
 
 ## Provenance ledger to complete at R-01 and R-10
 

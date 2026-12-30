@@ -17,13 +17,13 @@ Assigned names are used in prompts and status reports. A seat is an independent 
 ## Rules
 
 1. `docs/03-LADDER.md` is the work queue. Claim one unclaimed rung with completed dependencies, append `CLAIM <rung> <UTC>` to your own progress file, and mark only your rung `[~]`. Mark `[x]` only after its stated acceptance evidence exists. `[!]` means cut by the lead.
-2. Work on a branch `r/<rung>-<slug>`. Fetch and inspect `origin/main` before claiming, before opening a PR, and before merging. Never assume another clone is current. One rung per PR. Merge only after the acceptance evidence is in the PR and the integration check is green.
+2. Commit and push directly to `main` — no per-rung branches and no pull requests (lead rule, 30 Dec 2026, `docs/08-DECISIONS.md` D-11). Fetch and inspect `origin/main` before claiming, before the first edit and before pushing; if `main` moved, `git pull --rebase` before pushing. Never assume another clone is current. One rung per commit; follow-ups go in a second commit to `main`, not a new branch.
 3. Own your files as assigned in `docs/05-WORKFLOW.md`. A shared contract change is proposed in `docs/08-DECISIONS.md` and landed first; do not make incompatible parallel edits.
 4. The hidden answer stays on the lesson/simulator side. The agent may see only the public candidate catalog, chosen measurement and observation. Tests and a trace audit must check this.
 5. Distinguish **existing BLACK BOX evidence**, **new Lab evidence**, and **future claims**. Never reuse the earlier project's evaluation numbers as proof of educational effectiveness. Record the command, sample and output for every new numerical claim in `docs/04-EVALUATION.md` or a generated report.
 6. Never commit application IDs, student IDs, private contact details, passwords, access tokens, private chat exports, or unpublished team information. Use the private submission checklist held by the lead.
 7. Protect the submission path: finish the core agent, learner flow, proposal and video before optional polish. The lead can say `HOLD`, `CUT <rung>`, `REASSIGN <rung> <seat>`, or `WRAP`; record the call in `docs/08-DECISIONS.md`.
-8. If a dependency is blocked, log `BLOCKED <rung> waiting on <dependency>` and move to another open rung you own. Never duplicate work from a teammate's branch.
+8. If a dependency is blocked, log `BLOCKED <rung> waiting on <dependency>` and move to another open rung you own. Never duplicate a teammate's unfinished work; accept only what is on `main`.
 9. On `WRAP`, use `docs/09-WRAP.md`. Stop starting new features, record partial work honestly, and bring only passing changes into the submission build.
 
 ## Immediate reality check

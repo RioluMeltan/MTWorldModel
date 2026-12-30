@@ -21,17 +21,17 @@ R-02 establishes the new lesson interface. P can build against a fixture before 
 ## One rung at a time
 
 1. `git fetch origin`; inspect `origin/main`, working tree and the `STATE` line. Sync before claiming.
-2. Choose an open `[ ]` rung assigned to your seat with satisfied dependencies. Append `CLAIM <ID> <UTC>` to your progress log and change only that rung to `[~]` on your branch.
+2. Choose an open `[ ]` rung assigned to your seat with satisfied dependencies. Append `CLAIM <ID> <UTC>` to your progress log and change only that rung to `[~]`, committing that claim to `main`.
 3. Implement the smallest end-to-end slice that can pass its acceptance. Run the exact check and record output. Record failures as failures.
-4. Push `r/<ID>-<slug>` and open a PR describing change, acceptance command/output, limitations, and any contract impact. Review with the affected seat for a seam change.
-5. Merge after checks pass and the branch is current. Change your row to `[x]` and append `DONE <ID> <merge SHA> <evidence>` to your own log. If no GitHub remote exists yet, create a local commit and report `REMOTE BLOCKED`; do not claim remote merge.
+4. Commit to `main` with the rung ID in the subject (`[R-xx] ...`), the acceptance command/output, limitations and any contract impact in the message, and push. Do not create `r/<rung>-<slug>` branches or pull requests (lead rule 30 Dec 2026, D-11); if `main` moved, `git pull --rebase` first. Review a seam change with the affected seat before pushing.
+5. After the checks pass and the push to `main` is confirmed (`git ls-remote origin main`), change your row to `[x]` and append `DONE <ID> <commit SHA> <evidence>` to your own log. If the push fails, report `REMOTE BLOCKED` with the local commit SHA; do not claim it is on the remote.
 6. Re-read the open stage. If you landed its final required rung, run its gate evidence and update `STATE` to the next stage. A failed gate stays open.
 
 ## Integration and conflicts
 
 - Shared files are the common source of conflicts; keep work inside owned paths. A new interface needs an agreed contract update before dependent implementation.
-- Never cherry-pick an unfinished teammate branch to satisfy a dependency. Read it for context, but accept only merged `main` evidence.
-- When a seat is offline, the lead may `REASSIGN` a rung. Record old/new owner and affected files in `docs/08-DECISIONS.md`; a half-built branch gets a handoff note in its progress file.
+- Never build on an unfinished teammate's unmerged work to satisfy a dependency. Read it for context, but accept only `main` evidence. Old `r/<rung>-<slug>` branches on the remote are history only; do not add new ones.
+- When a seat is offline, the lead may `REASSIGN` a rung. Record old/new owner and affected files in `docs/08-DECISIONS.md`; a half-built rung gets a handoff note in its progress file.
 - If the proposal or demo contradicts the running app, the app and test evidence win. Edit the proposal/video script.
 - Stage 2 prioritizes deliverability. If a new feature threatens the freeze, cut it and document the missing capability. Never fake the click path.
 

@@ -35,4 +35,4 @@ The session store owns hidden truth. Standard responses may include only public 
 - **I / Rho:** docs, presentation source, submission inventory, integration checklist. I may create neutral fixture/schema files before the source import; thereafter contract changes are agreed first.
 - **L:** registration, team details, private application ID, final video recording and submission.
 
-Shared source files from the old project are treated as a versioned baseline. If a change to them is essential, propose it in `docs/08-DECISIONS.md` with exact files and affected tests; one seat owns the resulting PR.
+Shared source files from the old project are treated as a versioned baseline. If a change to them is essential, propose it in `docs/08-DECISIONS.md` with exact files and affected tests; one seat owns the resulting commit.

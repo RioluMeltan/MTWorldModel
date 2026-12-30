@@ -4,9 +4,9 @@ The lead triggers `WRAP` at the internal freeze or earlier if schedule requires.
 
 ## Each seat
 
-1. Fetch main. For the current rung, run its acceptance check. If green, commit/push and open a PR. If incomplete, commit to its branch as work in progress and report exactly what runs and what fails; do not mark `[x]`.
-2. Append a `FINAL` block to your own progress file: UTC, branch/commit, done rungs with evidence, partial work, unverified claims, and one next action.
-3. Stop touching shared files after handoff. Provide the lead and Rho a link to PR/branch and the exact run command.
+1. Fetch main. For the current rung, run its acceptance check. If green, commit/push to `main`. If incomplete, commit to `main` as `wip:` work in progress and report exactly what runs and what fails; do not mark `[x]`.
+2. Append a `FINAL` block to your own progress file: UTC, commit SHA, done rungs with evidence, partial work, unverified claims, and one next action.
+3. Stop touching shared files after handoff. Provide the lead and Rho the commit SHA and the exact run command.
 
 ## Integration (Rho with lead)
 
@@ -18,4 +18,4 @@ The lead triggers `WRAP` at the internal freeze or earlier if schedule requires.
 
 ## After submission
 
-Tag the exact submitted commit after the lead confirms delivery. Preserve the video and PPT that were sent. New improvements move to Stage 3 on fresh branches and must not rewrite the historical submitted package. If shortlisted, reopen the ladder through a lead decision and give each new claim a fresh evaluation.
+Tag the exact submitted commit after the lead confirms delivery. Preserve the video and PPT that were sent. New improvements move to Stage 3 as new commits on `main` and must not rewrite the historical submitted package. If shortlisted, reopen the ladder through a lead decision and give each new claim a fresh evaluation.
