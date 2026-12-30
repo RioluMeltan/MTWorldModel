@@ -108,3 +108,21 @@ def test_ambiguous_lesson_and_extra_probe_are_verified_independently():
     store.reveal(token)
     with pytest.raises(ValueError, match="lesson ended"):
         store.predict(token, public["legal_probes"][0])
+
+
+def test_reveal_feedback_preserves_probe_and_advice_trace():
+    store = LessonStore()
+    public = store.create_lesson(seed=4)
+    token = public["token"]
+    advice = store.recommend(token)
+    store.predict(token, advice["probe"])
+    store.submit_probe(token, advice["probe"])
+    other = next(probe for probe in public["legal_probes"] if probe != advice["probe"])
+    store.submit_probe(token, other)
+    revealed = store.reveal(token)
+    assert revealed["feedback"]["probe_count"] == 2
+    assert "candidate" in revealed["feedback"]["conclusion"]
+    assert revealed["observations"][0]["recommendation"] == advice
+    assert revealed["observations"][0]["forecast"] is not None
+    assert revealed["observations"][1]["recommendation"] is None
+    assert revealed["observations"][1]["forecast"] is None

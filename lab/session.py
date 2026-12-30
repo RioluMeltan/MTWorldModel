@@ -27,6 +27,7 @@ class _Session:
     rng: np.random.Generator
     history: list[dict] = field(default_factory=list)
     predictions: dict[Probe, dict] = field(default_factory=dict)
+    advice: dict[int, dict] = field(default_factory=dict)
     revealed: bool = False
 
 
@@ -100,7 +101,7 @@ class LessonStore:
             reason = f"Several tests are tied at about {bits:.2f} bits of expected uncertainty reduction."
         else:
             reason = f"This test has the highest expected uncertainty reduction: {bits:.2f} bits, versus {other_bits:.2f} bits for the next option."
-        return {
+        response = {
             "probe": choice.probe.to_dict(),
             "expected_info_bits": bits,
             "alternative_probe": runner_up.probe.to_dict() if runner_up else None,
@@ -108,6 +109,8 @@ class LessonStore:
             "tied": tied,
             "reason": reason,
         }
+        session.advice[len(session.history)] = response
+        return response
 
     def predict(self, token: str, probe: dict) -> dict:
         session = self._sessions[token]
@@ -150,7 +153,12 @@ class LessonStore:
         session.belief = session.belief.update(selected, observed, self._sensor)
         forecast = session.predictions.pop(selected, None)
         completed = complete_counterfactual(forecast, observed) if forecast else None
-        entry = {"probe": selected.to_dict(), "observation": observed.to_dict(), "forecast": completed}
+        entry = {
+            "probe": selected.to_dict(),
+            "observation": observed.to_dict(),
+            "forecast": completed,
+            "recommendation": session.advice.pop(len(session.history), None),
+        }
         session.history.append(entry)
         return {
             "observation": observed.to_dict(),
@@ -164,4 +172,21 @@ class LessonStore:
     def reveal(self, token: str) -> dict:
         session = self._sessions[token]
         session.revealed = True
-        return {"hidden_world": session.hidden.to_dict(), "observations": list(session.history)}
+        weights = session.belief.posterior()
+        favored = int(np.argmax(weights))
+        limit = self.advise_limit(token)
+        conclusion = (
+            limit["reason"] if limit["unresolved"] else
+            f"Current evidence most favors candidate {favored + 1} at {float(weights[favored]) * 100:.1f}%. This is a model-based conclusion, not certainty."
+        )
+        return {
+            "hidden_world": session.hidden.to_dict(),
+            "observations": list(session.history),
+            "feedback": {
+                "probe_count": len(session.history),
+                "entropy_bits": session.belief.entropy(),
+                "candidate_probabilities": [float(weight) for weight in weights],
+                "conclusion": conclusion,
+                "limit": limit,
+            },
+        }
