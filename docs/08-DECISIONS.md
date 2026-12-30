@@ -15,6 +15,7 @@ Record a decision with UTC date, caller, reason, affected files and whether a ru
 | D-09 | R-11 demo-video capture assigned to seat C (Forge) by the lead; the rung's owner stays P (Videx) and the storyboard in `docs/06-DEMO.md` stays the capture spec. | L/I | lead instruction 30 Dec 2026; prompt `prompts/05-forge-demo-video.md` |
 | D-10 | Team name for the proposal: **Barmp**; affiliations and individual roles still to be confirmed by the lead. | L | given 30 Dec 2026; deck updated |
 | D-11 | Commit and push directly to `main` for every change; no `r/<rung>-<slug>` branches and no pull requests. Old rung branches on the remote are history and were deleted. | L | adopted 30 Dec 2026; `AGENTS.md`, `docs/05-WORKFLOW.md`, `docs/09-WRAP.md`, `skills/rung/SKILL.md`, `prompts/*` updated |
+| D-12 | New rung **R-21** (UI validation and improvement pass, Stage 2, owner I) added at the lead's request; scope exception: Rho may make presentation-only edits under `lab/ui/**` for it. R-13 now also waits on R-21. | L | added 30 Dec 2026; `docs/03-LADDER.md`, `docs/05-WORKFLOW.md` |
 
 ## Provenance ledger to complete at R-01 and R-10
 

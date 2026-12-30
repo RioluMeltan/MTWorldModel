@@ -12,7 +12,7 @@ The first checkout reads `AGENTS.md`, brief, contracts, ladder, evaluation and d
 | --- | --- | --- |
 | E / Khepra | imported engine integration, `lab/agent/**`, `lab/api/**`, engine/agent tests, `reports/**`, `progress/khepra.md` | R-01 source baseline |
 | P / Videx | `lab/ui/**`, browser tests, design assets, `progress/videx.md` | R-03 wireframe with fixture |
-| I / Rho | `docs/**` except rung status cells, `slides/**`, `prompts/**`, `progress/rho.md` | R-04 proposal outline |
+| I / Rho | `docs/**` except rung status cells, `slides/**`, `prompts/**`, `progress/rho.md`; for R-21 only, presentation-only edits under `lab/ui/**` (lead scope exception) | R-04 proposal outline |
 | C / Forge | code fixes under `lab/**`, `bbx/**`, `tests/**`, `tools/**` for lead-assigned code problems, `progress/forge.md` | break-fix on open code issues |
 | L / lead | `progress/lead.md`, private registration/submission | R-00 registration |
 
