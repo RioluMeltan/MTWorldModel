@@ -1,6 +1,6 @@
 # 03 — Rung ladder
 
-**STATE:** `STAGE 1 OPEN · R-05 through R-08 accepted; R-09 evaluation next; teammate lesson check and lead registration R-00 pending · submission target 2 Jan 2027 · organizer deadline 3 Jan 2027`
+**STATE:** `STAGE 1 ENGINEERING COMPLETE · R-05 through R-09 accepted; teammate lesson check and lead registration R-00 pending · submission target 2 Jan 2027 · organizer deadline 3 Jan 2027`
 
 Only work in the open stage, except independent documentation rungs marked `parallel`. Read `docs/05-WORKFLOW.md` before changing a status. `[ ]` todo, `[~]` claimed, `[x]` accepted, `[!]` cut by lead. Rungs above the submission line are optional and never delay delivery. Estimates are planning guesses, not promises.
 
@@ -28,7 +28,7 @@ Lead registration R-00 stays actionable across engineering stages until complete
 | R-06 | Live learner UI | P | R-02, R-03 | A learner can start, choose a probe, ask the agent, run a probe and see alternatives update using the live API. Browser check covers small and desktop view; no truth revealed in network payload before reveal. | 4–6 h | [x] |
 | R-07 | Prediction, ambiguity and reveal | E | R-05 | Forecast of an unrun probe is saved/displayed before its observation; known ambiguous pair is labelled unresolved; extra-measurement suggestion passes independent simulator check; explicit reveal ends lesson. | 3–5 h | [x] |
 | R-08 | Lesson feedback and end screen | P | R-06, R-07 | End screen reports learner probe sequence, agent recommendation at each step, supported conclusion, and uncertainty without inventing a grade or learning gain. One complete session works without manual API calls. | 2–4 h | [x] |
-| R-09 | New-product evaluation | E | R-07 | Generate a saved report from fixed seed, stated sample and commands: boundary checks, recommendation-versus-baseline measurement and ambiguous-case check. State any missing human learning check explicitly. | 2–4 h | [ ] |
+| R-09 | New-product evaluation | E | R-07 | Generate a saved report from fixed seed, stated sample and commands: boundary checks, recommendation-versus-baseline measurement and ambiguous-case check. State any missing human learning check explicitly. | 2–4 h | [x] |
 
 **S1 evidence:** R-05 through R-08 accepted on the same integrated commit; one teammate not implementing the UI completes the lesson. The technical report may be produced in parallel.
 

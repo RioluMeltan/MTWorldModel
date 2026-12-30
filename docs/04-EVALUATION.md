@@ -1,6 +1,6 @@
 # 04 — Evaluation and claim ledger
 
-This document defines evidence to collect; it does not state that the new prototype passed. Store generated outputs in `reports/` and link the exact commit, command, random seed and dependencies. Never hand-edit numbers into a generated report.
+This document defines evidence to collect. The bounded synthetic R-09 checks have now been generated in [the evaluation report](../reports/lab_evaluation.md), with raw per-case values and hashes in [JSON](../reports/lab_evaluation.json). Regenerate with `python -m tools.evaluate_lab`; never hand-edit generated numbers. A nonbuilder walkthrough and human learning check remain unmeasured.
 
 | Question | Protocol | Baseline | Failure interpretation |
 | --- | --- | --- | --- |

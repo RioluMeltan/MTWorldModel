@@ -1,0 +1,165 @@
+{
+  "source_commit": "845f08c8a9ff615e95c1e5655db498636021988d",
+  "script_sha256": "2c698d482af77d08185385f52fd403f9e3d701296d94f266e73e9f0c0a6b0908",
+  "uv_lock_sha256": "e33fad381fc1071f03867212d937dbb46bc1ab542fb973bd377c3544bdb84ff6",
+  "command": "python -m tools.evaluate_lab",
+  "recommendation_comparison": {
+    "seed": 2027,
+    "sample_size": 12,
+    "protocol": "Twelve seeded, distinct two-world candidate sets sampled from the imported family. Compare expected information gain before any observation: agent's best of 27 legal probes, one seeded random probe, and fixed first probe. This is an internal synthetic comparison, not a learner study.",
+    "rows": [
+      {
+        "case": 1,
+        "world_indices": [
+          221,
+          950
+        ],
+        "agent_bits": 1.0,
+        "random_bits": 1.0,
+        "fixed_first_bits": 1.0
+      },
+      {
+        "case": 2,
+        "world_indices": [
+          27,
+          660
+        ],
+        "agent_bits": 1.0,
+        "random_bits": 1.0,
+        "fixed_first_bits": 1.0
+      },
+      {
+        "case": 3,
+        "world_indices": [
+          831,
+          1281
+        ],
+        "agent_bits": 1.0,
+        "random_bits": 1.0,
+        "fixed_first_bits": 0.0
+      },
+      {
+        "case": 4,
+        "world_indices": [
+          375,
+          816
+        ],
+        "agent_bits": 1.0,
+        "random_bits": 1.0,
+        "fixed_first_bits": 1.0
+      },
+      {
+        "case": 5,
+        "world_indices": [
+          712,
+          1219
+        ],
+        "agent_bits": 1.0,
+        "random_bits": 1.0,
+        "fixed_first_bits": 1.0
+      },
+      {
+        "case": 6,
+        "world_indices": [
+          566,
+          591
+        ],
+        "agent_bits": 1.0,
+        "random_bits": 0.0,
+        "fixed_first_bits": 1.0
+      },
+      {
+        "case": 7,
+        "world_indices": [
+          1248,
+          156
+        ],
+        "agent_bits": 1.0,
+        "random_bits": 1.0,
+        "fixed_first_bits": 1.0
+      },
+      {
+        "case": 8,
+        "world_indices": [
+          699,
+          618
+        ],
+        "agent_bits": 1.0,
+        "random_bits": 0.0,
+        "fixed_first_bits": 0.0
+      },
+      {
+        "case": 9,
+        "world_indices": [
+          521,
+          522
+        ],
+        "agent_bits": 1.0,
+        "random_bits": 0.0,
+        "fixed_first_bits": 0.0
+      },
+      {
+        "case": 10,
+        "world_indices": [
+          1036,
+          467
+        ],
+        "agent_bits": 1.0,
+        "random_bits": 1.0,
+        "fixed_first_bits": 1.0
+      },
+      {
+        "case": 11,
+        "world_indices": [
+          691,
+          708
+        ],
+        "agent_bits": 1.0,
+        "random_bits": 1.0,
+        "fixed_first_bits": 1.0
+      },
+      {
+        "case": 12,
+        "world_indices": [
+          815,
+          929
+        ],
+        "agent_bits": 1.0,
+        "random_bits": 0.0,
+        "fixed_first_bits": 0.0
+      }
+    ],
+    "mean_agent_bits": 1.0,
+    "mean_random_bits": 0.6666666666666666,
+    "mean_fixed_first_bits": 0.6666666666666666,
+    "agent_strictly_beats_random_cases": 4,
+    "agent_strictly_beats_fixed_cases": 4
+  },
+  "workflow_checks": {
+    "ordinary_payloads_without_hidden_layout": 6,
+    "forecast_saved_before_observation": true,
+    "reveal_only_after_explicit_call": true,
+    "one_step_trace_in_feedback": true
+  },
+  "ambiguity_check": {
+    "world_indices": [
+      193,
+      1194
+    ],
+    "standard_probes_tested": 27,
+    "same_noiseless_outputs_on_all_standard_probes": true,
+    "suggested_extra_probe": {
+      "entry": 1,
+      "angle": -45.0,
+      "speed": 2.0
+    },
+    "extra_probe_max_channel_difference": 3.0,
+    "extra_probe_separates_pair": true
+  },
+  "limitations": [
+    "All cases are simulated; no human learning or classroom outcome was measured.",
+    "The recommendation comparison uses two-world candidate sets and expected information, not diagnosis accuracy or task completion.",
+    "The ambiguity check uses noiseless equivalence. The added launch is a suggested extension, not currently a legal learner action.",
+    "Sessions are in memory and disappear on server restart."
+  ]
+}
