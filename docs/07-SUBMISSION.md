@@ -28,9 +28,9 @@ The page reviewed did not expose a stable direct URL for the competition form in
 | --- | --- | --- |
 | Registration and ID | lead’s private confirmation | pending |
 | Team eligibility | lead’s private check | pending |
-| PPT | `slides/BLACK-BOX-Lab-proposal.pptx` | draft built 30 Dec (R-10); team placeholder and lead claim review pending |
+| PPT | `slides/BLACK-BOX-Lab-proposal.pptx` | draft built 30 Dec (R-10); team name Barmp added, individual details and lead claim review pending |
 | Demo video/link | final lead-approved capture after R-11 | pending |
 | Working repo link | `https://github.com/RioluMeltan/MTWorldModel` | app on `main`; public access from a second account unverified |
-| Existing/new work disclosure | PPT + `docs/08-DECISIONS.md` | source provenance recorded; PPT disclosure pending |
+| Existing/new work disclosure | PPT + `docs/08-DECISIONS.md` | draft slide 8 separates prior engine and new learner work; lead approval pending |
 | Technical evidence | `reports/lab_evaluation.md` | generated; synthetic cases only |
 | Email delivery | lead’s sent email | pending |

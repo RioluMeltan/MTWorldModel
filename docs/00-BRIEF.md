@@ -20,7 +20,7 @@ The target user is an introductory science or engineering student learning to ch
 
 **Existing source:** `HACKATHON/MTTWorldModel` implements the finite board, probabilistic belief, probe selection, identifiability advisor, evaluation and judge-facing demo. It is a separate project with an MIT licence. Reuse requires preserving licence/provenance and disclosing pre-existing work in the contest proposal.
 
-**New work for this entry:** a learner-facing flow, human-versus-agent probe choice, grounded explanations, lesson feedback, a short study or usability check, and a proposal written for an educational user. Copying a simulation does not establish the value of the learning product. New evaluation must test the new interaction.
+**New work for this entry:** a learner-facing flow, human-versus-agent probe choice, grounded explanations, lesson feedback, and a proposal written for an educational user. A short learner study or usability check is planned, not completed. Copying a simulation does not establish the value of the learning product. New evaluation must test the new interaction.
 
 ## Claims to earn
 

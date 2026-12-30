@@ -8,8 +8,8 @@ Writes slides/BLACK-BOX-Lab-proposal.pptx. Every number on the slides is
 copied from reports/lab_evaluation.md (seed 2027, 12 two-world cases) or
 from docs/00-BRIEF.md / docs/03-LADDER.md. Screenshots in slides/assets/
 were captured from the live lesson at 1320 px desktop width, seed 0.
-Team names and student details are deliberately left as a placeholder for
-the lead (see progress/lead.md); never commit private identifiers.
+The team name is Barmp; affiliations and individual roles remain placeholders
+for the lead (see progress/lead.md); never commit private identifiers.
 """
 
 from pathlib import Path
@@ -143,14 +143,14 @@ notes(s, "Title slide. Entry: Open Track; category remains subject to the team's
 
 # ---------------------------------------------------------------- slide 2
 s = new_slide()
-band_header(s, "01 · PROBLEM AND USER", "Learners run experiments that confirm little")
+band_header(s, "01 · PROBLEM AND USER", "The next experiment should separate explanations")
 blocks = [
     ("Who. ", "Introductory science and engineering students learning how to design an experiment."),
     ("Task. ", "Given a hidden system and a small set of possible explanations, choose the "
                "measurement that tells them apart."),
-    ("Pain. ", "Standard lab exercises prescribe the steps. The skill that is actually being "
-               "assessed — deciding which experiment is worth running — is rarely practised or "
-               "made visible."),
+    ("Pain. ", "In a step-by-step lab exercise, the next measurement can already be prescribed. "
+               "This lesson asks the learner to choose it and shows how much each option is "
+               "expected to reveal."),
     ("The lesson. ", "One hidden simulated board, two candidate explanations, 27 legal "
                      "launches. Each learner choice is judged against the explanations that "
                      "remain possible."),
@@ -280,8 +280,8 @@ paras = [
          "size": 14.5, "color": TEXT}]},
     {"size": 14.5, "space_after": 12, "line_spacing": 1.1, "runs": [
         {"text": "The agent says so. ", "bold": True, "color": ACCENT, "size": 14.5},
-        {"text": "It reports 0.00 expected bits for every remaining legal test and states that more "
-                 "standard launches cannot distinguish them — instead of picking a probe at random.",
+        {"text": "It reports 0.00 expected bits for every remaining legal test. The UI still "
+                 "highlights a tied legal probe, but explains that standard launches cannot distinguish the boards.",
          "size": 14.5, "color": TEXT}]},
     {"size": 14.5, "space_after": 12, "line_spacing": 1.1, "runs": [
         {"text": "It names the measurement that would. ", "bold": True, "color": ACCENT, "size": 14.5},
