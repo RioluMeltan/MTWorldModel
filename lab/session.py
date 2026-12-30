@@ -76,10 +76,25 @@ class LessonStore:
             raise ValueError("no legal probes remain")
         choice = self._selector.select(session.belief, unused, self._sensor, self._sim.simulate_grid)
         bits = float(choice.rationale["expected_info_bits"])
+        alternatives = [p for p in unused if p != choice.probe]
+        runner_up = self._selector.select(session.belief, alternatives, self._sensor, self._sim.simulate_grid) if alternatives else None
+        other_bits = float(runner_up.rationale["expected_info_bits"]) if runner_up else None
+        tied = other_bits is not None and abs(bits - other_bits) < 1e-6
+        if bits < 1e-6:
+            reason = "No remaining legal test is expected to reduce uncertainty under the current model."
+        elif other_bits is None:
+            reason = f"This is the last legal test; expected uncertainty reduction is {bits:.2f} bits."
+        elif tied:
+            reason = f"Several tests are tied at about {bits:.2f} bits of expected uncertainty reduction."
+        else:
+            reason = f"This test has the highest expected uncertainty reduction: {bits:.2f} bits, versus {other_bits:.2f} bits for the next option."
         return {
             "probe": choice.probe.to_dict(),
             "expected_info_bits": bits,
-            "reason": f"This test is expected to reduce uncertainty by {bits:.2f} bits in the current candidate set.",
+            "alternative_probe": runner_up.probe.to_dict() if runner_up else None,
+            "alternative_expected_info_bits": other_bits,
+            "tied": tied,
+            "reason": reason,
         }
 
     def submit_probe(self, token: str, probe: dict) -> dict:
