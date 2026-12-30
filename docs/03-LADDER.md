@@ -1,6 +1,6 @@
 # 03 — Rung ladder
 
-**STATE:** `STAGE 2 OPEN · Stage 1 engineering complete; nonbuilder lesson check and lead registration R-00 pending · submission target 2 Jan 2027 · organizer deadline 3 Jan 2027`
+**STATE:** `STAGE 2 OPEN · S1 lesson gate complete; lead registration R-00 pending · submission target 2 Jan 2027 · organizer deadline 3 Jan 2027`
 
 Only work in the open stage, except independent documentation rungs marked `parallel`. Read `docs/05-WORKFLOW.md` before changing a status. `[ ]` todo, `[~]` claimed, `[x]` accepted, `[!]` cut by lead. Rungs above the submission line are optional and never delay delivery. Estimates are planning guesses, not promises.
 
@@ -30,7 +30,7 @@ Lead registration R-00 stays actionable across engineering stages until complete
 | R-08 | Lesson feedback and end screen | P | R-06, R-07 | End screen reports learner probe sequence, agent recommendation at each step, supported conclusion, and uncertainty without inventing a grade or learning gain. One complete session works without manual API calls. | 2–4 h | [x] |
 | R-09 | New-product evaluation | E | R-07 | Generate a saved report from fixed seed, stated sample and commands: boundary checks, recommendation-versus-baseline measurement and ambiguous-case check. State any missing human learning check explicitly. | 2–4 h | [x] |
 
-**S1 evidence:** R-05 through R-08 accepted on the same integrated commit; one teammate not implementing the UI completes the lesson. The technical report may be produced in parallel.
+**S1 evidence:** R-05 through R-08 accepted on the same integrated commit; a nonbuilder completed both live lesson modes in Chrome (`reports/nonbuilder_walkthrough.md`). The bounded technical report is in `reports/lab_evaluation.md`.
 
 ## Stage 2 — submission package (1–2 Jan; freeze on 2 Jan)
 
