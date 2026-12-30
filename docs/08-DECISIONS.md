@@ -12,6 +12,8 @@ Record a decision with UTC date, caller, reason, affected files and whether a ru
 | D-06 | GitHub remote URL for this repository: `https://github.com/RioluMeltan/MTWorldModel`. Separate from prior `MTTWorldModel`. | L | supplied 30 Dec 2026 |
 | D-07 | Video format/length beyond organizer's stated video requirement. | I | internal target 2–3 min; organizer rule not known |
 | D-08 | Register seat C (Forge, local OpenCode) for code problems; Rho keeps documentation, proposal, evidence and integration coordination. | L | adopted 30 Dec 2026 |
+| D-09 | R-11 demo-video capture assigned to seat C (Forge) by the lead; the rung's owner stays P (Videx) and the storyboard in `docs/06-DEMO.md` stays the capture spec. | L/I | lead instruction 30 Dec 2026; prompt `prompts/05-forge-demo-video.md` |
+| D-10 | Team name for the proposal: **Barmp**; affiliations and individual roles still to be confirmed by the lead. | L | given 30 Dec 2026; deck updated |
 
 ## Provenance ledger to complete at R-01 and R-10
 

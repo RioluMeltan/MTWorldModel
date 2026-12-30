@@ -133,12 +133,13 @@ shape(s, 0.85, 6.15, 11.6, 0.015, kind=MSO_SHAPE.RECTANGLE, fill=BORDER, line=No
 textbox(s, 0.85, 6.3, 11.6, 0.7, [
     {"runs": [{"text": "Proposal v1 · 30 December 2026 · Submit by 3 January 2027",
                "size": 12, "color": MUTED}], "space_after": 3},
-    {"runs": [{"text": "Team: [names, affiliations, roles — supplied by the lead before export]",
+    {"runs": [{"text": "Team: Barmp · affiliations and individual roles to be confirmed before export",
                "size": 12, "color": MUTED}]},
 ])
 notes(s, "Title slide. Entry: Open Track; category remains subject to the team's eligibility "
-         "check (docs/08-DECISIONS.md D-02). Insert team names, affiliations and roles from "
-         "the lead; never put the application ID or student documents in the slide.")
+         "check (docs/08-DECISIONS.md D-02). Team name: Barmp; affiliations and individual "
+         "roles are still to be confirmed by the lead; never put the application ID or "
+         "student documents in the slide.")
 
 # ---------------------------------------------------------------- slide 2
 s = new_slide()
@@ -448,18 +449,20 @@ for i, row in enumerate(rows):
         run.font.color.rgb = RGBColor.from_string(ACCENT if i == 0 else TEXT if j == 0 else MUTED)
 
 textbox(s, 8.25, 1.72, 4.45, 0.3,
-        [{"runs": [{"text": "TEAM AND SEATS", "size": 10.5, "bold": True, "color": TEAL}]}])
+        [{"runs": [{"text": "TEAM BARMP — SEATS", "size": 10.5, "bold": True, "color": TEAL}]}])
 team = [
     {"size": 11.5, "space_after": 7, "runs": [{"text": "Lead — ", "bold": True, "color": ACCENT},
                                               {"text": "product decisions, registration, submission", "color": TEXT}]},
     {"size": 11.5, "space_after": 7, "runs": [{"text": "Rho — ", "bold": True, "color": ACCENT},
                                               {"text": "proposal, evidence ledger, integration (DeepSeek seat)", "color": TEXT}]},
+    {"size": 11.5, "space_after": 7, "runs": [{"text": "Forge — ", "bold": True, "color": ACCENT},
+                                              {"text": "code fixes, tests and tooling (local OpenCode seat)", "color": TEXT}]},
     {"size": 11.5, "space_after": 7, "runs": [{"text": "Videx — ", "bold": True, "color": ACCENT},
                                               {"text": "learner interface and demo surface (Codex seat)", "color": TEXT}]},
     {"size": 11.5, "space_after": 7, "runs": [{"text": "Khepra — ", "bold": True, "color": ACCENT},
                                               {"text": "engine adapter and evaluation harness (Codex seat)", "color": TEXT}]},
     {"size": 10.5, "space_after": 0, "runs": [
-        {"text": "[Team names, affiliations and category eligibility — supplied by the lead before export]",
+        {"text": "Affiliations, roles and category eligibility to be confirmed by the lead before export",
          "color": MUTED, "italic": True}]},
 ]
 textbox(s, 8.25, 2.05, 4.45, 2.6, team)
@@ -481,8 +484,9 @@ textbox(s, 0.85, 5.5, 6.9, 1.05, [
 ])
 notes(s, "Team, provenance and next steps (organizer requirement: team roles, originality and "
          "resource disclosure, previous work, supporting links). Disclose the reused MTTWorldModel "
-         "engine explicitly — it predates this competition. Fill in team names and affiliations "
-         "from the lead before export; never include the application ID.")
+         "engine explicitly — it predates this competition. Team name is Barmp; affiliations and "
+         "individual roles are still to be confirmed by the lead before export; never include "
+         "the application ID.")
 
 prs.save(OUT)
 print(f"wrote {OUT} ({OUT.stat().st_size} bytes, {len(prs.slides)} slides)")
