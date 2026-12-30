@@ -1,6 +1,6 @@
 # 03 — Rung ladder
 
-**STATE:** `STAGE 1 ENGINEERING COMPLETE · R-05 through R-09 accepted; teammate lesson check and lead registration R-00 pending · submission target 2 Jan 2027 · organizer deadline 3 Jan 2027`
+**STATE:** `STAGE 2 OPEN · Stage 1 engineering complete; nonbuilder lesson check and lead registration R-00 pending · submission target 2 Jan 2027 · organizer deadline 3 Jan 2027`
 
 Only work in the open stage, except independent documentation rungs marked `parallel`. Read `docs/05-WORKFLOW.md` before changing a status. `[ ]` todo, `[~]` claimed, `[x]` accepted, `[!]` cut by lead. Rungs above the submission line are optional and never delay delivery. Estimates are planning guesses, not promises.
 

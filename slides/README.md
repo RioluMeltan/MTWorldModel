@@ -7,4 +7,4 @@ Rho creates `outline.md` in R-04 and the deck in R-10.
 - `build_deck.py` — rebuilds the deck; needs any Python with `python-pptx`.
 - `assets/` — screenshots captured from the live lesson (`uv run uvicorn lab.web:app`, seed 0, 1320 px desktop width).
 
-Before export: fill the team placeholder on slides 1 and 8 from the lead, confirm the entry category, and check every claim against `reports/lab_evaluation.md` and `docs/11-BASELINE.md`. The lead reviews each factual claim before submission. Never add the application ID, student documents or personal contact details.
+Before export: fill the team placeholder on slides 1 and 8 from the lead, confirm the entry category, and check every claim against `reports/lab_evaluation.md` and `docs/11-BASELINE.md`. The lead reviews each factual claim before submission. The cover deliberately omits an unconfirmed Student Group label. Never add the application ID, student documents or personal contact details.

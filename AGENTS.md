@@ -28,4 +28,4 @@ Assigned names are used in prompts and status reports. A seat is an independent 
 
 ## Immediate reality check
 
-As of 30 December 2026 UTC, this repository contains coordination files only. No tool, model, or product test should be reported as passed until a seat runs it in this repository. The organizer deadline is 3 January 2027; the registration ID may take three working days, so the lead's registration action is urgent.
+As of 30 December 2026 UTC, the live learner app, synthetic evaluation, reproducibility notes and proposal draft are in this repository. Check the relevant rung evidence before reporting a pass. The organizer deadline is 3 January 2027; the registration ID may take three working days, so the lead's registration action is urgent.

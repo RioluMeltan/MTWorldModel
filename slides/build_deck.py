@@ -116,7 +116,7 @@ def notes(slide, text):
 s = new_slide()
 shape(s, 0.0, 0.0, 0.14, 7.5, kind=MSO_SHAPE.RECTANGLE, fill=ACCENT, line=None)
 textbox(s, 0.85, 0.95, 11.5, 0.3,
-        [{"runs": [{"text": "HONG KONG AI AGENTS CHALLENGE  ·  OPEN TRACK  ·  STUDENT GROUP",
+        [{"runs": [{"text": "HONG KONG AI AGENTS CHALLENGE  ·  OPEN TRACK",
                      "size": 12, "bold": True, "color": TEAL}]}])
 textbox(s, 0.85, 1.45, 11.5, 1.2,
         [{"runs": [{"text": "BLACK BOX Lab", "size": 60, "bold": True, "color": TEXT}]}])
@@ -136,7 +136,7 @@ textbox(s, 0.85, 6.3, 11.6, 0.7, [
     {"runs": [{"text": "Team: [names, affiliations, roles — supplied by the lead before export]",
                "size": 12, "color": MUTED}]},
 ])
-notes(s, "Title slide. Entry: Open Track, Student Group — subject to the team's eligibility "
+notes(s, "Title slide. Entry: Open Track; category remains subject to the team's eligibility "
          "check (docs/08-DECISIONS.md D-02). Insert team names, affiliations and roles from "
          "the lead; never put the application ID or student documents in the slide.")
 
@@ -459,7 +459,7 @@ team = [
     {"size": 11.5, "space_after": 7, "runs": [{"text": "Khepra — ", "bold": True, "color": ACCENT},
                                               {"text": "engine adapter and evaluation harness (Codex seat)", "color": TEXT}]},
     {"size": 10.5, "space_after": 0, "runs": [
-        {"text": "[Team names, affiliations and student status — supplied by the lead before export]",
+        {"text": "[Team names, affiliations and category eligibility — supplied by the lead before export]",
          "color": MUTED, "italic": True}]},
 ]
 textbox(s, 8.25, 2.05, 4.45, 2.6, team)
