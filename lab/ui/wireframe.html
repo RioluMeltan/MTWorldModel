@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLACK BOX Lab — learner flow fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.45 system-ui, sans-serif; background: #08151c; color: #e7f4f4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 280px; }
+    button { font: inherit; cursor: pointer; border: 1px solid #66c9c5; background: #11303a; color: #e7f4f4; border-radius: .7rem; padding: .65rem .85rem; }
+    button:hover, button:focus-visible { background: #20515b; outline: 2px solid #d5f174; outline-offset: 2px; }
+    button:disabled { cursor: default; opacity: .5; outline: none; }
+    .primary { background: #d5f174; color: #08151c; border-color: #d5f174; font-weight: 700; }
+    .shell { max-width: 1120px; margin: auto; padding: 1.4rem; }
+    header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; border-bottom: 1px solid #32616a; padding-bottom: 1rem; }
+    h1 { margin: .15rem 0; font-size: clamp(1.65rem, 4vw, 2.4rem); }
+    h2 { margin-top: 0; font-size: 1.2rem; }
+    p { max-width: 70ch; }
+    .eyebrow { margin: 0; color: #92d2d0; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .badge { border: 1px solid #efbd70; color: #ffdb9a; padding: .35rem .55rem; border-radius: .5rem; font-size: .8rem; white-space: nowrap; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); gap: 1rem; margin-top: 1rem; }
+    .panel { border: 1px solid #32616a; border-radius: 1rem; background: #0c222c; padding: 1.1rem; min-width: 0; }
+    .stage { min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; }
+    .board { border: 1px dashed #53928f; min-height: 155px; border-radius: .8rem; display: grid; place-items: center; text-align: center; color: #9fc7c9; background: repeating-linear-gradient(0deg, #0e2a33, #0e2a33 24px, #12323a 25px); padding: 1rem; }
+    .board span { background: #0c222ce8; padding: .5rem; border-radius: .3rem; }
+    .actions, .probe-list { display: flex; gap: .55rem; flex-wrap: wrap; margin-top: 1rem; }
+    .probe-list button[aria-pressed="true"] { background: #d5f174; color: #08151c; }
+    .result { border-left: 4px solid #d5f174; padding: .55rem .8rem; background: #16313a; margin-top: 1rem; }
+    .muted { color: #a9c5c8; }
+    .step { margin-bottom: .9rem; color: #b8d8d8; }
+    ol { padding-left: 1.3rem; }
+    li { margin: .45rem 0; }
+    [hidden] { display: none !important; }
+    @media (max-width: 680px) { .shell { padding: .85rem; } header { display: block; } .badge { display: inline-block; margin-top: .6rem; } .grid { grid-template-columns: 1fr; } .stage { min-height: 250px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div><p class="eyebrow">BLACK BOX Lab · Prototype flow</p><h1>Learn to choose the next experiment</h1></div>
+      <span class="badge">FIXTURE DATA · No live agent connected</span>
+    </header>
+    <div class="grid">
+      <main class="panel stage" aria-live="polite">
+        <div>
+          <p id="step" class="step">Step 1 of 6 · Start</p>
+          <h2 id="title">What is inside the hidden board?</h2>
+          <p id="description">A ball passes through a sealed board. Your job is to choose tests that narrow down what may be inside.</p>
+          <div class="board" id="board"><span>Hidden system · nothing revealed yet</span></div>
+          <div id="probe-list" class="probe-list" role="group" aria-label="Choose a probe" hidden></div>
+          <div class="result" id="result" hidden></div>
+        </div>
+        <div class="actions" id="actions"></div>
+      </main>
+      <aside class="panel">
+        <p class="eyebrow">Lesson notebook</p>
+        <h2>What do we know?</h2>
+        <p id="uncertainty">Four candidate explanations remain. The board is still hidden.</p>
+        <ol id="history"><li>Choose a test or ask the agent for one.</li></ol>
+        <p class="muted">This fixture shows the intended states and wording. R-06 connects it to real observations and the agent.</p>
+      </aside>
+    </div>
+  </div>
+  <script>
+    const probes = [
+      {id: 'A', label: 'Left · 0° · speed 3'},
+      {id: 'B', label: 'Centre · +30° · speed 3'},
+      {id: 'C', label: 'Right · −30° · speed 3'}
+    ];
+    let screen = 0, chosen = null, asked = false;
+    const $ = id => document.getElementById(id);
+    const screens = [
+      ['Start', 'What is inside the hidden board?', 'A ball passes through a sealed board. Your job is to choose tests that narrow down what may be inside.'],
+      ['Choose', 'Choose your first experiment', 'Select a launch. You can ask the agent which test it would choose and why.'],
+      ['Observe', 'What did your test show?', 'The sample observation has arrived. Compare it with the explanations that were possible before the test.'],
+      ['Predict', 'Predict an untried test', 'A prediction should be committed before the test is run. The live build will record that order.'],
+      ['Limit', 'Can these explanations be separated?', 'In this sample, the normal tests cannot distinguish the final pair. The agent should say so plainly.'],
+      ['Reveal', 'Open the box and reflect', 'The sample layout is revealed. Review which test helped and which conclusion the evidence supported.']
+    ];
+    function action(label, fn, primary=false) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      if (primary) b.className = 'primary'; b.addEventListener('click', fn); $('actions').append(b);
+    }
+    function render() {
+      const [step, title, description] = screens[screen];
+      $('step').textContent = `Step ${screen+1} of 6 · ${step}`;
+      $('title').textContent = title; $('description').textContent = description;
+      $('actions').replaceChildren(); $('result').hidden = true; $('probe-list').hidden = screen !== 1;
+      $('board').innerHTML = screen === 5 ? '<span>Fixture reveal: peg in slot 3 · wall in slot 7 · friction in slot 10</span>' : '<span>Hidden system · nothing revealed yet</span>';
+      if (screen === 0) action('Start lesson', () => {screen = 1; render();}, true);
+      if (screen === 1) {
+        const list = $('probe-list'); list.replaceChildren();
+        for (const probe of probes) { const b = document.createElement('button'); b.type='button'; b.textContent=probe.label; b.setAttribute('aria-pressed', String(chosen === probe.id)); b.addEventListener('click', () => { chosen=probe.id; render(); }); list.append(b); }
+        action('Ask the agent', () => { asked=true; $('result').hidden=false; $('result').textContent='Fixture recommendation: Probe B. Its possible outcomes split the four candidates into smaller groups; Probe A does not. Live scores arrive in R-05.'; });
+        if (asked) { $('result').hidden=false; $('result').textContent='Fixture recommendation: Probe B. Its possible outcomes split the four candidates into smaller groups; Probe A does not. Live scores arrive in R-05.'; }
+        action('Run selected probe', () => {screen=2; render();}, true);
+        $('actions').lastChild.disabled = chosen === null;
+      }
+      if (screen === 2) {
+        $('result').hidden=false; $('result').textContent=`Fixture observation for Probe ${chosen}: exit position 5.1, speed 2.2, time 3.4. Two of four candidate explanations remain.`;
+        $('uncertainty').textContent='Two candidate explanations remain after the sample observation.';
+        $('history').innerHTML=`<li>Ran Probe ${chosen}; received an observation.</li><li>Two candidates remain (fixture count).</li>`;
+        action('Make a prediction', () => {screen=3; render();}, true);
+      }
+      if (screen === 3) {
+        $('result').hidden=false; $('result').textContent='Fixture forecast recorded before test: Probe C exit position 6.0 ± 0.5. This is illustrative, not computed by the live engine.';
+        action('Run predicted test', () => {screen=4; render();}, true);
+      }
+      if (screen === 4) {
+        $('result').hidden=false; $('result').textContent='Fixture limit: the two remaining explanations agree on all normal launches. An extra +45° launch could separate them; the live build must verify this.';
+        $('uncertainty').textContent='Two explanations remain. The normal probe set cannot resolve them in this fixture.';
+        action('Reveal and review', () => {screen=5; render();}, true);
+      }
+      if (screen === 5) {
+        $('result').hidden=false; $('result').textContent='Feedback: Probe B was informative in this sample. The unresolved pair should have been reported as uncertain, not guessed.';
+        $('history').innerHTML += '<li>Revealed the sample hidden layout and reviewed the evidence.</li>';
+        action('Restart fixture', () => { screen=0; chosen=null; asked=false; $('history').innerHTML='<li>Choose a test or ask the agent for one.</li>'; $('uncertainty').textContent='Four candidate explanations remain. The board is still hidden.'; render(); });
+      }
+    }
+    render();
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 03 — Rung ladder
 
-**STATE:** `STAGE 0 OPEN · R-01 and R-02 accepted · R-03 learner wireframe and R-04 proposal outline remain · submission target 2 Jan 2027 · organizer deadline 3 Jan 2027`
+**STATE:** `STAGE 0 OPEN · R-01–R-03 accepted · R-04 proposal outline remains · submission target 2 Jan 2027 · organizer deadline 3 Jan 2027`
 
 Only work in the open stage, except independent documentation rungs marked `parallel`. Read `docs/05-WORKFLOW.md` before changing a status. `[ ]` todo, `[~]` claimed, `[x]` accepted, `[!]` cut by lead. Rungs above the submission line are optional and never delay delivery. Estimates are planning guesses, not promises.
 
@@ -13,7 +13,7 @@ Only work in the open stage, except independent documentation rungs marked `para
 | R-00 | Registration and team eligibility | L | — | Lead completes official online form, privately records confirmation status and planned category; verifies all team members fit category. Application ID never enters repo. | immediate | [ ] |
 | R-01 | Source baseline import | E | — | Bring the chosen, fixed snapshot of `MTTWorldModel` into this repo with MIT licence, commit/hash and provenance recorded in `docs/08-DECISIONS.md`; install and run its relevant engine tests; record exact command and result. No `.git`, secret or old submission artifact copied. | 2–4 h | [x] |
 | R-02 | Lesson contract and fixture | E | R-01 | Python/API shapes implement `docs/02-CONTRACTS.md`; one fixed lesson fixture yields legal probes, a recommendation, an observation and reveal; boundary test shows standard responses have no hidden layout. | 2–4 h | [x] |
-| R-03 | Learner flow wireframe | P | — | One clickable or static page mock covers start, choose probe, ask agent, prediction, unresolved state and reveal; checked at 375 px and desktop width; uses fixture data, no fake inference claim. | 2–4 h | [ ] |
+| R-03 | Learner flow wireframe | P | — | One clickable or static page mock covers start, choose probe, ask agent, prediction, unresolved state and reveal; checked at 375 px and desktop width; uses fixture data, no fake inference claim. | 2–4 h | [x] |
 | R-04 | Proposal outline | I | parallel | PPT outline maps each official content requirement to a slide and evidence source; marks unverified claims as pending; team names and ID left private. | 1–2 h | [ ] |
 
 **S0 evidence:** R-01 and R-02 accepted; R-03 can proceed in parallel. Do not require the application ID to write code.

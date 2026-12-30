@@ -15,6 +15,8 @@ This repository plans an **adaptive investigation coach** for the Hong Kong AI A
 
 Run `python tools/ladder_status.py` to see ready and blocked rungs in the open stage. The script reads the ladder; it never claims work or edits statuses.
 
+The [learner wireframe](lab/ui/wireframe.html) is a fixture-backed six-step preview. It clearly labels its data as sample content; R-06 will connect the interface to the live agent session.
+
 ## Submission clock
 
 Cyberport lists **3 January 2027** as the deadline for registration and entry materials. The required package is a proposal in PPT format and a demo video (an online link is allowed), emailed after the application ID arrives. See [submission runbook](docs/07-SUBMISSION.md) for the current source and checklist. The local target to freeze the package is **2 January**, leaving 3 January for delivery and receipt checks. This is a team target, not an organizer rule.
