@@ -29,7 +29,7 @@ If `uv` is available, `uv sync --locked` uses the included `uv.lock`, then `uv r
 - Clean local clone of `main` at `c4801e4` on 30 Dec 2026; Python 3.12 virtual environment created from scratch. `pip install -e . pytest` succeeded with `numpy 2.6.0`, `fastapi 0.170.4`, `uvicorn 0.58.0` and `pytest 9.2.0` among the installed packages.
 - The nine-file lesson and relevant engine test command above passed. The app started with Uvicorn on `127.0.0.1:8765`; `tools/smoke_lab.py` passed recommendation, forecast, observation, ambiguity, belief update and truth-boundary checks.
 - The imported *whole* legacy suite is not a Lab gate: five old tests depend on source-project docs or presentation material that was deliberately not imported. See [baseline record](11-BASELINE.md).
-- Package metadata was subsequently updated to include both `bbx` and `lab` in the wheel. The clean-clone install and smoke check must be rerun on that update before R-12 is accepted.
+- At `f2e5d2f`, the updated package was fetched into the temporary clean clone, reinstalled, and the same test and HTTP smoke commands passed. A built wheel was inspected: `bbx/belief.py`, `lab/session.py`, `lab/web.py` and `lab/ui/index.html` were present. No external demo link has been offered, so no public-link check was possible.
 
 ## Shareable artifacts
 
