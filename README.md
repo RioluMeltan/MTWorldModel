@@ -4,7 +4,7 @@ If you received the ZIP from a teammate, begin with `START-HERE-FOR-FRIEND.md` a
 
 This repository plans an **adaptive investigation coach** for the Hong Kong AI Agents Challenge. A learner explores a hidden simulated system. The agent recommends an informative next experiment, explains the remaining possibilities, predicts an untried experiment, and says when the available measurements cannot settle the answer. The initial lesson uses the existing BLACK BOX ball-board simulator. It is an educational prototype, not a validated diagnostic tool.
 
-**Current state:** planning and coordination scaffold only. No application code, registration, application ID, video, or submission has been completed in this repository. The existing codebase is in the separate `HACKATHON/MTTWorldModel` project; this repo does not silently copy it.
+**Current state:** the prior BLACK BOX engine has been imported as a fixed baseline for R-01. The new Lab lesson, registration, application ID, video, and submission are not complete. See [baseline provenance](docs/11-BASELINE.md) before treating old engine results as evidence for this entry.
 
 ## Start here
 
@@ -34,6 +34,7 @@ Cyberport lists **3 January 2027** as the deadline for registration and entry ma
 | `docs/08-DECISIONS.md` | Open decisions and change log |
 | `docs/09-WRAP.md` | Freeze and integration procedure |
 | `docs/10-STACK.md` | Three-machine allocation and cost/quality rule |
+| `docs/11-BASELINE.md` | Imported engine provenance and test limits |
 | `progress/` | One log per seat |
 | `prompts/` | Ready-to-send start and wrap prompts |
 

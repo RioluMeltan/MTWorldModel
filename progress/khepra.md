@@ -1,3 +1,5 @@
 # Khepra — engine seat log
 
-No rungs claimed. Append JOIN, CLAIM, DONE, BLOCKED and FINAL entries with UTC times and evidence links.
+2026-12-30 03:11 UTC · JOIN Khepra · lead requested source-rung setup on new repo.
+2026-12-30 03:12 UTC · CLAIM R-01 · branch `r/R-01-source-baseline`.
+2026-12-30 03:16 UTC · ACCEPT R-01 · 58 tracked files from source commit `b81eeaefd29c357015a33dfddcf145f897444ace`; relevant engine suite passed using source venv; see `docs/11-BASELINE.md` for command and full-suite caveat.
