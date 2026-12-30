@@ -2,6 +2,8 @@
 
 These are interface targets, not claims that the application exists yet. The adapter owner finalizes exact Python types in rung R-02 and records changes in `docs/08-DECISIONS.md` before other seats depend on them.
 
+**R-02 seam now available:** `lab.session.LessonStore` implements `create_lesson`, `state`, `recommend`, `submit_probe`, and `reveal` as an in-memory Python interface with JSON-ready public responses. `predict` and `advise_limit` remain R-07; web transport and persistence remain later integration work. Videx can use the R-02 fixture while building the learner UI.
+
 ## Existing engine seam
 
 The existing `bbx` engine supplies a public candidate family, legal `Probe` values, a deterministic predictor, an `Observation`, belief update, expected-information selector, and equivalence-class advisor. Import it with licence and version provenance. Do not change its core algorithms merely to make a demo example succeed.
