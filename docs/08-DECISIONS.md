@@ -17,8 +17,8 @@ Record a decision with UTC date, caller, reason, affected files and whether a ru
 | Component or claim | Origin and commit | Reused unchanged / modified / new | Evidence or licence |
 | --- | --- | --- | --- |
 | Hidden board simulator | `MTTWorldModel`, commit `b81eeae` | reused unchanged | MIT; engine tests in `docs/11-BASELINE.md` |
-| Belief/selector/ambiguity engine | `MTTWorldModel`, commit `b81eeae` | reused unchanged | Existing results remain prior work; no Lab evidence yet |
-| Learner flow and feedback | this repository, commit TBD | new | new demo and usability check |
+| Belief/selector/ambiguity engine | `MTTWorldModel`, commit `b81eeae` | reused unchanged | Existing engine results remain prior work; new Lab selector evaluation is in `reports/lab_evaluation.md` |
+| Learner flow and feedback | this repository, R-05 through R-08 | new | `lab/session.py`, `lab/web.py`, `lab/ui/index.html`, `tests/test_lab_session.py`; nonbuilder walkthrough pending |
 | Educational outcome claim | none yet | future | human data required |
 
 ## Change template

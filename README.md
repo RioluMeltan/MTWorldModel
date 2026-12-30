@@ -4,7 +4,7 @@ If you received the ZIP from a teammate, begin with `START-HERE-FOR-FRIEND.md` a
 
 This repository plans an **adaptive investigation coach** for the Hong Kong AI Agents Challenge. A learner explores a hidden simulated system. The agent recommends an informative next experiment, explains the remaining possibilities, predicts an untried experiment, and says when the available measurements cannot settle the answer. The initial lesson uses the existing BLACK BOX ball-board simulator. It is an educational prototype, not a validated diagnostic tool.
 
-**Current state:** the prior BLACK BOX engine is imported, and the live learner loop supports recommendations, forecasts, ambiguity guidance, experiments and a lesson review. Registration, teammate walkthrough, evaluation report, video and submission are separate open tasks. See [baseline provenance](docs/11-BASELINE.md) before treating old engine results as evidence for this entry.
+**Current state:** the prior BLACK BOX engine is imported, and the live learner loop supports recommendations, forecasts, ambiguity guidance, experiments and a lesson review. A bounded synthetic evaluation and editable proposal draft are available. Registration, teammate walkthrough, lead review of the proposal, video and submission remain open. See [baseline provenance](docs/11-BASELINE.md) before treating old engine results as evidence for this entry.
 
 ## Start here
 
@@ -39,6 +39,8 @@ Cyberport lists **3 January 2027** as the deadline for registration and entry ma
 | `docs/09-WRAP.md` | Freeze and integration procedure |
 | `docs/10-STACK.md` | Three-machine allocation and cost/quality rule |
 | `docs/11-BASELINE.md` | Imported engine provenance and test limits |
+| `docs/12-REPRODUCE.md` | Verified clean-clone setup and checks |
+| `slides/BLACK-BOX-Lab-proposal-draft.pptx` | Editable eight-slide proposal draft; needs team details and lead review |
 | `progress/` | One log per seat |
 | `prompts/` | Ready-to-send start and wrap prompts |
 
