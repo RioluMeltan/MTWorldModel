@@ -43,7 +43,8 @@ def main() -> None:
 
     print(state.group(1))
     for rung, (section, title, owner, deps, status) in rows.items():
-        if section != open_stage or status != "[ ]":
+        # Registration remains actionable for the lead even when engineering advances.
+        if (section != open_stage and rung != "R-00") or status != "[ ]":
             continue
         unmet = [dep for dep in DEP.findall(deps) if dep.startswith("R-") and rows[dep][4] != "[x]"]
         if unmet:
