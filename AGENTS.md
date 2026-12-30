@@ -7,7 +7,8 @@ Read `docs/00-BRIEF.md`, `docs/02-CONTRACTS.md`, `docs/03-LADDER.md`, `docs/05-W
 | Seat | Assigned name | Responsibility | Progress file |
 | --- | --- | --- | --- |
 | L | Team lead (user) | Product decisions, registration, real participant details, final submission | `progress/lead.md` |
-| I | Rho (DeepSeek seat) | Documentation, proposal, evidence ledger, integration coordination | `progress/rho.md` |
+| I | Rho (DeepSeek generalist seat) | Documentation, proposal, evidence ledger, integration coordination | `progress/rho.md` |
+| C | Forge (OpenCode code seat) | Code problems: implementation, debugging, tests and tooling; coordinates with Rho for docs/proposal/evidence | `progress/forge.md` |
 | P | Videx (Codex seat) | Student experience, web interface, demo surface | `progress/videx.md` |
 | E | Khepra (Codex seat) | Agent adapter, learning tasks, evaluation harness | `progress/khepra.md` |
 

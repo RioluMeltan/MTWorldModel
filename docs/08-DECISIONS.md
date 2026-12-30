@@ -11,6 +11,7 @@ Record a decision with UTC date, caller, reason, affected files and whether a ru
 | D-05 | No human learning-effect claim without a new user check. | All | adopted |
 | D-06 | GitHub remote URL for this repository: `https://github.com/RioluMeltan/MTWorldModel`. Separate from prior `MTTWorldModel`. | L | supplied 30 Dec 2026 |
 | D-07 | Video format/length beyond organizer's stated video requirement. | I | internal target 2–3 min; organizer rule not known |
+| D-08 | Register seat C (Forge, local OpenCode) for code problems; Rho keeps documentation, proposal, evidence and integration coordination. | L | adopted 30 Dec 2026 |
 
 ## Provenance ledger to complete at R-01 and R-10
 
@@ -24,3 +25,5 @@ Record a decision with UTC date, caller, reason, affected files and whether a ru
 ## Change template
 
 `<UTC> · <caller> · DECISION <ID>: <choice> · because <reason> · affects <files/rungs> · verification <check>`
+
+2026-12-30 04:13 UTC · L · DECISION D-08: register seat C (Forge, local OpenCode) for code problems and keep Rho on generalist documentation/proposal/evidence/integration work · because the lead split the DeepSeek seat by problem type · affects `AGENTS.md`, `docs/05-WORKFLOW.md`, `docs/10-STACK.md`, `progress/forge.md` · verification docs-only; no rung status changed.

@@ -13,9 +13,10 @@ The first checkout reads `AGENTS.md`, brief, contracts, ladder, evaluation and d
 | E / Khepra | imported engine integration, `lab/agent/**`, `lab/api/**`, engine/agent tests, `reports/**`, `progress/khepra.md` | R-01 source baseline |
 | P / Videx | `lab/ui/**`, browser tests, design assets, `progress/videx.md` | R-03 wireframe with fixture |
 | I / Rho | `docs/**` except rung status cells, `slides/**`, `prompts/**`, `progress/rho.md` | R-04 proposal outline |
+| C / Forge | code fixes under `lab/**`, `bbx/**`, `tests/**`, `tools/**` for lead-assigned code problems, `progress/forge.md` | break-fix on open code issues |
 | L / lead | `progress/lead.md`, private registration/submission | R-00 registration |
 
-R-02 establishes the new lesson interface. P can build against a fixture before that lands, then integrates after it merges. E never edits P's UI; P never implements hidden-world inference. I owns the wording and proposal, but cannot mark an untested product claim as passing. The lead makes final category, scope and submission decisions.
+R-02 establishes the new lesson interface. P can build against a fixture before that lands, then integrates after it merges. E never edits P's UI; P never implements hidden-world inference. I owns the wording and proposal, but cannot mark an untested product claim as passing. The lead makes final category, scope and submission decisions. Rho remains the generalist seat for documentation, proposal, evidence reconciliation and integration coordination; Forge handles code problems. Existing P/E module ownership applies while their rungs are open, and claiming another seat's rung still requires a lead reassignment.
 
 ## One rung at a time
 
