@@ -116,7 +116,7 @@ def notes(slide, text):
 s = new_slide()
 shape(s, 0.0, 0.0, 0.14, 7.5, kind=MSO_SHAPE.RECTANGLE, fill=ACCENT, line=None)
 textbox(s, 0.85, 0.95, 11.5, 0.3,
-        [{"runs": [{"text": "HONG KONG AI AGENTS CHALLENGE  ·  OPEN TRACK",
+        [{"runs": [{"text": "HONG KONG AI AGENTS CHALLENGE  ·  OPEN CHALLENGE  ·  STUDENT STREAM",
                      "size": 12, "bold": True, "color": TEAL}]}])
 textbox(s, 0.85, 1.45, 11.5, 1.2,
         [{"runs": [{"text": "BLACK BOX Lab", "size": 60, "bold": True, "color": TEXT}]}])
@@ -131,13 +131,13 @@ textbox(s, 0.85, 3.62, 10.6, 1.6, [
 ])
 shape(s, 0.85, 6.15, 11.6, 0.015, kind=MSO_SHAPE.RECTANGLE, fill=BORDER, line=None)
 textbox(s, 0.85, 6.3, 11.6, 0.7, [
-    {"runs": [{"text": "Proposal v1 · 30 December 2026 · Submit by 3 January 2027",
+    {"runs": [{"text": "Proposal draft · Submit by 3 January 2027, 11:59 PM HKT",
                "size": 12, "color": MUTED}], "space_after": 3},
     {"runs": [{"text": "Team: Barmp · affiliations and individual roles to be confirmed before export",
                "size": 12, "color": MUTED}]},
 ])
-notes(s, "Title slide. Entry: Open Track; category remains subject to the team's eligibility "
-         "check (docs/08-DECISIONS.md D-02). Team name: Barmp; affiliations and individual "
+notes(s, "Title slide. Organizer confirmation: Open Challenge - Student Stream; each member's "
+         "active-student eligibility remains to be verified (docs/08-DECISIONS.md D-02). Team name: Barmp; affiliations and individual "
          "roles are still to be confirmed by the lead; never put the application ID or "
          "student documents in the slide.")
 

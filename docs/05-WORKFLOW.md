@@ -2,7 +2,7 @@
 
 ## Start
 
-The lead has supplied the GitHub repository `https://github.com/RioluMeltan/MTWorldModel` and gives all three seats appropriate access. Do not point the start prompts at the old `MTTWorldModel` remote. Send `prompts/01-videx-start.md` to the product Codex teammate, `prompts/02-khepra-start.md` to the engine Codex teammate, and `prompts/03-rho-start.md` to DeepSeek. The lead registers with Cyberport separately and keeps the application ID private.
+The lead has supplied the GitHub repository `https://github.com/RioluMeltan/MTWorldModel` and gives all three seats appropriate access. Do not point the start prompts at the old `MTTWorldModel` remote. Send `prompts/01-videx-start.md` to the product Codex teammate, `prompts/02-khepra-start.md` to the engine Codex teammate, and `prompts/03-rho-start.md` to DeepSeek. Barmp's Open Challenge Student Stream registration is confirmed; the lead keeps the participant reference private and checks every member's eligibility.
 
 The first checkout reads `AGENTS.md`, brief, contracts, ladder, evaluation and demo. Each seat confirms the repository baseline, writes `JOIN <UTC>` to its own progress file, and claims one rung. The old repository is read-only input for the import rung until the team chooses a snapshot. No teammate edits the old hackathon repository through this workflow.
 

@@ -1,10 +1,10 @@
-# Proposal claim audit — 30 December 2026
+# Proposal claim audit — 30–31 December 2026
 
-This is a technical and editorial pass on `slides/BLACK-BOX-Lab-proposal.pptx`, not the lead's required R-10 sign-off. The deck has eight slides. PowerPoint opened the rebuilt file; all eight slides were reviewed before the wording change, and slides 2 and 5 were rendered and reviewed again afterward.
+This is a technical and editorial pass on `slides/BLACK-BOX-Lab-proposal.pptx`, not the lead's required R-10 sign-off. The deck has eight slides and was 721,757 bytes after the Student Stream update, below the briefing's 10-page/10 MB limit. PowerPoint opened the rebuilt file; all eight slides were reviewed before the wording change, slides 2 and 5 were rendered and reviewed afterward, and the updated cover was rendered and reviewed on 31 December.
 
 | Slide | Claim or content | Evidence checked | Result |
 | --- | --- | --- | --- |
-| 1 | Prototype summary, team name Barmp, 3 January deadline | Live app; `docs/08-DECISIONS.md` D-10; user-provided organizer notice and `docs/07-SUBMISSION.md` | Prototype description matches the app. Category is deliberately omitted pending eligibility. Deadline should be rechecked with the organizer before sending. |
+| 1 | Prototype summary, team name Barmp, Open Challenge Student Stream, 3 January deadline | Live app; organizer confirmation provided by the lead; `docs/08-DECISIONS.md` D-02 and D-10 | Prototype description matches the app. Registration category and 11:59 PM HKT deadline are confirmed by the organizer email; each member's eligibility remains to be checked. |
 | 2 | Target learner and lesson; 1,320 possible boards; 27 legal launches | `docs/00-BRIEF.md`; ran `len(enumerate_family()) == 1320` and `len(ProbeSpace().probes()) == 27` using the project code | Counts verified. Replaced an unsupported claim about what learners rarely practise with a description of this lesson's task. |
 | 3 | Start, ask, forecast, run, ambiguity, reveal and review | `reports/nonbuilder_walkthrough.md` and its browser screenshots | Both live lesson modes completed in Chrome. This is one reviewer, not evidence of learning impact. |
 | 4 | Belief, information-gain recommendation and hidden-state boundary | `lab/session.py`, `tests/test_lab_session.py`, `tools/smoke_lab.py`, `reports/lab_evaluation.md` | Implemented. Boundary checks cover the tested public payloads; no claim of a full security review. |
@@ -15,9 +15,9 @@ This is a technical and editorial pass on `slides/BLACK-BOX-Lab-proposal.pptx`, 
 
 ## Lead decisions still required
 
-- Confirm registration category, every human member's eligibility, affiliations and actual contributions; update slides 1 and 8.
+- Verify every human member's active-student eligibility, affiliations and actual contributions; update slides 1 and 8.
 - Review each slide's factual wording and approve the final PPTX. The team name alone is not a full team description.
-- Check the organizer's live instructions before sending. Its page was not reachable during this audit; the deadline and submission route in the repo came from the user-provided notice and an earlier review recorded in `docs/07-SUBMISSION.md`.
+- Check the organizer's live instructions before sending. The lead's later confirmation email specifies the deadline and Student Stream category; the attached contestant briefing deck specifies the proposal and video formats. The live organizer page was not reachable during the earlier audit.
 - Match the final video to the proposal, check the files from a second account, then complete the submission inventory in `docs/07-SUBMISSION.md`.
 
 R-10 and R-13 remain open until those checks are complete.

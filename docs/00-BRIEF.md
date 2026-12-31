@@ -2,7 +2,7 @@
 
 ## Decision and entry
 
-Working title: **BLACK BOX Lab**. Proposed entry: **Open Track, Student Category**, subject to the team's eligibility check. Do not claim entry in a designated Education track until its specific scenario requirements are reviewed. The official competition emphasizes agent architecture, functionality, scenario fit, and business or social impact; see `docs/07-SUBMISSION.md`.
+Working title: **BLACK BOX Lab**. The organizer has confirmed team Barmp's registration in the **Open Challenge - Student Stream**. Each member's active-student eligibility still needs a private check. Do not claim entry in a designated Education track. The official competition emphasizes agent architecture, functionality, scenario fit, and business or social impact; see `docs/07-SUBMISSION.md`.
 
 The target user is an introductory science or engineering student learning to choose experiments on an unknown system. The task is to determine what can be inferred from limited observations and choose a useful next measurement. The first lesson uses the existing synthetic ball-board world: a hidden peg, wall and friction location; an experiment launches a ball and returns exit position, speed and flight time. The lesson is a **training environment**, not evidence that the agent diagnoses real devices.
 

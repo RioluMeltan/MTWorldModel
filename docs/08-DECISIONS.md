@@ -5,12 +5,12 @@ Record a decision with UTC date, caller, reason, affected files and whether a ru
 | ID | Decision or open question | Owner | State |
 | --- | --- | --- | --- |
 | D-01 | Working product is BLACK BOX Lab, an adaptive investigation coach using the synthetic ball board first. | L | provisional; can change before source import |
-| D-02 | Target Open Track Student Group. Confirm every team member's eligibility; mixed student/nonstudent teams need organizer clarification. | L | open |
+| D-02 | Organizer registration confirms team Barmp in Open Challenge - Student Stream. Confirm every member's active-student status; mixed student/nonstudent teams need organizer clarification. | L | registration confirmed 31 Dec 2026; eligibility review open |
 | D-03 | Imported 58 tracked files (`bbx/**`, `tests/**`, `LICENSE`, `pyproject.toml`, `uv.lock`) from `HACKATHON/MTTWorldModel` commit `b81eeaefd29c357015a33dfddcf145f897444ace`. Existing MIT licence retained. No `.git`, local logs, old README, or old submission documents copied. See `docs/11-BASELINE.md`. Do not claim this older work was created for this competition. | E | R-01 accepted 30 Dec 2026 |
 | D-04 | Maintain one repo for the new entry, with one branch per rung and separate module ownership. | L | adopted for scaffold; branch rule superseded by D-11 (30 Dec 2026) |
 | D-05 | No human learning-effect claim without a new user check. | All | adopted |
 | D-06 | GitHub remote URL for this repository: `https://github.com/RioluMeltan/MTWorldModel`. Separate from prior `MTTWorldModel`. | L | supplied 30 Dec 2026 |
-| D-07 | Video format/length beyond organizer's stated video requirement. | I | internal target 2–3 min; organizer rule not known |
+| D-07 | Video format/length beyond organizer's stated video requirement. | I | briefing deck accepts a video file or online link and states no time limit; internal target 2–3 min |
 | D-08 | Register seat C (Forge, local OpenCode) for code problems; Rho keeps documentation, proposal, evidence and integration coordination. | L | adopted 30 Dec 2026 |
 | D-09 | R-11 demo-video capture assigned to seat C (Forge) by the lead; the rung's owner stays P (Videx) and the storyboard in `docs/06-DEMO.md` stays the capture spec. | L/I | lead instruction 30 Dec 2026; prompt `prompts/05-forge-demo-video.md` |
 | D-10 | Team name for the proposal: **Barmp**; affiliations and individual roles still to be confirmed by the lead. | L | given 30 Dec 2026; deck updated |
@@ -23,7 +23,7 @@ Record a decision with UTC date, caller, reason, affected files and whether a ru
 | --- | --- | --- | --- |
 | Hidden board simulator | `MTTWorldModel`, commit `b81eeae` | reused unchanged | MIT; engine tests in `docs/11-BASELINE.md` |
 | Belief/selector/ambiguity engine | `MTTWorldModel`, commit `b81eeae` | reused unchanged | Existing engine results remain prior work; new Lab selector evaluation is in `reports/lab_evaluation.md` |
-| Learner flow and feedback | this repository, R-05 through R-08 | new | `lab/session.py`, `lab/web.py`, `lab/ui/index.html`, `tests/test_lab_session.py`; nonbuilder walkthrough pending |
+| Learner flow and feedback | this repository, R-05 through R-08 | new | `lab/session.py`, `lab/web.py`, `lab/ui/index.html`, `tests/test_lab_session.py`; nonbuilder walkthrough in `reports/nonbuilder_walkthrough.md` |
 | Educational outcome claim | none yet | future | human data required |
 
 ## Change template

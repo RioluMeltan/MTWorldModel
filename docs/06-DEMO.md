@@ -30,4 +30,4 @@ The competition asks for a demo video and accepts an online link. The source rev
 
 ## Review before delivery
 
-Watch the exported video once with sound and once muted. Confirm all text is readable, the two lesson modes are distinguishable, and the final review remains on screen long enough to read. Verify the video file or share link from another account/device. The lead supplies the final video and link to the organizer; no video is recorded or submitted by this document.
+Forge recorded a captioned MP4 on its machine; see `demo/README.md`. It has no audio track. Watch the exported video with captions and muted, confirm all text is readable, the two lesson modes are distinguishable, and the final review remains on screen long enough to read. Transfer the file to the lead, then verify the video file or share link from another account/device. The lead supplies the final file or link to the organizer; recording is not submission.
