@@ -40,7 +40,9 @@ The organizer's confirmation sets **3 January 2027 at 11:59 PM HKT** as the regi
 | `docs/10-STACK.md` | Three-machine allocation and cost/quality rule |
 | `docs/11-BASELINE.md` | Imported engine provenance and test limits |
 | `docs/12-REPRODUCE.md` | Verified clean-clone setup and checks |
+| `docs/14-OPEN-ITEMS.md` | Remaining video transfer, human team details and delivery actions |
 | `reports/nonbuilder_walkthrough.md` | Independent end-to-end lesson check and screenshots |
+| `reports/ui_validation.md` | Mobile/desktop UI pass and before/after screenshots |
 | `slides/BLACK-BOX-Lab-proposal.pptx` | Editable proposal draft; needs team details and lead review |
 | `progress/` | One log per seat |
 | `prompts/` | Ready-to-send start and wrap prompts |

@@ -22,3 +22,5 @@ The original user prompt is in `project/inputs/ORIGINAL-PROMPT.txt`. Its earlier
 - Decide which human/model operates which seat. The package's default allocation is Rho (coordination/proposal), Videx (learner UI), Khepra (engine and evaluation), and the user as lead.
 
 Run the app from the repository root with `uv run uvicorn lab.web:app --host 127.0.0.1 --port 8765` and open `http://127.0.0.1:8765/`. The draft is `project/slides/BLACK-BOX-Lab-proposal.pptx`; check `project/reports/proposal_claim_audit.md` and add confirmed human team details before submission. `project/demo/README.md` explains the recorded video and its current transfer gap. The submission PPT and video must show this **new learner flow** and disclose reuse of the earlier BLACK BOX engine.
+
+Read `project/docs/14-OPEN-ITEMS.md` for the video transfer and lead-owned submission actions. The lead will add human team details personally; do not invent them or ask the teammate's agent to fill them from guesses.
