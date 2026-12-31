@@ -18,6 +18,8 @@ handoff ZIP under `demo/blackbox-lab-demo.mp4`.
 `ffmpeg` decoded the full MP4 without errors. Extracted frames at 18, 50, 85, 110
 and 130 seconds were visually checked: recommendation, observation, ambiguity,
 structural limit, and R-09 result card are readable, with matching captions.
+The MP4 extracted from the private handoff ZIP also decoded end to end without
+errors and had the same SHA-256 as the local file.
 
 This capture uses four unique frames per second, so pointer motion is less fluid
 than Forge's original continuous recording. The lead must still play the file end

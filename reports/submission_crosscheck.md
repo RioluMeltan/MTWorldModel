@@ -18,3 +18,10 @@ Student Stream eligibility check or submission email.
 The proposal is still a **draft**. The final human roster and the organizer email
 are private lead actions. R-13 remains open until the lead signs off the factual
 claims and checks the actual attached files or link from a second account.
+
+`python tools/submission_preflight.py --ffprobe <local ffprobe> --require-handoff`
+confirmed the 8-slide proposal, 140-second MP4 and current friend ZIP. It correctly
+flagged the slide 1 “to be confirmed” and “proposal draft” text and the slide 8
+“Lead to insert” human-roster placeholder. The same check from an extracted
+handoff `project/` directory located the sibling `demo/` video and reported those
+same outstanding placeholders.
