@@ -23,6 +23,8 @@ The SCNet.AI platform guides and the compute-benefit form in the confirmation co
 
 **Internal target:** freeze by **2 January**, deliver before **11:59 PM HKT on 3 January**. The registration confirmation has arrived; the remaining critical path is the final team details, lead review, and email delivery.
 
+The current deck/video/repository comparison is in `reports/submission_crosscheck.md`; it is a technical check and does not replace the lead's sign-off.
+
 ## Submission inventory (no personal details)
 
 | Item | Source of truth | State |
