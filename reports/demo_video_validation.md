@@ -22,5 +22,6 @@ The MP4 extracted from the private handoff ZIP also decoded end to end without
 errors and had the same SHA-256 as the local file.
 
 This capture uses four unique frames per second, so pointer motion is less fluid
-than Forge's original continuous recording. The lead must still play the file end
-to end and approve the version sent to the organizer. R-11 remains in review.
+than Forge's original continuous recording. The lead approved this replacement
+video in chat on 31 December 2026. R-11 is accepted; use this MP4 for submission
+unless the lead changes the choice.

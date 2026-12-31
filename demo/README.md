@@ -52,5 +52,5 @@ ffprobe -v error -show_entries format=duration,size:stream=codec_name,pix_fmt,wi
 ```
 
 Decoded frame checks at 18, 50, 85, 110 and 130 seconds are in `demo-out/check/`.
-The lead still needs to play the MP4 end to end and approve the submission version.
+The lead approved this replacement MP4 in chat on 31 December 2026.
 Forge's original 145.53-second MP4 remains on its machine and was not transferred.

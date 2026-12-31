@@ -34,7 +34,7 @@ Before sending, run `python tools/submission_preflight.py --ffprobe <path-to-ffp
 | Registration and ID | lead's private organizer confirmation | confirmed; reference held privately |
 | Team eligibility | lead’s private check | pending |
 | PPT | `slides/BLACK-BOX-Lab-proposal.pptx` | eight-slide draft within 10-page/10 MB limit; Student Stream on cover, human team details and lead claim review pending |
-| Demo video/link | `demo-out/blackbox-lab-demo.mp4` in the private handoff ZIP | replacement 140-second captioned MP4 recorded locally; technical checks passed; lead playback and approval pending |
+| Demo video/link | `demo-out/blackbox-lab-demo.mp4` in the private handoff ZIP | replacement 140-second captioned MP4 recorded locally; technical checks passed and lead approved it in chat on 31 December |
 | Working repo link | `https://github.com/RioluMeltan/MTWorldModel` | app on `main`; unauthenticated `git ls-remote` read of `main` passed 30 Dec; browser access from a second account unverified |
 | Existing/new work disclosure | PPT + `docs/08-DECISIONS.md` | draft slide 8 separates prior engine and new learner work; lead approval pending |
 | Technical evidence | `reports/lab_evaluation.md` | generated; synthetic cases only |
