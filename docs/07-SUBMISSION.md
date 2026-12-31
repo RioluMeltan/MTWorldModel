@@ -25,6 +25,8 @@ The SCNet.AI platform guides and the compute-benefit form in the confirmation co
 
 The current deck/video/repository comparison is in `reports/submission_crosscheck.md`; it is a technical check and does not replace the lead's sign-off.
 
+Before sending, run `python tools/submission_preflight.py --ffprobe <path-to-ffprobe> --require-handoff` from this repo root. It checks the proposal's slide count and size, flags the human-team placeholders, validates the local MP4 stream, and checks that the friend ZIP contains the current deck and video. A nonzero result means the listed local issues remain. An extracted `project/` copy can omit `--require-handoff`. Even a clean result does not verify eligibility, factual approval or email delivery.
+
 ## Submission inventory (no personal details)
 
 | Item | Source of truth | State |
