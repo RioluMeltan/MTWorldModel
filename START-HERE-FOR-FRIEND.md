@@ -19,6 +19,7 @@ The original user prompt is in `project/inputs/ORIGINAL-PROMPT.txt`. Its earlier
 - Use the new GitHub repository https://github.com/RioluMeltan/MTWorldModel for `project/`. An unauthenticated Git read of `main` passed on 30 December 2026. The ZIP contains files, not Git history; clone the remote for collaboration and treat this package as a readable snapshot.
 - The seat prompts already point to the new repository; send them to the assigned teammates.
 - Registration is confirmed. Verify every Barmp member's active-student eligibility privately and submit the proposal and video before **3 January 2027, 11:59 PM HKT**. Keep the participant reference and student documents out of Git and this ZIP.
+- For the organizer email, use the final `project/slides/BLACK-BOX-Lab-proposal.pptx` and `demo/blackbox-lab-demo.mp4` as separate attachments, or provide an accessible video link. This ZIP is for teammate handoff.
 - Decide which human/model operates which seat. The package's default allocation is Rho (coordination/proposal), Videx (learner UI), Khepra (engine and evaluation), and the user as lead.
 
 Run the app from the repository root with `uv run uvicorn lab.web:app --host 127.0.0.1 --port 8765` and open `http://127.0.0.1:8765/`. The draft is `project/slides/BLACK-BOX-Lab-proposal.pptx`; check `project/reports/proposal_claim_audit.md` and add confirmed human team details before submission. `project/demo/README.md` explains the recorded video. The submission PPT and video must show this **new learner flow** and disclose reuse of the earlier BLACK BOX engine.

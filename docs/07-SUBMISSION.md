@@ -19,7 +19,7 @@ The SCNet.AI platform guides and the compute-benefit form in the confirmation co
 2. Confirm final team names, contributions and proof of student status where required. Do not place ID numbers or scans in this repo.
 3. Review the PPT claim by claim against `docs/04-EVALUATION.md`; disclose pre-existing `MTTWorldModel` code/results and what was newly built for this entry.
 4. Open every link in the package from a second browser/account. Play the full video and check captions, image legibility and PPT readability. The current demo intentionally has no audio track.
-5. Email the organizer with the application ID in the subject and attach/link the materials. Check that the sent email contains everything and retain proof privately.
+5. After adding the human roster to the proposal, email the organizer with the private application ID in the subject. Attach `slides/BLACK-BOX-Lab-proposal.pptx` and `demo-out/blackbox-lab-demo.mp4` (or use an accessible link for the video). The `BLACK-BOX-Lab-handoff-2026-12-30.zip` is the teammate package. Check the sent email's attachments/link and retain proof privately.
 
 **Internal target:** freeze by **2 January**, deliver before **11:59 PM HKT on 3 January**. The registration confirmation has arrived; the remaining critical path is the final team details, lead review, and email delivery.
 
