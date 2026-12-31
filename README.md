@@ -4,7 +4,7 @@ If you received the ZIP from a teammate, begin with `START-HERE-FOR-FRIEND.md` a
 
 This repository plans an **adaptive investigation coach** for the Hong Kong AI Agents Challenge. A learner explores a hidden simulated system. The agent recommends an informative next experiment, explains the remaining possibilities, predicts an untried experiment, and says when the available measurements cannot settle the answer. The initial lesson uses the existing BLACK BOX ball-board simulator. It is an educational prototype, not a validated diagnostic tool.
 
-**Current state:** the prior BLACK BOX engine is imported, and the live learner loop supports recommendations, forecasts, ambiguity guidance, experiments and a lesson review. A bounded synthetic evaluation, a nonbuilder lesson walkthrough and an editable proposal draft are available. Barmp's Open Challenge Student Stream registration is confirmed. A captioned demo was recorded on Forge's machine; transfer and lead review, human team details, eligibility check and submission remain open. See [baseline provenance](docs/11-BASELINE.md) before treating old engine results as evidence for this entry.
+**Current state:** the prior BLACK BOX engine is imported, and the live learner loop supports recommendations, forecasts, ambiguity guidance, experiments and a lesson review. A bounded synthetic evaluation, a nonbuilder lesson walkthrough and an editable proposal draft are available. Barmp's Open Challenge Student Stream registration is confirmed. A replacement captioned demo was recorded locally and is included in the private handoff ZIP. Lead review, human team details, eligibility check and submission remain open. See [baseline provenance](docs/11-BASELINE.md) before treating old engine results as evidence for this entry.
 
 ## Start here
 
@@ -40,7 +40,7 @@ The organizer's confirmation sets **3 January 2027 at 11:59 PM HKT** as the regi
 | `docs/10-STACK.md` | Three-machine allocation and cost/quality rule |
 | `docs/11-BASELINE.md` | Imported engine provenance and test limits |
 | `docs/12-REPRODUCE.md` | Verified clean-clone setup and checks |
-| `docs/14-OPEN-ITEMS.md` | Remaining video transfer, human team details and delivery actions |
+| `docs/14-OPEN-ITEMS.md` | Remaining video approval, human team details and delivery actions |
 | `reports/nonbuilder_walkthrough.md` | Independent end-to-end lesson check and screenshots |
 | `reports/ui_validation.md` | Mobile/desktop UI pass and before/after screenshots |
 | `slides/BLACK-BOX-Lab-proposal.pptx` | Editable proposal draft; needs team details and lead review |

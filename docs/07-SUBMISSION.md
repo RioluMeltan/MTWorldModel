@@ -21,7 +21,7 @@ The SCNet.AI platform guides and the compute-benefit form in the confirmation co
 4. Open every link in the package from a second browser/account. Check video audio, image legibility and PPT readability.
 5. Email the organizer with the application ID in the subject and attach/link the materials. Check that the sent email contains everything and retain proof privately.
 
-**Internal target:** freeze by **2 January**, deliver before **11:59 PM HKT on 3 January**. The registration confirmation has arrived; the remaining critical path is the final team details, lead review, video access and email delivery.
+**Internal target:** freeze by **2 January**, deliver before **11:59 PM HKT on 3 January**. The registration confirmation has arrived; the remaining critical path is the final team details, lead review, and email delivery.
 
 ## Submission inventory (no personal details)
 
@@ -30,7 +30,7 @@ The SCNet.AI platform guides and the compute-benefit form in the confirmation co
 | Registration and ID | lead's private organizer confirmation | confirmed; reference held privately |
 | Team eligibility | lead’s private check | pending |
 | PPT | `slides/BLACK-BOX-Lab-proposal.pptx` | eight-slide draft within 10-page/10 MB limit; Student Stream on cover, human team details and lead claim review pending |
-| Demo video/link | `demo/README.md` and final lead-approved file/link | Forge recorded a local captioned MP4; transfer, playback and lead approval pending |
+| Demo video/link | `demo-out/blackbox-lab-demo.mp4` in the private handoff ZIP | replacement 140-second captioned MP4 recorded locally; technical checks passed; lead playback and approval pending |
 | Working repo link | `https://github.com/RioluMeltan/MTWorldModel` | app on `main`; unauthenticated `git ls-remote` read of `main` passed 30 Dec; browser access from a second account unverified |
 | Existing/new work disclosure | PPT + `docs/08-DECISIONS.md` | draft slide 8 separates prior engine and new learner work; lead approval pending |
 | Technical evidence | `reports/lab_evaluation.md` | generated; synthetic cases only |

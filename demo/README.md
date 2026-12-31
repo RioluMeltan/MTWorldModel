@@ -5,6 +5,12 @@ follows the R-11 capture sequence in `docs/06-DEMO.md` at ~140 s, and encodes th
 result to `demo-out/blackbox-lab-demo.mp4`. Captions come from `demo/captions.srt`
 and are burned into a caption strip below the scaled UI. The output has **no audio track**.
 
+`record_demo_node.cjs` is a fallback when Python Playwright is unavailable. It captures
+the same sequence at four screenshots per second, places captions in the page, and
+encodes a 30 fps H.264 MP4. Set `NODE_PATH` to a directory containing `playwright`,
+and set `FFMPEG`, `FFPROBE`, and optionally `CHROME_PATH` to local executable paths.
+The current private handoff ZIP includes the fallback recording.
+
 ## Run
 
 Start the app and confirm the HTTP boundary smoke first (from the repository root):
@@ -28,8 +34,8 @@ gitignored `demo-out/` directory.
 
 ## Verified output
 
-- File: `demo-out/blackbox-lab-demo.mp4` (not committed; gitignored)
-- 1920x1080, H.264 video, `yuv420p`, 30 fps, 145.53 s (2:25.53), 3,578,718 bytes
+- File: `demo-out/blackbox-lab-demo.mp4` (not committed; gitignored; included in private handoff ZIP)
+- 1920x1080, H.264 video, `yuv420p`, 30 fps, 140.00 s (2:20), 1,214,826 bytes
 - No audio stream (`-an`)
 - Sequence: two separable boards at seed 0 -> agent recommendation with 1.00-bit
   tie wording -> forecast before observation (90% interval) -> observation with
@@ -45,5 +51,6 @@ Check with:
 ffprobe -v error -show_entries format=duration,size:stream=codec_name,pix_fmt,width,height,r_frame_rate -of default=noprint_wrappers=1 demo-out/blackbox-lab-demo.mp4
 ```
 
-Frame-by-frame playback check samples were extracted to `demo-out/frames/` and
-`demo-out/frames/key/` during the R-11 capture.
+Decoded frame checks at 18, 50, 85, 110 and 130 seconds are in `demo-out/check/`.
+The lead still needs to play the MP4 end to end and approve the submission version.
+Forge's original 145.53-second MP4 remains on its machine and was not transferred.
