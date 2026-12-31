@@ -1,6 +1,6 @@
 # Proposal claim audit — 30–31 December 2026
 
-This is a technical and editorial pass on `slides/BLACK-BOX-Lab-proposal.pptx`, not the lead's required R-10 sign-off. The deck has eight slides and was 721,757 bytes after the Student Stream update, below the briefing's 10-page/10 MB limit. PowerPoint opened the rebuilt file; all eight slides were reviewed before the wording change, slides 2 and 5 were rendered and reviewed afterward, and the updated cover was rendered and reviewed on 31 December.
+This is a technical and editorial pass on `slides/BLACK-BOX-Lab-proposal.pptx`, not the lead's required R-10 sign-off. The deck has eight slides and remains below the briefing's 10-page/10 MB limit. PowerPoint opened the rebuilt file; all eight slides were reviewed before the wording change, slides 2 and 5 were rendered and reviewed afterward, and the Student Stream cover and refreshed UI captures were rendered and reviewed on 31 December.
 
 | Slide | Claim or content | Evidence checked | Result |
 | --- | --- | --- | --- |
