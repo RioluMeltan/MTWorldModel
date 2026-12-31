@@ -11,7 +11,7 @@ This is a technical and editorial pass on `slides/BLACK-BOX-Lab-proposal.pptx`, 
 | 5 | Known indistinguishable pair, zero expected legal-probe gain, extra −45° measurement | `reports/lab_evaluation.md`; live ambiguity walkthrough | Verified for the specified pair in the noiseless model. Text now states that the UI still highlights a tied legal probe while explaining its zero expected gain. The added measurement is outside the current legal learner actions. |
 | 6 | 12 synthetic cases: agent 1.000 expected bits, seeded random 0.667, fixed first 0.667; 4/12 strict wins | `reports/lab_evaluation.md` and `reports/lab_evaluation.json` | Numbers and denominator match. The slide states that these are expected information scores, not diagnosis or human-learning results. |
 | 7 | Educational use and pilot path | `docs/00-BRIEF.md`, `docs/03-LADDER.md` R-15 | Presented as an intended use and untested pilot. No classroom outcome is claimed. |
-| 8 | Prior MIT engine versus new learner layer; team and resources | `docs/11-BASELINE.md`, `LICENSE`, `docs/08-DECISIONS.md`, current code | Prior work is disclosed. Human affiliations, individual contributions and category eligibility still require lead confirmation. |
+| 8 | Prior MIT engine versus new learner layer; team and resources | `docs/11-BASELINE.md`, `LICENSE`, `docs/08-DECISIONS.md`, current code | Prior work is disclosed. Agent seat aliases were removed from the human-team panel; AI tools are labelled separately. Human names, affiliations, individual contributions and category eligibility still require lead confirmation. |
 
 ## Lead decisions still required
 

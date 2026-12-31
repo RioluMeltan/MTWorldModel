@@ -449,20 +449,16 @@ for i, row in enumerate(rows):
         run.font.color.rgb = RGBColor.from_string(ACCENT if i == 0 else TEXT if j == 0 else MUTED)
 
 textbox(s, 8.25, 1.72, 4.45, 0.3,
-        [{"runs": [{"text": "TEAM BARMP — SEATS", "size": 10.5, "bold": True, "color": TEAL}]}])
+        [{"runs": [{"text": "TEAM BARMP — HUMAN MEMBERS", "size": 10.5, "bold": True, "color": TEAL}]}])
 team = [
-    {"size": 11.5, "space_after": 7, "runs": [{"text": "Lead — ", "bold": True, "color": ACCENT},
-                                              {"text": "product decisions, registration, submission", "color": TEXT}]},
-    {"size": 11.5, "space_after": 7, "runs": [{"text": "Rho — ", "bold": True, "color": ACCENT},
-                                              {"text": "proposal, evidence ledger, integration (DeepSeek seat)", "color": TEXT}]},
-    {"size": 11.5, "space_after": 7, "runs": [{"text": "Forge — ", "bold": True, "color": ACCENT},
-                                              {"text": "code fixes, tests and tooling (local OpenCode seat)", "color": TEXT}]},
-    {"size": 11.5, "space_after": 7, "runs": [{"text": "Videx — ", "bold": True, "color": ACCENT},
-                                              {"text": "learner interface and demo surface (Codex seat)", "color": TEXT}]},
-    {"size": 11.5, "space_after": 7, "runs": [{"text": "Khepra — ", "bold": True, "color": ACCENT},
-                                              {"text": "engine adapter and evaluation harness (Codex seat)", "color": TEXT}]},
+    {"size": 12, "space_after": 10, "runs": [
+        {"text": "Lead to insert each human member's name, affiliation and actual contribution before submission.",
+         "color": TEXT}]},
+    {"size": 11.5, "space_after": 10, "runs": [
+        {"text": "Verify Student Stream eligibility privately for everyone listed.",
+         "color": TEXT}]},
     {"size": 10.5, "space_after": 0, "runs": [
-        {"text": "Affiliations, roles and category eligibility to be confirmed by the lead before export",
+        {"text": "AI tools used: Codex, OpenCode and DeepSeek. Agent seat aliases are workflow labels, not entrants.",
          "color": MUTED, "italic": True}]},
 ]
 textbox(s, 8.25, 2.05, 4.45, 2.6, team)
@@ -478,14 +474,15 @@ textbox(s, 8.25, 5.02, 4.45, 1.2, [
 shape(s, 0.6, 5.35, 7.3, 1.35, fill=PANEL2, line=BORDER)
 textbox(s, 0.85, 5.5, 6.9, 1.05, [
     {"runs": [{"text": "Next steps", "size": 12.5, "bold": True, "color": ACCENT}], "space_after": 3},
-    {"runs": [{"text": "Record the demo video of the live lesson · reproducible package and fresh-clone "
-                        "checks · editorial review of every claim · submit by 3 January 2027.",
+    {"runs": [{"text": "Captioned live demo recorded · fresh-clone checks passed · lead to review "
+                        "claims and submit by 3 January 2027.",
                "size": 11.5, "color": TEXT}]},
 ])
 notes(s, "Team, provenance and next steps (organizer requirement: team roles, originality and "
          "resource disclosure, previous work, supporting links). Disclose the reused MTTWorldModel "
-         "engine explicitly — it predates this competition. Team name is Barmp; affiliations and "
-         "individual roles are still to be confirmed by the lead before export; never include "
+         "engine explicitly — it predates this competition. Team name is Barmp; replace the "
+         "human roster placeholder with confirmed names, affiliations and actual roles before export. "
+         "AI agent seat aliases are not human entrants. Never include "
          "the application ID.")
 
 prs.save(OUT)
