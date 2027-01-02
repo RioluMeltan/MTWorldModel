@@ -12,13 +12,12 @@ The competition asks for a demo video and accepts an online link. The source rev
 
 | Time target | On-screen action | Narration or caption | Evidence to show |
 | --- | --- | --- | --- |
-| 0:00–0:15 | Show the sealed board and the two candidate bars in **Two separable boards**. Click **Start lesson**. | “The learner is investigating a hidden simulated board.” | Two candidates begin at 50% each and 1.00 bit of uncertainty. |
-| 0:15–0:35 | Click **Ask the agent**. Pause on its selected launch and explanation. | “The agent chooses a legal probe for expected uncertainty reduction.” | The computed expected-bit score and reason, including comparison or tie wording. |
-| 0:35–0:55 | Click **Forecast selected probe**. Pause before running it, then click **Run selected probe**. | “The forecast is saved before the noisy sensor reading arrives.” | 90% forecast interval appears first; then observation, candidate bars and entropy update. No animation is implied. |
-| 0:55–1:10 | Click **Reveal board** and show **Lesson review**. | “The review links the learner’s choice, agent advice and remaining model uncertainty.” | Actual layout and one-step trace appear only after reveal. |
-| 1:10–1:35 | Select **Two boards standard launches cannot separate**, click **Start lesson**, then **Ask the agent**. | “Some candidate boards cannot be separated by any of the 27 standard launches.” | The unresolved message, zero expected gain, and proposed added angle. |
-| 1:35–1:55 | Click **Forecast selected probe**, **Run selected probe**, then **Reveal board**. | “The added angle is a verified suggestion, not currently a legal learner action.” | Candidate bars remain near 50/50; review states the structural limit. |
-| 1:55–2:20 | End on a simple title card or the app with the report caption. | “In 150 synthetic engine cases, the chosen probe averaged 2.504 realized bits after one noisy reading, versus 1.801 fixed-first and 1.521 seeded random. Human learning is not measured yet.” | Exact R-09 follow-up sample, seed and limits from `reports/stress_evaluation.md`; the live UI remains two-world. |
+| 0:00–0:15 | Start the default **Four boards** lesson. | “Four candidate boards start equally likely.” | Four candidates begin at 25% each and 2.00 bits of uncertainty. |
+| 0:15–0:55 | Ask the agent, save a forecast and run the first selected launch. | “The agent scores legal launches by expected reduction in uncertainty. The forecast is saved before the reading.” | 1.50 expected bits; the actual noisy reading leaves two candidates and 1.00 bit. |
+| 0:55–1:18 | Ask again, save a second forecast and run the next launch. | “The agent scores the remaining options again.” | 1.00 expected bit; the observed path reaches 0.00 bits. |
+| 1:18–1:45 | Reveal and show the two-step review. | “Reveal shows both choices and readings.” | Hidden layout appears only after reveal; review has both trace steps. |
+| 1:45–2:30 | Select the ambiguity lesson; ask, forecast, run and reveal. | “Standard launches cannot separate these two boards. The added angle is a suggestion outside the current legal actions.” | Zero expected gain, unresolved message and independently checked added angle. |
+| 2:30–2:55 | Show the result card. | “Across 150 synthetic engine cases, the agent averaged 2.504 realized bits, versus 1.801 fixed-first and 1.521 seeded random.” | Exact sample, seed and limits from `reports/stress_evaluation.md`; no human learning claim. |
 
 ## What the recording must communicate
 

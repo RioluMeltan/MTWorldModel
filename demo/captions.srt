@@ -1,27 +1,31 @@
 1
 00:00:00,000 --> 00:00:15,000
-The learner is investigating a hidden simulated board.
+Four candidate boards start equally likely in this hidden simulated lesson.
 
 2
 00:00:15,000 --> 00:00:35,000
-The agent chooses a legal probe for expected uncertainty reduction.
+The agent scores legal launches by expected reduction in uncertainty.
 
 3
 00:00:35,000 --> 00:00:55,000
-The forecast is saved before the noisy sensor reading arrives.
+The first forecast is saved before the noisy reading; two explanations remain.
 
 4
-00:00:55,000 --> 00:01:10,000
-The review links the learner’s choice, agent advice and remaining model uncertainty.
+00:00:55,000 --> 00:01:18,000
+The agent scores the remaining options again. A second forecast precedes the next reading.
 
 5
-00:01:10,000 --> 00:01:35,000
-Some candidate boards cannot be separated by any of the 27 standard launches.
+00:01:18,000 --> 00:01:45,000
+The second launch resolves this fixed lesson. Reveal shows both choices and readings.
 
 6
-00:01:35,000 --> 00:01:55,000
-The added angle is a verified suggestion, not currently a legal learner action.
+00:01:45,000 --> 00:02:10,000
+In another lesson, standard launches cannot separate two candidate boards.
 
 7
-00:01:55,000 --> 00:02:20,000
-In 150 synthetic engine cases, the chosen probe averaged 2.504 realized bits after one noisy reading, versus 1.801 fixed-first and 1.521 seeded random. Human learning is not measured yet.
+00:02:10,000 --> 00:02:30,000
+The added angle is a verified suggestion, not currently a legal learner action.
+
+8
+00:02:30,000 --> 00:02:55,000
+Across 150 synthetic engine cases, the agent averaged 2.504 realized bits, versus 1.801 fixed-first and 1.521 seeded random. Human learning is unmeasured.

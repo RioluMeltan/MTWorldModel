@@ -4,7 +4,7 @@ These are interface targets, not claims that the application exists yet. The ada
 
 **Session seam now available:** `lab.session.LessonStore` implements `create_lesson`, `state`, `recommend`, `predict`, `advise_limit`, `submit_probe`, and `reveal` as an in-memory Python interface with JSON-ready public responses. `create_ambiguity_lesson` exposes a known structural ambiguity fixture. Session persistence remains later integration work.
 
-**Learner transport:** `lab.web` exposes `POST /api/lessons` (`scenario=standard|ambiguity`), `GET /api/lessons/{token}`, `GET /api/lessons/{token}/recommend`, `POST /api/lessons/{token}/predict`, `GET /api/lessons/{token}/limit`, `POST /api/lessons/{token}/probe`, and explicit `POST /api/lessons/{token}/reveal`. Sessions are in memory. Public state includes candidate probabilities but not the chosen hidden layout. The browser page is `lab/ui/index.html`.
+**Learner transport:** `lab.web` exposes `POST /api/lessons` (`scenario=four|standard|ambiguity`), `GET /api/lessons/{token}`, `GET /api/lessons/{token}/recommend`, `POST /api/lessons/{token}/predict`, `GET /api/lessons/{token}/limit`, `POST /api/lessons/{token}/probe`, and explicit `POST /api/lessons/{token}/reveal`. Sessions are in memory. Public state includes candidate probabilities but not the chosen hidden layout. The browser page is `lab/ui/index.html`. The fixed `four` scenario supports a two-launch learning path at seed 0.
 
 ## Existing engine seam
 

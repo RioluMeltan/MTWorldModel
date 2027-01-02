@@ -17,6 +17,7 @@ Record a decision with UTC date, caller, reason, affected files and whether a ru
 | D-11 | Commit and push directly to `main` for every change; no `r/<rung>-<slug>` branches and no pull requests. Old rung branches on the remote are history and were deleted. | L | adopted 30 Dec 2026; `AGENTS.md`, `docs/05-WORKFLOW.md`, `docs/09-WRAP.md`, `skills/rung/SKILL.md`, `prompts/*` updated |
 | D-12 | New rung **R-21** (UI validation and improvement pass, Stage 2, owner I) added at the lead's request; scope exception: Rho may make presentation-only edits under `lab/ui/**` for it. R-13 now also waits on R-21. | L | added 30 Dec 2026; `docs/03-LADDER.md`, `docs/05-WORKFLOW.md` |
 | D-13 | Use the locally recreated 140-second captioned MP4 for the competition submission. Forge's original video remains on its machine; no transfer is needed. | L | lead approved replacement in chat 31 Dec 2026; R-11 accepted |
+| D-14 | Lead requested further work on product, slides and evaluation before shipping; add R-22 for a bounded four-board, two-launch lesson and refresh the proposal and demo to match. The earlier video approval applies only to the earlier file. | L/C | in progress 2 Jan 2027; no submission sign-off implied |
 
 ## Provenance ledger to complete at R-01 and R-10
 

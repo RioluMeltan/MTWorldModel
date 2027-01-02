@@ -31,6 +31,8 @@ def home():
 def create_lesson(seed: int = 0, scenario: str = "standard"):
     if scenario == "ambiguity":
         return store.create_ambiguity_lesson(seed)
+    if scenario == "four":
+        return store.create_four_world_lesson(seed)
     if scenario != "standard":
         raise HTTPException(status_code=400, detail="unknown scenario")
     return store.create_lesson(seed)

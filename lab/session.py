@@ -68,6 +68,14 @@ class LessonStore:
         result["task"] = "Investigate a board that may be unidentifiable with standard launches"
         return result
 
+    def create_four_world_lesson(self, seed: int = 0) -> dict:
+        """Fixed four-candidate fixture whose agent path needs two useful launches."""
+        family = enumerate_family()
+        indices = (692, 975, 534, 300)
+        result = self.create_lesson(seed, worlds=tuple(family[index] for index in indices))
+        result["task"] = "Compare four candidate boards over multiple launches"
+        return result
+
     def state(self, token: str) -> dict:
         session = self._sessions[token]
         weights = session.belief.posterior()

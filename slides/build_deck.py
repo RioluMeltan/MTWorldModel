@@ -210,7 +210,7 @@ s = new_slide()
 band_header(s, "01 · PROBLEM AND USER", "The next experiment should separate explanations")
 blocks = [
     ("Learner  ", "Introductory science and engineering students practising experiment design."),
-    ("Task  ", "Choose a launch that distinguishes two possible explanations for a hidden board."),
+    ("Task  ", "Choose launches that separate the remaining explanations for a hidden board."),
     ("Why  ", "In many exercises the next measurement is prescribed. Here the learner "
                "makes that choice and sees its expected information value before running it."),
 ]
@@ -253,12 +253,12 @@ shape(s, 0.6, 1.70, 6.66, 4.67, fill=PANEL, line=BORDER)
 screenshot_detail(s, "06-review.png", (140, 788, 754, 1244),
                   0.93, 1.82, 6.0, 4.45)
 textbox(s, 0.76, 6.43, 6.42, 0.3,
-        [{"runs": [{"text": "Live lesson: forecast, observation and review · seed 0",
+        [{"runs": [{"text": "Live four-board lesson: two launches and review · seed 0",
                      "size": 10.5, "color": MUTED}]}])
 steps = [
     ("01  Ask or choose", "The agent suggests a legal launch, or the learner chooses one."),
-    ("02  Forecast and test", "A saved forecast precedes the noisy reading and belief update."),
-    ("03  Reveal and review", "The hidden board appears only when the learner ends the lesson."),
+    ("02  Forecast and update", "In the four-board lesson, uncertainty moves 2.00 → 1.00 → 0.00 bits over two launches."),
+    ("03  Reveal and review", "Only the end action shows the hidden board and both recorded choices."),
 ]
 for i, (lead, body) in enumerate(steps):
     y = 1.87 + 1.55 * i
@@ -272,8 +272,10 @@ for i, (lead, body) in enumerate(steps):
 footer(s, "Local prototype with no GPU or hosted model. The screenshot shows the live learner "
           "page after explicit reveal.")
 notes(s, "Learner journey (organizer requirement: user process, functionality and experience). "
-         "Screenshot captured from lab/ui/index.html served by uv run uvicorn lab.web:app on "
-         "127.0.0.1:8765, seed 0, standard lesson, after reveal.")
+         "Screenshot captured from lab/ui/index.html served by uvicorn on 127.0.0.1:8765, "
+         "seed 0, fixed four-world lesson after two agent-guided launches and reveal. "
+         "The 2.00 → 1.00 → 0.00 bit path is this one fixed fixture, not an average "
+         "or measured learning outcome. See tests/test_lab_session.py and reports/four_world_walkthrough.md.")
 
 # ---------------------------------------------------------------- slide 4
 s = new_slide()
@@ -380,7 +382,7 @@ shape(s, 0.6, 5.80, 12.1, 0.016, kind=MSO_SHAPE.RECTANGLE,
       fill=BORDER, line=None)
 textbox(s, 0.6, 5.96, 11.9, 0.75,
         [{"runs": [{"text": "The agent beat random in 85 cases, tied in 53 and lost in 12. "
-                     "This tests the engine beyond the live two-world lesson; no student learning was measured.",
+                     "The live app has up to four candidates; no student learning was measured.",
                      "size": 13.5, "color": TEXT}]}])
 footer(s, "Seed 2027; shared per-case sensor noise; bars use a common 0–3 bit scale. "
           "Source: reports/stress_evaluation.md.")
@@ -390,7 +392,8 @@ notes(s, "Measured engine evidence, not live lesson or educational impact. Exact
          "realized gain: agent 2.504, fixed-first 1.801, seeded random 1.521 bits. Paired "
          "mean difference versus random +0.983 bits; case bootstrap 95% percentile interval "
          "[+0.792,+1.178], descriptive only. Agent wins 85, ties 53, losses 12 versus random. "
-         "The live learner UI still presents only two-world lessons; all worlds are from the "
+         "The live learner UI now has a four-world lesson, while this benchmark also tests "
+         "8- and 16-world sets; all worlds are from the "
          "same bounded simulator family as the selector. No human outcomes are measured.")
 
 # ---------------------------------------------------------------- slide 7

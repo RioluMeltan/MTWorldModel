@@ -4,7 +4,7 @@ If you received the ZIP from a teammate, begin with `START-HERE-FOR-FRIEND.md` a
 
 This repository plans an **adaptive investigation coach** for the Hong Kong AI Agents Challenge. A learner explores a hidden simulated system. The agent recommends an informative next experiment, explains the remaining possibilities, predicts an untried experiment, and says when the available measurements cannot settle the answer. The initial lesson uses the existing BLACK BOX ball-board simulator. It is an educational prototype, not a validated diagnostic tool.
 
-**Current state:** the prior BLACK BOX engine is imported, and the live learner loop supports recommendations, forecasts, ambiguity guidance, experiments and a lesson review. A bounded synthetic evaluation, a nonbuilder lesson walkthrough and an editable proposal draft are available. Barmp's Open Challenge Student Stream registration is confirmed. The lead approved a replacement captioned demo, included in the private handoff ZIP. Proposal review, human team details, eligibility check and submission remain open. See [baseline provenance](docs/11-BASELINE.md) before treating old engine results as evidence for this entry.
+**Current state:** the prior BLACK BOX engine is imported, and the live learner loop supports recommendations, forecasts, ambiguity guidance, experiments and a lesson review. The default fixed four-board lesson takes two advised launches. A bounded synthetic evaluation, a nonbuilder walkthrough of the original two-board modes and an editable proposal draft are available. Barmp's Open Challenge Student Stream registration is confirmed. The latest captioned demo needs lead playback approval. Proposal review, human team details, eligibility check and submission remain open. See [baseline provenance](docs/11-BASELINE.md) before treating old engine results as evidence for this entry.
 
 ## Start here
 
@@ -17,7 +17,7 @@ Run `python tools/ladder_status.py` to see ready and blocked rungs in the open s
 
 The [learner wireframe](lab/ui/wireframe.html) is a fixture-backed six-step preview. It clearly labels its data as sample content. The [live page](lab/ui/index.html) implements the integrated lesson through R-08.
 
-To try the **live** two-candidate lesson, follow the [verified clean-clone setup](docs/12-REPRODUCE.md). Choose either the separable or ambiguity lesson. The smoke check covers the HTTP flow and hidden-state boundary; `python -m tools.evaluate_lab` regenerates the bounded synthetic evaluation.
+To try the **live** lesson, follow the [clean-clone setup](docs/12-REPRODUCE.md). The default four-board mode takes two useful launches; the original two-board separable and ambiguity modes remain available. The smoke check covers the HTTP flow and hidden-state boundary; `python -m tools.evaluate_lab` and `python -m tools.evaluate_stress` regenerate distinct bounded synthetic evaluations.
 
 ## Submission clock
 

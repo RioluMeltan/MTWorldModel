@@ -56,7 +56,7 @@ td:last-child{text-align:right;font-weight:700;color:#d5f174;font-variant-numeri
 <tr><td>Fixed-first probe</td><td>1.801 realized bits</td></tr>
 <tr><td>Seeded random probe</td><td>1.521 realized bits</td></tr>
 </tbody></table>
-<p class="note"><strong>Limits:</strong> internal engine comparison after one noisy reading; the live UI remains two-world and human learning is not measured.
+<p class="note"><strong>Limits:</strong> internal engine comparison after one noisy reading; the live lesson has up to four candidates and human learning is not measured.
 The added ambiguity angle is a suggested extension outside the current 27 legal launches.</p>
 </main></body></html>"""
 
@@ -161,15 +161,15 @@ def record(url: str, raw_dir: Path) -> Path:
         wait_until(page, 5, t0)
         page.click("#start")
         page.wait_for_selector("#candidates .bar")
-        assert "1.00 bits" in page.inner_text("#uncertainty")
-        assert "50.0%" in page.inner_text("#candidates")
+        assert "2.00 bits" in page.inner_text("#uncertainty")
+        assert "25.0%" in page.inner_text("#candidates")
         assert "Sealed simulated board" in page.inner_text("#board")
 
         wait_until(page, 15, t0)
         page.click("#ask")
         page.wait_for_selector("#advice:not([hidden])")
         advice = page.inner_text("#advice")
-        assert "1.00 bits" in advice and "Agent suggests" in advice
+        assert "1.50 bits" in advice and "Agent suggests" in advice
 
         wait_until(page, 35, t0)
         page.click("#predict")
@@ -181,20 +181,34 @@ def record(url: str, raw_dir: Path) -> Path:
         page.click("#run")
         page.wait_for_selector("#outcome:not([hidden])")
         assert "The forecast was recorded before this launch." in page.inner_text("#outcome")
-        assert "100.0%" in page.inner_text("#candidates")
+        assert "1.00 bits" in page.inner_text("#uncertainty")
 
         wait_until(page, 55, t0)
+        page.click("#ask")
+        page.wait_for_selector("#advice:not([hidden])")
+        assert "1.00 bits" in page.inner_text("#advice")
+
+        wait_until(page, 68, t0)
+        page.click("#predict")
+        page.wait_for_selector("#forecast:not([hidden])")
+
+        wait_until(page, 78, t0)
+        page.click("#run")
+        page.wait_for_selector("#outcome:not([hidden])")
+        assert "0.00 bits" in page.inner_text("#uncertainty")
+
+        wait_until(page, 88, t0)
         page.click("#reveal")
         page.wait_for_selector("#feedback:not([hidden])")
         assert "Revealed:" in page.inner_text("#board")
         assert "Lesson review" in page.inner_text("#feedback")
-        wait_until(page, 58, t0)
+        wait_until(page, 93, t0)
         page.evaluate("window.scrollTo({top: document.documentElement.scrollHeight, behavior:'smooth'})")
 
-        wait_until(page, 70, t0)
+        wait_until(page, 105, t0)
         page.evaluate("window.scrollTo(0, 0)")
         page.select_option("#scenario", "ambiguity")
-        wait_until(page, 72, t0)
+        wait_until(page, 107, t0)
         page.click("#start")
         page.wait_for_function(
             "() => document.querySelector('#limit')?.textContent.includes('same noiseless result')"
@@ -204,33 +218,33 @@ def record(url: str, raw_dir: Path) -> Path:
         assert "probe(entry=1, angle=-45, speed=2)" in limit
         assert "50.0%" in page.inner_text("#candidates")
 
-        wait_until(page, 78, t0)
+        wait_until(page, 113, t0)
         page.click("#ask")
         page.wait_for_selector("#advice:not([hidden])")
         assert "No remaining legal test" in page.inner_text("#advice")
 
-        wait_until(page, 95, t0)
+        wait_until(page, 130, t0)
         page.click("#predict")
         page.wait_for_selector("#forecast:not([hidden])")
         assert "90% interval" in page.inner_text("#forecast")
 
-        wait_until(page, 100, t0)
+        wait_until(page, 135, t0)
         page.click("#run")
         page.wait_for_selector("#outcome:not([hidden])")
         assert "50.0%" in page.inner_text("#candidates")
 
-        wait_until(page, 106, t0)
+        wait_until(page, 141, t0)
         page.click("#reveal")
         page.wait_for_selector("#feedback:not([hidden])")
         assert "same noiseless result" in page.inner_text("#conclusion")
         assert "(0.00 expected bits)" in page.inner_text("#feedback-steps")
-        wait_until(page, 109, t0)
+        wait_until(page, 144, t0)
         page.evaluate("window.scrollTo({top: document.documentElement.scrollHeight, behavior:'smooth'})")
 
-        wait_until(page, 115, t0)
+        wait_until(page, 150, t0)
         page.set_content(TITLE_CARD, wait_until="load")
 
-        wait_until(page, 140, t0)
+        wait_until(page, 175, t0)
         video = page.video
         context.close()
         browser.close()

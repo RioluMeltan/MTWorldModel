@@ -33,7 +33,11 @@ If `ffmpeg` or `ffprobe` is not on `PATH`, pass `--ffmpeg <path> --ffprobe <path
 (or set `FFMPEG` / `FFPROBE`). Raw Playwright video and frames stay under the
 gitignored `demo-out/` directory.
 
-## Verified output
+## Current four-board output (2 January 2027)
+
+`demo-out/blackbox-lab-demo.mp4` now shows the default four-board lesson with two advised launches before the ambiguity mode and the 150-case result card. It is a 180.20-second, 1920x1080 H.264/yuv420p, 30 fps captioned video without audio. SHA-256: `e77797c9734d118ba6df949b0dfb8c25ed784c5023fbaea342fe3df1466cfa61a`. Full decode and seven extracted frames passed; see `reports/demo_video_validation.md`. The lead has not yet approved playback of this version.
+
+## Previous output (superseded)
 
 - File: `demo-out/blackbox-lab-demo.mp4` (not committed; gitignored; included in private handoff ZIP)
 - 1920x1080, H.264 video, `yuv420p`, 30 fps, 144.33 s (2:24), 3,731,520 bytes

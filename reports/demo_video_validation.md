@@ -48,3 +48,17 @@ The full MP4 decoded without errors. Frames at 18, 50, 85, 110 and 130 seconds
 were visually checked for scored advice, forecast and outcome, ambiguity, reveal,
 and the final 150-case card with matching captions. The updated recording still
 needs lead playback approval; the prior approval applied to the earlier MP4.
+## 2 January four-board recapture
+
+`demo/record_demo.py` now records the fixed four-board seed-0 path with two agent choices, two saved forecasts, two readings and a two-step review before the ambiguity path and stress-check card. The old local MP4 was replaced again; earlier playback approval does not apply to this new file.
+
+| Check | Result |
+| --- | --- |
+| Container/codec | MP4 / H.264 |
+| Dimensions/pixel format/output rate | 1920x1080 / yuv420p / 30 fps |
+| Duration | 180.20 s (3:00) |
+| Audio | no audio stream; captions burned in |
+| File bytes | 4,492,162 |
+| SHA-256 | `e77797c9734d118ba6df949b0dfb8c25ed784c5023fbaea342fe3df1466cfa61a` |
+
+Full FFmpeg decode passed. Frames at 18, 50, 65, 90, 115, 140 and 160 seconds were extracted; the sampled first reading, two-step review, ambiguity result and final card were visually checked. The latest file is `demo-out/blackbox-lab-demo.mp4` and is included in the private handoff ZIP after packaging. Lead playback approval remains open.

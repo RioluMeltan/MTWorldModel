@@ -18,7 +18,7 @@ Paired realized gain versus fixed first: +0.703 bits; agent wins 83, ties 48, lo
 ## Limits
 
 - All cases are internal simulations drawn from the same model family used by the selector; this is not field diagnosis or a human learning study.
-- The live learner app currently presents only two-world lessons; larger candidate sets here test the engine, not a deployed learner experience.
+- The live learner app includes a four-world lesson; the 8- and 16-world sets here test the engine beyond the deployed learner experience.
 - One seeded random probe per case is a limited baseline. The bootstrap intervals describe variability across the sampled cases, not external generalization.
 - The expected-information objective uses a noiseless-outcome approximation under the Gaussian sensor model; realized gains use noisy observations.
 

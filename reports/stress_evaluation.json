@@ -1,6 +1,6 @@
 {
-  "source_parent_commit": "92efb2851047f12c27352b9914e4a00338f505e7",
-  "script_sha256": "a31d56a340af9dfdb474a98ebcf45cd10750bf656b486fc354ffadb53b5760fa",
+  "source_parent_commit": "57bd8c0d89b60f08937a179d906f590bbb4115a6",
+  "script_sha256": "f41563a2d9ba7347ee378cd44ab54746f00eeb1058d7585f3f96f71e8dc25b06",
   "uv_lock_sha256": "e33fad381fc1071f03867212d937dbb46bc1ab542fb973bd377c3544bdb84ff6",
   "command": "python -m tools.evaluate_stress",
   "seed": 2027,
@@ -7127,7 +7127,7 @@
   ],
   "limitations": [
     "All cases are internal simulations drawn from the same model family used by the selector; this is not field diagnosis or a human learning study.",
-    "The live learner app currently presents only two-world lessons; larger candidate sets here test the engine, not a deployed learner experience.",
+    "The live learner app includes a four-world lesson; the 8- and 16-world sets here test the engine beyond the deployed learner experience.",
     "One seeded random probe per case is a limited baseline. The bootstrap intervals describe variability across the sampled cases, not external generalization.",
     "The expected-information objective uses a noiseless-outcome approximation under the Gaussian sensor model; realized gains use noisy observations."
   ]

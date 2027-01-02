@@ -1,4 +1,4 @@
-"""Refresh the eight proposal screenshots from the live local lesson.
+"""Refresh proposal screenshots from the live local lesson.
 
 Start ``python -m uvicorn lab.web:app --host 127.0.0.1 --port 8765`` first.
 Run with a Python environment containing Playwright and a Chromium browser.
@@ -40,6 +40,15 @@ def main():
         page.click("#run")
         page.wait_for_selector("#outcome:not([hidden])")
         capture(page, "05-observation.png")
+        page.click("#ask")
+        page.wait_for_selector("#advice:not([hidden]) .score-row")
+        capture(page, "09-second-advice.png")
+        page.click("#predict")
+        page.wait_for_selector("#forecast:not([hidden])")
+        capture(page, "10-second-forecast.png")
+        page.click("#run")
+        page.wait_for_function("document.querySelector('#uncertainty').textContent.includes('0.00 bits')")
+        capture(page, "11-second-observation.png")
         page.click("#reveal")
         page.wait_for_selector("#feedback:not([hidden])")
         capture(page, "06-review.png")
@@ -58,7 +67,7 @@ def main():
         page.wait_for_selector("#feedback:not([hidden])")
         capture(page, "08-ambiguity-review.png")
         browser.close()
-        print("Captured eight live proposal screenshots in slides/assets")
+        print("Captured eleven live proposal screenshots in slides/assets")
 
 
 if __name__ == "__main__":

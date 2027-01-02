@@ -110,6 +110,28 @@ def test_ambiguous_lesson_and_extra_probe_are_verified_independently():
         store.predict(token, public["legal_probes"][0])
 
 
+def test_four_world_lesson_needs_two_grounded_agent_choices():
+    store = LessonStore()
+    public = store.create_four_world_lesson(seed=0)
+    token = public["token"]
+    before = store.state(token)
+    assert before["candidate_count"] == 4
+    assert before["entropy_bits"] == pytest.approx(2.0)
+    for expected_before, expected_after in ((2.0, 1.0), (1.0, 0.0)):
+        advice = store.recommend(token)
+        assert advice["expected_info_bits"] > 0
+        assert advice["expected_info_bits"] <= expected_before
+        forecast = store.predict(token, advice["probe"])
+        result = store.submit_probe(token, advice["probe"])
+        assert "hidden_world" not in json.dumps((public, before, advice, forecast, result))
+        assert result["forecast"]["mean"] == forecast["mean"]
+        assert result["entropy_bits"] == pytest.approx(expected_after, abs=1e-6)
+        before = store.state(token)
+    revealed = store.reveal(token)
+    assert revealed["feedback"]["probe_count"] == 2
+    assert "features" in revealed["hidden_world"]
+
+
 def test_reveal_feedback_preserves_probe_and_advice_trace():
     store = LessonStore()
     public = store.create_lesson(seed=4)

@@ -39,7 +39,17 @@ def main():
     limit = call(f'/api/lessons/{ambiguous["token"]}/limit')
     assert limit["unresolved"] and limit["extra_measurement"]["info_bits"] > 0
     assert "features" not in json.dumps(limit)
-    print("HTTP smoke passed: recommendation, forecast, observation, ambiguity, belief update, and reveal boundary")
+    four = call("/api/lessons?seed=0&scenario=four", "POST")
+    four_token = four["token"]
+    assert call(f"/api/lessons/{four_token}")["candidate_count"] == 4
+    for expected_entropy in (1.0, 0.0):
+        chosen = call(f"/api/lessons/{four_token}/recommend")
+        saved = call(f"/api/lessons/{four_token}/predict", "POST", chosen["probe"])
+        observed = call(f"/api/lessons/{four_token}/probe", "POST", chosen["probe"])
+        assert "features" not in json.dumps((four, chosen, saved, observed))
+        assert abs(observed["entropy_bits"] - expected_entropy) < 1e-6
+    assert call(f"/api/lessons/{four_token}/reveal", "POST")["feedback"]["probe_count"] == 2
+    print("HTTP smoke passed: two-step four-board lesson, recommendation, forecast, observation, ambiguity, belief update, and reveal boundary")
 
 
 if __name__ == "__main__":
