@@ -2,6 +2,8 @@
 
 This document defines evidence to collect. The bounded synthetic R-09 checks have now been generated in [the evaluation report](../reports/lab_evaluation.md), with raw per-case values and hashes in [JSON](../reports/lab_evaluation.json). Regenerate with `python -m tools.evaluate_lab`; never hand-edit generated numbers. One nonbuilder completed both live lesson modes ([walkthrough](../reports/nonbuilder_walkthrough.md)); human learning remains unmeasured.
 
+A 2 January R-09 follow-up adds a [larger selector stress check](../reports/stress_evaluation.md) with 150 seeded candidate sets of 4, 8 or 16 worlds and an actual noisy observation after each selected probe. It is reproducible with `python -m tools.evaluate_stress`; raw cases and hashes are in [JSON](../reports/stress_evaluation.json). This tests the engine beyond the two-world learner UI, not educational effectiveness. Use its realized-gain numbers only with that scope and the stated paired baselines.
+
 | Question | Protocol | Baseline | Failure interpretation |
 | --- | --- | --- | --- |
 | Does the recommendation use information? | Toy worlds with one discriminating and one nondiscriminating probe; repeat after observation. | Random legal probe and fixed-order probe. | If selected probe cannot distinguish more current possibilities, C1 is false or narrower than stated. |

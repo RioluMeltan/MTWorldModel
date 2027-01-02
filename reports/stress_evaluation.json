@@ -1,0 +1,7134 @@
+{
+  "source_parent_commit": "92efb2851047f12c27352b9914e4a00338f505e7",
+  "script_sha256": "a31d56a340af9dfdb474a98ebcf45cd10750bf656b486fc354ffadb53b5760fa",
+  "uv_lock_sha256": "e33fad381fc1071f03867212d937dbb46bc1ab542fb973bd377c3544bdb84ff6",
+  "command": "python -m tools.evaluate_stress",
+  "seed": 2027,
+  "candidate_set_sizes": [
+    4,
+    8,
+    16
+  ],
+  "cases_per_size": 50,
+  "protocol": "Uniformly sample distinct public worlds within each candidate set, then sample one hidden world. Compare the agent's best of 27 legal probes with one seeded random probe and the fixed first probe. For each choice, simulate a noisy observation using the same per-case sensor noise seed, update the candidate belief, and measure the one-step entropy reduction. The selector never receives the hidden world. Bootstrap intervals resample the sampled cases and are descriptive, not a population guarantee.",
+  "summary_by_size": {
+    "4": {
+      "cases": 50,
+      "means": {
+        "agent": {
+          "expected_gain_bits": 1.9599951428890785,
+          "realized_gain_bits": 1.98,
+          "true_world_posterior": 0.99
+        },
+        "random": {
+          "expected_gain_bits": 1.20829789786689,
+          "realized_gain_bits": 1.306186922468937,
+          "true_world_posterior": 0.7045402798356867
+        },
+        "fixed_first": {
+          "expected_gain_bits": 1.3822556248918267,
+          "realized_gain_bits": 1.3747067498701917,
+          "true_world_posterior": 0.725
+        }
+      },
+      "paired_realized_gain_vs_random": {
+        "mean_difference_bits": 0.6738130775310629,
+        "bootstrap_95_percentile_interval_bits": [
+          0.46203434195131055,
+          0.9006421944015603
+        ],
+        "agent_wins": 24,
+        "ties": 26,
+        "agent_losses": 0
+      },
+      "paired_realized_gain_vs_fixed_first": {
+        "mean_difference_bits": 0.6052932501298081,
+        "bootstrap_95_percentile_interval_bits": [
+          0.4101955000865387,
+          0.7920902501875006
+        ],
+        "agent_wins": 23,
+        "ties": 27,
+        "agent_losses": 0
+      }
+    },
+    "8": {
+      "cases": 50,
+      "means": {
+        "agent": {
+          "expected_gain_bits": 2.612897852919519,
+          "realized_gain_bits": 2.4736716448308194,
+          "true_world_posterior": 0.759932296197315
+        },
+        "random": {
+          "expected_gain_bits": 1.642544574599985,
+          "realized_gain_bits": 1.5281886031758916,
+          "true_world_posterior": 0.4627691779082747
+        },
+        "fixed_first": {
+          "expected_gain_bits": 1.9831424254768197,
+          "realized_gain_bits": 1.7511405665138455,
+          "true_world_posterior": 0.5113333333333333
+        }
+      },
+      "paired_realized_gain_vs_random": {
+        "mean_difference_bits": 0.9454830416549274,
+        "bootstrap_95_percentile_interval_bits": [
+          0.6298873890148998,
+          1.2416437043042108
+        ],
+        "agent_wins": 31,
+        "ties": 13,
+        "agent_losses": 6
+      },
+      "paired_realized_gain_vs_fixed_first": {
+        "mean_difference_bits": 0.7225310783169738,
+        "bootstrap_95_percentile_interval_bits": [
+          0.43615260693189295,
+          1.0245611333119287
+        ],
+        "agent_wins": 30,
+        "ties": 12,
+        "agent_losses": 8
+      }
+    },
+    "16": {
+      "cases": 50,
+      "means": {
+        "agent": {
+          "expected_gain_bits": 2.995547245378383,
+          "realized_gain_bits": 3.058290397660272,
+          "true_world_posterior": 0.6336665961968072
+        },
+        "random": {
+          "expected_gain_bits": 1.7882837975538015,
+          "realized_gain_bits": 1.729977237704831,
+          "true_world_posterior": 0.3517363033607717
+        },
+        "fixed_first": {
+          "expected_gain_bits": 2.2951167698425046,
+          "realized_gain_bits": 2.277567108456902,
+          "true_world_posterior": 0.42348412698412696
+        }
+      },
+      "paired_realized_gain_vs_random": {
+        "mean_difference_bits": 1.3283131599554412,
+        "bootstrap_95_percentile_interval_bits": [
+          0.8957817818282162,
+          1.7730671995745386
+        ],
+        "agent_wins": 30,
+        "ties": 14,
+        "agent_losses": 6
+      },
+      "paired_realized_gain_vs_fixed_first": {
+        "mean_difference_bits": 0.7807232892033699,
+        "bootstrap_95_percentile_interval_bits": [
+          0.30609746094214496,
+          1.2259499847891548
+        ],
+        "agent_wins": 30,
+        "ties": 9,
+        "agent_losses": 11
+      }
+    }
+  },
+  "pooled_summary": {
+    "cases": 150,
+    "means": {
+      "agent": {
+        "expected_gain_bits": 2.5228134137289935,
+        "realized_gain_bits": 2.5039873474970302,
+        "true_world_posterior": 0.7945329641313741
+      },
+      "random": {
+        "expected_gain_bits": 1.5463754233402252,
+        "realized_gain_bits": 1.5214509211165532,
+        "true_world_posterior": 0.5063485870349109
+      },
+      "fixed_first": {
+        "expected_gain_bits": 1.8868382734037168,
+        "realized_gain_bits": 1.8011381416136465,
+        "true_world_posterior": 0.5532724867724867
+      }
+    },
+    "paired_realized_gain_vs_random": {
+      "mean_difference_bits": 0.982536426380477,
+      "bootstrap_95_percentile_interval_bits": [
+        0.7920551832369199,
+        1.1778900760059252
+      ],
+      "agent_wins": 85,
+      "ties": 53,
+      "agent_losses": 12
+    },
+    "paired_realized_gain_vs_fixed_first": {
+      "mean_difference_bits": 0.7028492058833841,
+      "bootstrap_95_percentile_interval_bits": [
+        0.5083327214479347,
+        0.8861548265264225
+      ],
+      "agent_wins": 83,
+      "ties": 48,
+      "agent_losses": 19
+    }
+  },
+  "rows": [
+    {
+      "size": 4,
+      "case": 1,
+      "world_indices": [
+        221,
+        950,
+        162,
+        27
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 2,
+      "world_indices": [
+        831,
+        1281,
+        375,
+        816
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 4,
+      "case": 3,
+      "world_indices": [
+        1219,
+        366,
+        566,
+        591
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 4,
+      "world_indices": [
+        699,
+        618,
+        136,
+        521
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.25
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 5,
+      "world_indices": [
+        1036,
+        467,
+        320,
+        691
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 6,
+      "world_indices": [
+        815,
+        929,
+        781,
+        335
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 7,
+      "world_indices": [
+        645,
+        1256,
+        254,
+        392
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.25
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.0,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 4,
+      "case": 8,
+      "world_indices": [
+        974,
+        528,
+        1075,
+        201
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.25
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 9,
+      "world_indices": [
+        848,
+        790,
+        1163,
+        183
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 10,
+      "world_indices": [
+        1204,
+        148,
+        160,
+        1253
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 4,
+      "case": 11,
+      "world_indices": [
+        1005,
+        470,
+        445,
+        72
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 12,
+      "world_indices": [
+        1206,
+        1290,
+        1038,
+        184
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 13,
+      "world_indices": [
+        1283,
+        247,
+        1249,
+        265
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.25
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.25
+      }
+    },
+    {
+      "size": 4,
+      "case": 14,
+      "world_indices": [
+        28,
+        265,
+        58,
+        10
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.9997571444539213,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 4,
+      "case": 15,
+      "world_indices": [
+        761,
+        1050,
+        584,
+        1027
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 16,
+      "world_indices": [
+        987,
+        947,
+        420,
+        779
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 17,
+      "world_indices": [
+        977,
+        550,
+        492,
+        1243
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.490835524294036,
+        "realized_gain_bits": 1.81912112777379,
+        "true_world_posterior": 0.9770139917843264
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 18,
+      "world_indices": [
+        532,
+        1309,
+        1204,
+        1142
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 4,
+      "case": 19,
+      "world_indices": [
+        740,
+        472,
+        197,
+        185
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 20,
+      "world_indices": [
+        877,
+        285,
+        522,
+        909
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 4,
+      "case": 21,
+      "world_indices": [
+        1242,
+        877,
+        554,
+        729
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 22,
+      "world_indices": [
+        1082,
+        842,
+        1067,
+        55
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.25
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 23,
+      "world_indices": [
+        284,
+        595,
+        351,
+        308
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 4,
+      "case": 24,
+      "world_indices": [
+        621,
+        420,
+        527,
+        733
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 25,
+      "world_indices": [
+        797,
+        521,
+        599,
+        553
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 4,
+      "case": 26,
+      "world_indices": [
+        209,
+        210,
+        461,
+        516
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 27,
+      "world_indices": [
+        31,
+        954,
+        82,
+        285
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.25
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 28,
+      "world_indices": [
+        1194,
+        435,
+        635,
+        1168
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 4,
+      "case": 29,
+      "world_indices": [
+        817,
+        255,
+        171,
+        1119
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.0,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 4,
+      "case": 30,
+      "world_indices": [
+        139,
+        406,
+        790,
+        1086
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 31,
+      "world_indices": [
+        398,
+        298,
+        174,
+        1260
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.0,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 32,
+      "world_indices": [
+        680,
+        854,
+        778,
+        274
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 33,
+      "world_indices": [
+        26,
+        1172,
+        902,
+        1030
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 34,
+      "world_indices": [
+        355,
+        584,
+        192,
+        428
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.25
+      }
+    },
+    {
+      "size": 4,
+      "case": 35,
+      "world_indices": [
+        489,
+        148,
+        684,
+        394
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 4,
+      "case": 36,
+      "world_indices": [
+        971,
+        1163,
+        298,
+        1065
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.0,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 4,
+      "case": 37,
+      "world_indices": [
+        159,
+        794,
+        499,
+        1029
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.25
+      }
+    },
+    {
+      "size": 4,
+      "case": 38,
+      "world_indices": [
+        929,
+        291,
+        349,
+        936
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 4,
+      "case": 39,
+      "world_indices": [
+        191,
+        433,
+        1156,
+        605
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 4,
+      "case": 40,
+      "world_indices": [
+        427,
+        1161,
+        944,
+        35
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.25
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 41,
+      "world_indices": [
+        1189,
+        1163,
+        597,
+        916
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 42,
+      "world_indices": [
+        396,
+        794,
+        1314,
+        329
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 4,
+      "case": 43,
+      "world_indices": [
+        168,
+        522,
+        83,
+        881
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 4,
+      "case": 44,
+      "world_indices": [
+        549,
+        547,
+        840,
+        965
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 4,
+      "case": 45,
+      "world_indices": [
+        334,
+        303,
+        1296,
+        39
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 46,
+      "world_indices": [
+        351,
+        1311,
+        1149,
+        1052
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 4,
+      "case": 47,
+      "world_indices": [
+        319,
+        519,
+        1018,
+        371
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 4,
+      "case": 48,
+      "world_indices": [
+        1225,
+        408,
+        657,
+        1317
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 49,
+      "world_indices": [
+        923,
+        752,
+        112,
+        141
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 4,
+      "case": 50,
+      "world_indices": [
+        939,
+        940,
+        910,
+        67
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 8,
+      "case": 1,
+      "world_indices": [
+        338,
+        838,
+        1026,
+        417,
+        1226,
+        934,
+        1297,
+        844
+      ],
+      "hidden_position": 5,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.405517634456527,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.3949426646429202,
+        "realized_gain_bits": 0.9986496961352436,
+        "true_world_posterior": 0.24997657184625582
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 8,
+      "case": 2,
+      "world_indices": [
+        927,
+        562,
+        738,
+        691,
+        1207,
+        241,
+        178,
+        77
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.9544340029249652,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5487949406953985,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      }
+    },
+    {
+      "size": 8,
+      "case": 3,
+      "world_indices": [
+        903,
+        912,
+        172,
+        1066,
+        412,
+        995,
+        988,
+        16
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.811278124459133,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 8,
+      "case": 4,
+      "world_indices": [
+        380,
+        619,
+        1217,
+        1304,
+        559,
+        824,
+        626,
+        637
+      ],
+      "hidden_position": 6,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.0,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 5,
+      "world_indices": [
+        751,
+        1102,
+        1123,
+        884,
+        707,
+        810,
+        802,
+        525
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.4056390622295665,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 8,
+      "case": 6,
+      "world_indices": [
+        1019,
+        725,
+        1176,
+        187,
+        754,
+        1184,
+        1246,
+        5
+      ],
+      "hidden_position": 6,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.2987949406953985,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.25
+      }
+    },
+    {
+      "size": 8,
+      "case": 7,
+      "world_indices": [
+        47,
+        200,
+        202,
+        1068,
+        1147,
+        276,
+        360,
+        1066
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.061278124459133,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.16666666666666666
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 8,
+      "case": 8,
+      "world_indices": [
+        1282,
+        242,
+        1010,
+        1211,
+        207,
+        748,
+        1221,
+        52
+      ],
+      "hidden_position": 6,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.811278124459133,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 8,
+      "case": 9,
+      "world_indices": [
+        12,
+        994,
+        336,
+        706,
+        896,
+        744,
+        258,
+        978
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.0,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.050625747179616,
+        "realized_gain_bits": 0.19270336537403843,
+        "true_world_posterior": 0.1423312918469242
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 10,
+      "world_indices": [
+        354,
+        1128,
+        1120,
+        887,
+        231,
+        63,
+        949,
+        1061
+      ],
+      "hidden_position": 7,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.25
+      }
+    },
+    {
+      "size": 8,
+      "case": 11,
+      "world_indices": [
+        1079,
+        393,
+        1173,
+        829,
+        790,
+        801,
+        1021,
+        774
+      ],
+      "hidden_position": 5,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.4998178609048463,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.4967937211592774,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.25
+      }
+    },
+    {
+      "size": 8,
+      "case": 12,
+      "world_indices": [
+        32,
+        1125,
+        82,
+        322,
+        331,
+        1303,
+        1074,
+        816
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.2987949406953985,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 8,
+      "case": 13,
+      "world_indices": [
+        1269,
+        110,
+        820,
+        1214,
+        973,
+        990,
+        1002,
+        785
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.061278124459133,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.811278124459133,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 8,
+      "case": 14,
+      "world_indices": [
+        1243,
+        1183,
+        30,
+        1009,
+        1209,
+        1218,
+        404,
+        1121
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.5487949406953985,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 15,
+      "world_indices": [
+        11,
+        791,
+        1186,
+        152,
+        1130,
+        221,
+        586,
+        1046
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 16,
+      "world_indices": [
+        309,
+        554,
+        488,
+        922,
+        591,
+        1149,
+        159,
+        471
+      ],
+      "hidden_position": 5,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.4056390622295665,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 8,
+      "case": 17,
+      "world_indices": [
+        74,
+        667,
+        581,
+        34,
+        868,
+        831,
+        746,
+        765
+      ],
+      "hidden_position": 6,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.9946625100515956,
+        "realized_gain_bits": 2.4911237701507227,
+        "true_world_posterior": 0.9294843650538848
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5487949406953987,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      }
+    },
+    {
+      "size": 8,
+      "case": 18,
+      "world_indices": [
+        583,
+        650,
+        1294,
+        878,
+        1219,
+        323,
+        875,
+        694
+      ],
+      "hidden_position": 6,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.0,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.25
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 8,
+      "case": 19,
+      "world_indices": [
+        617,
+        38,
+        1003,
+        1293,
+        916,
+        286,
+        806,
+        360
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 20,
+      "world_indices": [
+        591,
+        285,
+        277,
+        1199,
+        715,
+        503,
+        2,
+        618
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.061278124459133,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.16666666666666666
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.061278124459133,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.16666666666666666
+      }
+    },
+    {
+      "size": 8,
+      "case": 21,
+      "world_indices": [
+        88,
+        288,
+        1221,
+        501,
+        763,
+        247,
+        66,
+        934
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.5487949406953985,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5487949406953985,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      }
+    },
+    {
+      "size": 8,
+      "case": 22,
+      "world_indices": [
+        1148,
+        285,
+        871,
+        801,
+        628,
+        466,
+        657,
+        1042
+      ],
+      "hidden_position": 5,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.9999999999999862,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.25
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 8,
+      "case": 23,
+      "world_indices": [
+        1001,
+        801,
+        82,
+        589,
+        169,
+        720,
+        974,
+        980
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.75,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.25
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.75,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.25
+      }
+    },
+    {
+      "size": 8,
+      "case": 24,
+      "world_indices": [
+        959,
+        1215,
+        610,
+        754,
+        523,
+        1166,
+        829,
+        1160
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 8,
+      "case": 25,
+      "world_indices": [
+        804,
+        668,
+        1261,
+        1131,
+        803,
+        155,
+        857,
+        353
+      ],
+      "hidden_position": 7,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.125
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5487949406953985,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      }
+    },
+    {
+      "size": 8,
+      "case": 26,
+      "world_indices": [
+        478,
+        61,
+        663,
+        18,
+        187,
+        135,
+        172,
+        1310
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 3.0,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.2987949406953985,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 8,
+      "case": 27,
+      "world_indices": [
+        885,
+        1185,
+        380,
+        1051,
+        149,
+        71,
+        888,
+        1104
+      ],
+      "hidden_position": 5,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 28,
+      "world_indices": [
+        335,
+        671,
+        218,
+        1081,
+        169,
+        714,
+        989,
+        1016
+      ],
+      "hidden_position": 5,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.7498178609048463,
+        "realized_gain_bits": 1.9482449455913238,
+        "true_world_posterior": 0.49661481678571073
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5487949406953985,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 29,
+      "world_indices": [
+        704,
+        553,
+        668,
+        917,
+        523,
+        836,
+        63,
+        621
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 3.0,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5487949406953985,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 8,
+      "case": 30,
+      "world_indices": [
+        1261,
+        116,
+        508,
+        452,
+        1286,
+        841,
+        1215,
+        691
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.16666666666666666
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5487949406953985,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      }
+    },
+    {
+      "size": 8,
+      "case": 31,
+      "world_indices": [
+        686,
+        257,
+        359,
+        613,
+        398,
+        952,
+        112,
+        416
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.2987949406953985,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 32,
+      "world_indices": [
+        965,
+        694,
+        1032,
+        484,
+        493,
+        156,
+        1067,
+        1310
+      ],
+      "hidden_position": 4,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 8,
+      "case": 33,
+      "world_indices": [
+        987,
+        769,
+        1095,
+        638,
+        1263,
+        640,
+        779,
+        967
+      ],
+      "hidden_position": 4,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.0,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.75,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.25
+      }
+    },
+    {
+      "size": 8,
+      "case": 34,
+      "world_indices": [
+        832,
+        1130,
+        1061,
+        1313,
+        32,
+        1011,
+        1216,
+        981
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.811278124459133,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.25
+      }
+    },
+    {
+      "size": 8,
+      "case": 35,
+      "world_indices": [
+        1031,
+        87,
+        207,
+        1112,
+        1034,
+        1288,
+        1282,
+        133
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 8,
+      "case": 36,
+      "world_indices": [
+        1138,
+        556,
+        1289,
+        360,
+        811,
+        663,
+        1155,
+        846
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 3.0,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 3.0,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 8,
+      "case": 37,
+      "world_indices": [
+        657,
+        502,
+        1046,
+        1188,
+        830,
+        150,
+        545,
+        909
+      ],
+      "hidden_position": 6,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.7498178609048463,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 8,
+      "case": 38,
+      "world_indices": [
+        979,
+        625,
+        1203,
+        481,
+        1081,
+        1197,
+        1162,
+        837
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.7498178609048463,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.8112781244591329,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.16666666666666666
+      }
+    },
+    {
+      "size": 8,
+      "case": 39,
+      "world_indices": [
+        733,
+        655,
+        369,
+        749,
+        1160,
+        696,
+        551,
+        417
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 8,
+      "case": 40,
+      "world_indices": [
+        835,
+        726,
+        354,
+        920,
+        800,
+        389,
+        1273,
+        326
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.125
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5487949406953985,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 41,
+      "world_indices": [
+        1030,
+        773,
+        516,
+        271,
+        161,
+        1221,
+        808,
+        1245
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.125
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5487949406953987,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 42,
+      "world_indices": [
+        424,
+        505,
+        1126,
+        742,
+        277,
+        1162,
+        122,
+        1101
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5487949406953987,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.061278124459133,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.16666666666666666
+      }
+    },
+    {
+      "size": 8,
+      "case": 43,
+      "world_indices": [
+        492,
+        356,
+        210,
+        1161,
+        1021,
+        56,
+        785,
+        675
+      ],
+      "hidden_position": 4,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.7498785722269607,
+        "realized_gain_bits": 2.999999802440052,
+        "true_world_posterior": 0.9999999930800383
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.125
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5487949406953985,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      }
+    },
+    {
+      "size": 8,
+      "case": 44,
+      "world_indices": [
+        521,
+        1279,
+        634,
+        929,
+        704,
+        1064,
+        814,
+        1235
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.061278124459133,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.16666666666666666
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.561278124459133,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 8,
+      "case": 45,
+      "world_indices": [
+        313,
+        926,
+        568,
+        356,
+        589,
+        1244,
+        1105,
+        776
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 46,
+      "world_indices": [
+        252,
+        873,
+        618,
+        1075,
+        27,
+        109,
+        1050,
+        581
+      ],
+      "hidden_position": 4,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 47,
+      "world_indices": [
+        1122,
+        555,
+        1130,
+        1096,
+        1139,
+        532,
+        550,
+        930
+      ],
+      "hidden_position": 6,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.155639062043138,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.75,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 8,
+      "case": 48,
+      "world_indices": [
+        1151,
+        401,
+        1091,
+        6,
+        483,
+        440,
+        17,
+        733
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.4056390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 8,
+      "case": 49,
+      "world_indices": [
+        326,
+        929,
+        712,
+        532,
+        468,
+        24,
+        689,
+        122
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.1556390622295662,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.061278124459133,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.16666666666666666
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5487949406953985,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      }
+    },
+    {
+      "size": 8,
+      "case": 50,
+      "world_indices": [
+        291,
+        387,
+        623,
+        908,
+        448,
+        167,
+        72,
+        1034
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.5487949406953985,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.75,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 1,
+      "world_indices": [
+        454,
+        876,
+        398,
+        964,
+        579,
+        67,
+        1137,
+        272,
+        660,
+        738,
+        745,
+        918,
+        539,
+        24,
+        836,
+        1244
+      ],
+      "hidden_position": 11,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.327819531114783,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.0625
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.077819531114783,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 16,
+      "case": 2,
+      "world_indices": [
+        966,
+        392,
+        1136,
+        770,
+        672,
+        918,
+        344,
+        571,
+        919,
+        1122,
+        816,
+        700,
+        152,
+        694,
+        831,
+        580
+      ],
+      "hidden_position": 12,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 3.0306390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.014097655573916,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.08333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.9197367178034828,
+        "realized_gain_bits": 0.8300749985576878,
+        "true_world_posterior": 0.1111111111111111
+      }
+    },
+    {
+      "size": 16,
+      "case": 3,
+      "world_indices": [
+        69,
+        718,
+        558,
+        590,
+        1177,
+        648,
+        587,
+        481,
+        600,
+        1067,
+        199,
+        322,
+        1058,
+        528,
+        1055,
+        203
+      ],
+      "hidden_position": 4,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.7743974703476995,
+        "realized_gain_bits": 1.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0919171866886996,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.0919171866886996,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 16,
+      "case": 4,
+      "world_indices": [
+        912,
+        395,
+        317,
+        1014,
+        302,
+        46,
+        1122,
+        429,
+        18,
+        782,
+        642,
+        9,
+        1227,
+        764,
+        1265,
+        945
+      ],
+      "hidden_position": 14,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 3.077819531114783,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.014097655573916,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.08333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.125,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      }
+    },
+    {
+      "size": 16,
+      "case": 5,
+      "world_indices": [
+        894,
+        922,
+        616,
+        742,
+        761,
+        1176,
+        82,
+        638,
+        58,
+        716,
+        929,
+        1253,
+        1026,
+        437,
+        30,
+        1143
+      ],
+      "hidden_position": 8,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.8522170014624826,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.921179691947498,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.3522170014624826,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 6,
+      "world_indices": [
+        578,
+        1318,
+        651,
+        834,
+        329,
+        865,
+        929,
+        1027,
+        866,
+        242,
+        175,
+        1083,
+        78,
+        368,
+        696,
+        1071
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.077819531114783,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.7947367178034828,
+        "realized_gain_bits": 0.8300749985576878,
+        "true_world_posterior": 0.1111111111111111
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.2246017527145816,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 16,
+      "case": 7,
+      "world_indices": [
+        828,
+        1163,
+        302,
+        372,
+        656,
+        854,
+        562,
+        757,
+        298,
+        1035,
+        1160,
+        797,
+        426,
+        1194,
+        775,
+        299
+      ],
+      "hidden_position": 13,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.274397470347699,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5487949406953985,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.375,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 16,
+      "case": 8,
+      "world_indices": [
+        437,
+        379,
+        624,
+        141,
+        399,
+        147,
+        1172,
+        773,
+        1296,
+        756,
+        968,
+        487,
+        18,
+        969,
+        481,
+        510
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.9056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.16666666666666666
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.9056390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.16666666666666666
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.1800365325772657,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 9,
+      "world_indices": [
+        846,
+        147,
+        647,
+        652,
+        353,
+        96,
+        1186,
+        423,
+        775,
+        761,
+        1056,
+        125,
+        1085,
+        358,
+        790,
+        702
+      ],
+      "hidden_position": 14,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.2806390622295662,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.9666136780303525,
+        "realized_gain_bits": 0.7871917523663159,
+        "true_world_posterior": 0.11019204669305614
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5217822215997985,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 10,
+      "world_indices": [
+        578,
+        45,
+        899,
+        1058,
+        1146,
+        517,
+        536,
+        615,
+        1277,
+        1020,
+        876,
+        329,
+        182,
+        262,
+        750,
+        350
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.125,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.25
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.077819531114783,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.3496017527145816,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 11,
+      "world_indices": [
+        399,
+        805,
+        294,
+        330,
+        1291,
+        948,
+        588,
+        685,
+        691,
+        77,
+        102,
+        972,
+        675,
+        537,
+        1309,
+        1137
+      ],
+      "hidden_position": 14,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.202819531114783,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.3496017527145816,
+        "realized_gain_bits": 1.1926450779423958,
+        "true_world_posterior": 0.14285714285714285
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.3496017527145816,
+        "realized_gain_bits": 1.1926450779423958,
+        "true_world_posterior": 0.14285714285714285
+      }
+    },
+    {
+      "size": 16,
+      "case": 12,
+      "world_indices": [
+        1137,
+        884,
+        1107,
+        462,
+        720,
+        174,
+        150,
+        102,
+        1244,
+        704,
+        1031,
+        249,
+        580,
+        1086,
+        253,
+        1229
+      ],
+      "hidden_position": 15,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.7743974703476995,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.1800365325772657,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.436278124459133,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.16666666666666666
+      }
+    },
+    {
+      "size": 16,
+      "case": 13,
+      "world_indices": [
+        737,
+        503,
+        871,
+        1010,
+        475,
+        715,
+        531,
+        1272,
+        844,
+        1190,
+        879,
+        878,
+        1264,
+        501,
+        370,
+        1077
+      ],
+      "hidden_position": 9,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.1493974703476995,
+        "realized_gain_bits": 1.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.4056390622295662,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.7947367178034828,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 16,
+      "case": 14,
+      "world_indices": [
+        362,
+        1122,
+        672,
+        1297,
+        1283,
+        716,
+        3,
+        817,
+        346,
+        839,
+        189,
+        444,
+        1168,
+        90,
+        949,
+        64
+      ],
+      "hidden_position": 5,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.8993974703476995,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.0625
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.727217001418521,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 16,
+      "case": 15,
+      "world_indices": [
+        1177,
+        895,
+        451,
+        1308,
+        284,
+        518,
+        1045,
+        703,
+        231,
+        1159,
+        666,
+        1120,
+        1136,
+        626,
+        678,
+        535
+      ],
+      "hidden_position": 15,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.952819531114783,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.25
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.0625
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.25,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      }
+    },
+    {
+      "size": 16,
+      "case": 16,
+      "world_indices": [
+        114,
+        579,
+        1307,
+        858,
+        455,
+        14,
+        997,
+        463,
+        1054,
+        866,
+        882,
+        90,
+        615,
+        609,
+        219,
+        618
+      ],
+      "hidden_position": 6,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.852004508244852,
+        "realized_gain_bits": 1.677791551552077,
+        "true_world_posterior": 0.19999647650702732
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.25,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.673794940695398,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 17,
+      "world_indices": [
+        667,
+        829,
+        1052,
+        17,
+        1307,
+        6,
+        1192,
+        373,
+        391,
+        612,
+        468,
+        638,
+        1082,
+        277,
+        511,
+        321
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.1556390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.923794940695398,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.1
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.6216407621868578,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 18,
+      "world_indices": [
+        338,
+        56,
+        693,
+        291,
+        1,
+        644,
+        1066,
+        132,
+        591,
+        342,
+        580,
+        996,
+        1117,
+        506,
+        863,
+        275
+      ],
+      "hidden_position": 4,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.952819531114783,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.9056390622295662,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.952819531114783,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 19,
+      "world_indices": [
+        1286,
+        1249,
+        78,
+        158,
+        781,
+        114,
+        432,
+        206,
+        788,
+        578,
+        676,
+        289,
+        663,
+        635,
+        1153,
+        521
+      ],
+      "hidden_position": 15,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.952819531114783,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.423794940695398,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.1
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.311278124459133,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.08333333333333333
+      }
+    },
+    {
+      "size": 16,
+      "case": 20,
+      "world_indices": [
+        498,
+        1024,
+        593,
+        364,
+        1241,
+        1083,
+        1209,
+        1137,
+        272,
+        1195,
+        1267,
+        1007,
+        879,
+        719,
+        687,
+        1067
+      ],
+      "hidden_position": 8,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.077819531114783,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.298794940695398,
+        "realized_gain_bits": 0.6780719051126383,
+        "true_world_posterior": 0.1
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.298794940695398,
+        "realized_gain_bits": 0.6780719051126383,
+        "true_world_posterior": 0.1
+      }
+    },
+    {
+      "size": 16,
+      "case": 21,
+      "world_indices": [
+        1111,
+        1049,
+        1107,
+        726,
+        1283,
+        704,
+        1147,
+        390,
+        1175,
+        223,
+        1068,
+        1033,
+        1149,
+        804,
+        1099,
+        1279
+      ],
+      "hidden_position": 14,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.8522170014624826,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.8522170014624826,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.202819531114783,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      }
+    },
+    {
+      "size": 16,
+      "case": 22,
+      "world_indices": [
+        311,
+        6,
+        188,
+        10,
+        921,
+        511,
+        234,
+        1114,
+        725,
+        449,
+        1091,
+        1064,
+        832,
+        603,
+        1067,
+        653
+      ],
+      "hidden_position": 6,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.8748482248997327,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.872331255025798,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.375,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      }
+    },
+    {
+      "size": 16,
+      "case": 23,
+      "world_indices": [
+        701,
+        558,
+        311,
+        966,
+        1218,
+        1220,
+        776,
+        1228,
+        235,
+        1073,
+        967,
+        1243,
+        851,
+        509,
+        517,
+        816
+      ],
+      "hidden_position": 12,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.0243974703476995,
+        "realized_gain_bits": 1.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.7272170014624826,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.8993974703476995,
+        "realized_gain_bits": 1.6780719051126378,
+        "true_world_posterior": 0.2
+      }
+    },
+    {
+      "size": 16,
+      "case": 24,
+      "world_indices": [
+        280,
+        821,
+        217,
+        1049,
+        22,
+        404,
+        604,
+        451,
+        625,
+        351,
+        51,
+        1060,
+        1227,
+        768,
+        993,
+        26
+      ],
+      "hidden_position": 12,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.0776070330106045,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.0625
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 3.0243974703476995,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 16,
+      "case": 25,
+      "world_indices": [
+        781,
+        368,
+        117,
+        284,
+        247,
+        141,
+        1087,
+        356,
+        703,
+        727,
+        239,
+        1249,
+        1137,
+        816,
+        281,
+        94
+      ],
+      "hidden_position": 10,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.024397470347699,
+        "realized_gain_bits": 1.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.077819531114783,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.077819531114783,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      }
+    },
+    {
+      "size": 16,
+      "case": 26,
+      "world_indices": [
+        749,
+        1058,
+        8,
+        1300,
+        818,
+        786,
+        413,
+        454,
+        1217,
+        40,
+        875,
+        1281,
+        164,
+        238,
+        1271,
+        946
+      ],
+      "hidden_position": 4,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.952819531114783,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.25
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.9669171866886996,
+        "realized_gain_bits": 0.8300749985576878,
+        "true_world_posterior": 0.1111111111111111
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.375,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 27,
+      "world_indices": [
+        565,
+        646,
+        742,
+        1187,
+        865,
+        494,
+        785,
+        860,
+        873,
+        413,
+        1,
+        971,
+        1014,
+        955,
+        593,
+        1073
+      ],
+      "hidden_position": 7,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.6493974703476995,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.0625
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.25,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 28,
+      "world_indices": [
+        400,
+        974,
+        1087,
+        438,
+        616,
+        528,
+        526,
+        498,
+        60,
+        953,
+        1159,
+        42,
+        958,
+        444,
+        431,
+        931
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 3.327819531114783,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.3702087806773586,
+        "realized_gain_bits": 0.9999645794395766,
+        "true_world_posterior": 0.12499974472215553
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.921179691947498,
+        "realized_gain_bits": 1.1926450779423958,
+        "true_world_posterior": 0.14285714285714285
+      }
+    },
+    {
+      "size": 16,
+      "case": 29,
+      "world_indices": [
+        1293,
+        280,
+        1275,
+        768,
+        265,
+        798,
+        1185,
+        1252,
+        358,
+        1029,
+        1247,
+        74,
+        438,
+        595,
+        1218,
+        1105
+      ],
+      "hidden_position": 13,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.3749995931841497,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.543564443199597,
+        "realized_gain_bits": 1.1926450779423958,
+        "true_world_posterior": 0.14285714285714285
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5217822215997985,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 16,
+      "case": 30,
+      "world_indices": [
+        849,
+        1228,
+        1211,
+        64,
+        1085,
+        589,
+        145,
+        193,
+        945,
+        46,
+        766,
+        1095,
+        90,
+        68,
+        877,
+        873
+      ],
+      "hidden_position": 13,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 3.024397470347699,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.5016144718101816,
+        "realized_gain_bits": 0.6780719051126378,
+        "true_world_posterior": 0.1
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.73345859334435,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 16,
+      "case": 31,
+      "world_indices": [
+        1299,
+        472,
+        859,
+        234,
+        1033,
+        157,
+        150,
+        1209,
+        356,
+        705,
+        265,
+        691,
+        1150,
+        80,
+        1002,
+        496
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.7743974703476995,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.6556390622295662,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.125,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 32,
+      "world_indices": [
+        477,
+        1194,
+        117,
+        1238,
+        56,
+        704,
+        420,
+        475,
+        779,
+        569,
+        1053,
+        205,
+        212,
+        775,
+        1137,
+        1315
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.327819531114783,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.6556390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.202819531114783,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      }
+    },
+    {
+      "size": 16,
+      "case": 33,
+      "world_indices": [
+        1142,
+        1124,
+        1064,
+        353,
+        269,
+        13,
+        691,
+        1060,
+        1211,
+        570,
+        1147,
+        671,
+        7,
+        252,
+        1239,
+        341
+      ],
+      "hidden_position": 5,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.73345859334435,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.728132404704591,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5217822215997985,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 34,
+      "world_indices": [
+        567,
+        989,
+        1111,
+        513,
+        1098,
+        495,
+        195,
+        813,
+        229,
+        240,
+        1163,
+        1260,
+        1277,
+        536,
+        26,
+        884
+      ],
+      "hidden_position": 13,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 3.25,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.9197367178034828,
+        "realized_gain_bits": 0.8300749985576878,
+        "true_world_posterior": 0.1111111111111111
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.6556390622295662,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.16666666666666666
+      }
+    },
+    {
+      "size": 16,
+      "case": 35,
+      "world_indices": [
+        123,
+        265,
+        447,
+        1013,
+        1022,
+        78,
+        137,
+        57,
+        228,
+        550,
+        878,
+        1031,
+        741,
+        124,
+        633,
+        519
+      ],
+      "hidden_position": 2,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 3.077819531114783,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.7806390622295662,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.202819531114783,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 16,
+      "case": 36,
+      "world_indices": [
+        166,
+        238,
+        1202,
+        612,
+        305,
+        496,
+        597,
+        828,
+        969,
+        1085,
+        1251,
+        1269,
+        812,
+        246,
+        974,
+        1196
+      ],
+      "hidden_position": 7,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 3.0306390622295662,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": -30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.3493589323327546,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.7806390622295662,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      }
+    },
+    {
+      "size": 16,
+      "case": 37,
+      "world_indices": [
+        210,
+        811,
+        313,
+        990,
+        387,
+        906,
+        972,
+        863,
+        569,
+        1078,
+        667,
+        306,
+        1124,
+        926,
+        655,
+        379
+      ],
+      "hidden_position": 4,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.9772170014624826,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.9772170014624826,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.2246017527145816,
+        "realized_gain_bits": 1.1926450779423963,
+        "true_world_posterior": 0.14285714285714285
+      }
+    },
+    {
+      "size": 16,
+      "case": 38,
+      "world_indices": [
+        718,
+        1296,
+        652,
+        81,
+        966,
+        599,
+        1112,
+        42,
+        931,
+        394,
+        183,
+        1213,
+        543,
+        1193,
+        802,
+        143
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.6493974703476995,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.25
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.6493974703476995,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.25
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.1467822215997985,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      }
+    },
+    {
+      "size": 16,
+      "case": 39,
+      "world_indices": [
+        593,
+        1135,
+        678,
+        365,
+        759,
+        1091,
+        963,
+        1127,
+        911,
+        984,
+        1258,
+        232,
+        894,
+        1064,
+        663,
+        394
+      ],
+      "hidden_position": 3,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 3.024397470347699,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.936278124459133,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.3522170014624826,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 16,
+      "case": 40,
+      "world_indices": [
+        481,
+        570,
+        1056,
+        1215,
+        1195,
+        358,
+        709,
+        1017,
+        166,
+        585,
+        518,
+        240,
+        234,
+        167,
+        233,
+        1077
+      ],
+      "hidden_position": 13,
+      "agent": {
+        "probe": {
+          "entry": 1,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.899184977130069,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 1.75,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.25,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      }
+    },
+    {
+      "size": 16,
+      "case": 41,
+      "world_indices": [
+        991,
+        484,
+        845,
+        228,
+        533,
+        563,
+        1167,
+        786,
+        574,
+        253,
+        595,
+        233,
+        771,
+        980,
+        544,
+        1133
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.6022170014624826,
+        "realized_gain_bits": 1.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 1.6216407621868578,
+        "realized_gain_bits": 0.5405683813627022,
+        "true_world_posterior": 0.09090909090909091
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.6022170014624826,
+        "realized_gain_bits": 1.6780719051126378,
+        "true_world_posterior": 0.2
+      }
+    },
+    {
+      "size": 16,
+      "case": 42,
+      "world_indices": [
+        1013,
+        340,
+        1145,
+        458,
+        668,
+        1025,
+        793,
+        481,
+        555,
+        1011,
+        1196,
+        447,
+        1022,
+        656,
+        842,
+        1198
+      ],
+      "hidden_position": 10,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.0306390622295662,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.014097655573916,
+        "realized_gain_bits": 0.4150374992788439,
+        "true_world_posterior": 0.08333333333333333
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.3496017527145816,
+        "realized_gain_bits": 1.1926450779423963,
+        "true_world_posterior": 0.14285714285714285
+      }
+    },
+    {
+      "size": 16,
+      "case": 43,
+      "world_indices": [
+        203,
+        1158,
+        54,
+        55,
+        329,
+        43,
+        314,
+        548,
+        373,
+        1284,
+        1184,
+        1250,
+        1126,
+        109,
+        57,
+        1146
+      ],
+      "hidden_position": 4,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.6800365325772657,
+        "realized_gain_bits": 1.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.4197367178034828,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.25
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.6800365325772657,
+        "realized_gain_bits": 1.6780719051126378,
+        "true_world_posterior": 0.2
+      }
+    },
+    {
+      "size": 16,
+      "case": 44,
+      "world_indices": [
+        878,
+        1172,
+        1013,
+        1,
+        409,
+        939,
+        801,
+        712,
+        685,
+        1146,
+        184,
+        1128,
+        641,
+        1203,
+        116,
+        889
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.7806390622295662,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5,
+        "realized_gain_bits": 1.0,
+        "true_world_posterior": 0.125
+      }
+    },
+    {
+      "size": 16,
+      "case": 45,
+      "world_indices": [
+        1132,
+        135,
+        481,
+        1103,
+        289,
+        1305,
+        609,
+        223,
+        448,
+        281,
+        402,
+        1188,
+        400,
+        766,
+        122,
+        948
+      ],
+      "hidden_position": 12,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.9056390622295662,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.0625
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.25,
+        "realized_gain_bits": 3.0,
+        "true_world_posterior": 0.5
+      }
+    },
+    {
+      "size": 16,
+      "case": 46,
+      "world_indices": [
+        525,
+        389,
+        1038,
+        1142,
+        430,
+        221,
+        1169,
+        1279,
+        1179,
+        837,
+        1253,
+        246,
+        226,
+        207,
+        77,
+        236
+      ],
+      "hidden_position": 1,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 3.077819531114783,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.375,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.436278124459133,
+        "realized_gain_bits": 1.415037499278844,
+        "true_world_posterior": 0.16666666666666666
+      }
+    },
+    {
+      "size": 16,
+      "case": 47,
+      "world_indices": [
+        786,
+        176,
+        959,
+        36,
+        761,
+        386,
+        1106,
+        931,
+        951,
+        351,
+        589,
+        657,
+        881,
+        946,
+        583,
+        394
+      ],
+      "hidden_position": 0,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 3.125,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.25
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.0625
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.375,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.25
+      }
+    },
+    {
+      "size": 16,
+      "case": 48,
+      "world_indices": [
+        1120,
+        744,
+        369,
+        409,
+        419,
+        143,
+        197,
+        418,
+        393,
+        1230,
+        489,
+        566,
+        30,
+        596,
+        1058,
+        948
+      ],
+      "hidden_position": 7,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 3.1556390622295662,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      },
+      "random": {
+        "probe": {
+          "entry": 0,
+          "angle": 0.0,
+          "speed": 4.0
+        },
+        "expected_gain_bits": 2.1737949406953985,
+        "realized_gain_bits": 1.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.875,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.25
+      }
+    },
+    {
+      "size": 16,
+      "case": 49,
+      "world_indices": [
+        1280,
+        889,
+        1268,
+        1246,
+        1102,
+        443,
+        893,
+        1245,
+        19,
+        166,
+        825,
+        900,
+        6,
+        107,
+        1226,
+        965
+      ],
+      "hidden_position": 4,
+      "agent": {
+        "probe": {
+          "entry": 2,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 2.6467822215997985,
+        "realized_gain_bits": 4.0,
+        "true_world_posterior": 1.0
+      },
+      "random": {
+        "probe": {
+          "entry": 2,
+          "angle": -30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 1.923794940695398,
+        "realized_gain_bits": 3.9999999999999996,
+        "true_world_posterior": 1.0
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.5550365325772657,
+        "realized_gain_bits": 2.415037499278844,
+        "true_world_posterior": 0.3333333333333333
+      }
+    },
+    {
+      "size": 16,
+      "case": 50,
+      "world_indices": [
+        280,
+        1062,
+        547,
+        330,
+        860,
+        988,
+        1150,
+        193,
+        777,
+        976,
+        918,
+        393,
+        1014,
+        562,
+        883,
+        293
+      ],
+      "hidden_position": 15,
+      "agent": {
+        "probe": {
+          "entry": 0,
+          "angle": 30.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 3.1493974703476995,
+        "realized_gain_bits": 1.6780719051126378,
+        "true_world_posterior": 0.2
+      },
+      "random": {
+        "probe": {
+          "entry": 1,
+          "angle": 0.0,
+          "speed": 3.0
+        },
+        "expected_gain_bits": 0.0,
+        "realized_gain_bits": 0.0,
+        "true_world_posterior": 0.0625
+      },
+      "fixed_first": {
+        "probe": {
+          "entry": 0,
+          "angle": -30.0,
+          "speed": 2.0
+        },
+        "expected_gain_bits": 2.6556390622295662,
+        "realized_gain_bits": 2.0,
+        "true_world_posterior": 0.25
+      }
+    }
+  ],
+  "limitations": [
+    "All cases are internal simulations drawn from the same model family used by the selector; this is not field diagnosis or a human learning study.",
+    "The live learner app currently presents only two-world lessons; larger candidate sets here test the engine, not a deployed learner experience.",
+    "One seeded random probe per case is a limited baseline. The bootstrap intervals describe variability across the sampled cases, not external generalization.",
+    "The expected-information objective uses a noiseless-outcome approximation under the Gaussian sensor model; realized gains use noisy observations."
+  ]
+}
