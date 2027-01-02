@@ -4,8 +4,8 @@ Run with a python that has python-pptx installed:
 
     python slides/build_deck.py
 
-Writes slides/BLACK-BOX-Lab-proposal.pptx. Every number on the slides is
-copied from reports/lab_evaluation.md (seed 2027, 12 two-world cases) or
+Writes slides/BLACK-BOX-Lab-proposal.pptx. Evaluation numbers on the slides
+come from reports/stress_evaluation.md (seed 2027, 150 larger-world cases) or
 from docs/00-BRIEF.md / docs/03-LADDER.md. Screenshots in slides/assets/
 were captured from the live lesson at 1320 px desktop width, seed 0.
 The team name is Barmp; affiliations and individual roles remain placeholders
@@ -355,14 +355,14 @@ notes(s, "Distinctive moment (organizer weight: technical innovation and safety,
 # ---------------------------------------------------------------- slide 6
 s = new_slide()
 band_header(s, "05 · NEW TECHNICAL EVIDENCE",
-            "The selected probe averaged more expected information")
+            "The selector reduced more uncertainty after one noisy test")
 textbox(s, 0.6, 1.56, 11.9, 0.38,
-        [{"runs": [{"text": "Mean expected information gain across 12 synthetic two-world candidate sets",
+        [{"runs": [{"text": "Mean realized information gain · 150 synthetic cases · 50 each with 4, 8 or 16 candidate worlds",
                      "size": 14, "color": MUTED}]}])
 bars = [
-    ("Agent choice", 1.000, ACCENT),
-    ("Seeded random", 0.667, TEAL),
-    ("Fixed first", 0.667, TEAL),
+    ("Agent choice", 2.504, ACCENT),
+    ("Fixed first", 1.801, TEAL),
+    ("Seeded random", 1.521, TEAL),
 ]
 for i, (label, value, color) in enumerate(bars):
     y = 2.22 + i * 1.13
@@ -371,7 +371,7 @@ for i, (label, value, color) in enumerate(bars):
                          "color": TEXT}]}])
     shape(s, 3.15, y, 8.0, 0.62, kind=MSO_SHAPE.RECTANGLE,
           fill=PANEL2, line=None)
-    shape(s, 3.15, y, 8.0 * value, 0.62, kind=MSO_SHAPE.RECTANGLE,
+    shape(s, 3.15, y, 8.0 * value / 3.0, 0.62, kind=MSO_SHAPE.RECTANGLE,
           fill=color, line=None)
     textbox(s, 11.44, y + 0.02, 1.25, 0.55,
             [{"runs": [{"text": f"{value:.3f}", "size": 22,
@@ -379,16 +379,19 @@ for i, (label, value, color) in enumerate(bars):
 shape(s, 0.6, 5.80, 12.1, 0.016, kind=MSO_SHAPE.RECTANGLE,
       fill=BORDER, line=None)
 textbox(s, 0.6, 5.96, 11.9, 0.75,
-        [{"runs": [{"text": "The agent strictly beat each baseline in 4 of 12 cases; "
-                     "the others were ties. These scores do not measure diagnosis or student learning.",
+        [{"runs": [{"text": "The agent beat random in 85 cases, tied in 53 and lost in 12. "
+                     "This tests the engine beyond the live two-world lesson; no student learning was measured.",
                      "size": 13.5, "color": TEXT}]}])
-footer(s, "Seed 2027; best of 27 legal probes versus one seeded random and fixed-first "
-          "probe. Source: reports/lab_evaluation.md.")
-notes(s, "Measured evidence (organizer weights: technical innovation and safety 30%, functionality "
-         "25%). Exact figures from reports/lab_evaluation.md: mean expected information gain agent "
-         "1.000 bits, seeded random 0.667, fixed first 0.667 over 12 seeded two-world candidate "
-         "sets, seed 2027; agent strictly exceeded random in 4/12 and fixed first in 4/12, the "
-         "rest ties. State the synthetic limits every time these numbers are shown.")
+footer(s, "Seed 2027; shared per-case sensor noise; bars use a common 0–3 bit scale. "
+          "Source: reports/stress_evaluation.md.")
+notes(s, "Measured engine evidence, not live lesson or educational impact. Exact figures from "
+         "reports/stress_evaluation.md: 150 seeded synthetic candidate sets, 50 each of size "
+         "4, 8 and 16; one noisy observation after the selected probe. Equal-size pooled mean "
+         "realized gain: agent 2.504, fixed-first 1.801, seeded random 1.521 bits. Paired "
+         "mean difference versus random +0.983 bits; case bootstrap 95% percentile interval "
+         "[+0.792,+1.178], descriptive only. Agent wins 85, ties 53, losses 12 versus random. "
+         "The live learner UI still presents only two-world lessons; all worlds are from the "
+         "same bounded simulator family as the selector. No human outcomes are measured.")
 
 # ---------------------------------------------------------------- slide 7
 s = new_slide()
