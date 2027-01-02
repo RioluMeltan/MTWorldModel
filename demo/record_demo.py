@@ -22,7 +22,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from playwright.sync_api import Page, sync_playwright
+from playwright.sync_api import Error, Page, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTIONS = ROOT / "demo" / "captions.srt"
@@ -49,14 +49,14 @@ td:last-child{text-align:right;font-weight:700;color:#d5f174;font-variant-numeri
 <p class="eyebrow">BLACK BOX Lab · live prototype</p>
 <h1>Choose the next experiment</h1>
 <p class="sub">Adaptive investigation coach · bounded synthetic lesson · recorded at seed 0</p>
-<h2>New Lab evaluation (R-09)</h2>
-<p class="meta">Fixed seed 2027 · 12 synthetic two-world candidate sets</p>
+<h2>Synthetic selector stress check</h2>
+<p class="meta">Fixed seed 2027 · 150 synthetic cases · 4, 8 or 16 candidate worlds</p>
 <table><tbody>
-<tr><td>Agent chosen probe</td><td>1.000 expected bits</td></tr>
-<tr><td>Seeded random probe</td><td>0.667 expected bits</td></tr>
-<tr><td>Fixed-first probe</td><td>0.667 expected bits</td></tr>
+<tr><td>Agent chosen probe</td><td>2.504 realized bits</td></tr>
+<tr><td>Fixed-first probe</td><td>1.801 realized bits</td></tr>
+<tr><td>Seeded random probe</td><td>1.521 realized bits</td></tr>
 </tbody></table>
-<p class="note"><strong>Limits:</strong> internal synthetic comparison; human learning is not measured yet.
+<p class="note"><strong>Limits:</strong> internal engine comparison after one noisy reading; the live UI remains two-world and human learning is not measured.
 The added ambiguity angle is a suggested extension outside the current 27 legal launches.</p>
 </main></body></html>"""
 
@@ -145,7 +145,10 @@ def record(url: str, raw_dir: Path) -> Path:
         raise SystemExit(f"Server not reachable at {url}: {exc}")
 
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        try:
+            browser = playwright.chromium.launch()
+        except Error:
+            browser = playwright.chromium.launch(channel="chrome")
         context = browser.new_context(
             viewport=VIEWPORT,
             record_video_dir=str(raw_dir),

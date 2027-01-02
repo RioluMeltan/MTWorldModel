@@ -24,4 +24,4 @@ The added angle is a verified suggestion, not currently a legal learner action.
 
 7
 00:01:55,000 --> 00:02:20,000
-In 12 synthetic two-world cases, the chosen probe averaged 1.000 expected bits versus 0.667 for a seeded random and fixed-first probe. Human learning is not measured yet.
+In 150 synthetic engine cases, the chosen probe averaged 2.504 realized bits after one noisy reading, versus 1.801 fixed-first and 1.521 seeded random. Human learning is not measured yet.

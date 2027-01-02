@@ -18,7 +18,7 @@ The competition asks for a demo video and accepts an online link. The source rev
 | 0:55–1:10 | Click **Reveal board** and show **Lesson review**. | “The review links the learner’s choice, agent advice and remaining model uncertainty.” | Actual layout and one-step trace appear only after reveal. |
 | 1:10–1:35 | Select **Two boards standard launches cannot separate**, click **Start lesson**, then **Ask the agent**. | “Some candidate boards cannot be separated by any of the 27 standard launches.” | The unresolved message, zero expected gain, and proposed added angle. |
 | 1:35–1:55 | Click **Forecast selected probe**, **Run selected probe**, then **Reveal board**. | “The added angle is a verified suggestion, not currently a legal learner action.” | Candidate bars remain near 50/50; review states the structural limit. |
-| 1:55–2:15 | End on a simple title card or the app with the report caption. | “In 12 synthetic two-world cases, the chosen probe averaged 1.000 expected bits versus 0.667 for a seeded random and fixed-first probe. Human learning is not measured yet.” | Exact R-09 sample, seed and limits from `reports/lab_evaluation.md`. |
+| 1:55–2:20 | End on a simple title card or the app with the report caption. | “In 150 synthetic engine cases, the chosen probe averaged 2.504 realized bits after one noisy reading, versus 1.801 fixed-first and 1.521 seeded random. Human learning is not measured yet.” | Exact R-09 follow-up sample, seed and limits from `reports/stress_evaluation.md`; the live UI remains two-world. |
 
 ## What the recording must communicate
 
@@ -30,4 +30,4 @@ The competition asks for a demo video and accepts an online link. The source rev
 
 ## Review before delivery
 
-Forge recorded a captioned MP4 on its machine; see `demo/README.md`. It has no audio track. Watch the exported video with captions and muted, confirm all text is readable, the two lesson modes are distinguishable, and the final review remains on screen long enough to read. Transfer the file to the lead, then verify the video file or share link from another account/device. The lead supplies the final file or link to the organizer; recording is not submission.
+The current local capture is produced by `demo/record_demo.py` and is documented in `demo/README.md`. It has no audio track. Watch the exported video with captions and muted, confirm all text is readable, the two lesson modes are distinguishable, and the final review remains on screen long enough to read. Verify the video file or share link from another account/device. The lead supplies the final file or link to the organizer; recording is not submission.

@@ -9,7 +9,7 @@ and are burned into a caption strip below the scaled UI. The output has **no aud
 the same sequence at four screenshots per second, places captions in the page, and
 encodes a 30 fps H.264 MP4. Set `NODE_PATH` to a directory containing `playwright`,
 and set `FFMPEG`, `FFPROBE`, and optionally `CHROME_PATH` to local executable paths.
-The current private handoff ZIP includes the fallback recording.
+The current local recording was made with Python Playwright; rebuild the private handoff ZIP after changes.
 
 ## Run
 
@@ -23,8 +23,9 @@ uv run python tools/smoke_lab.py
 In another terminal, install Playwright into the environment if needed, then record:
 
 ```powershell
-uv pip install playwright==1.65.0
-python -m playwright install chromium   # only if no Chromium browser is installed
+python -m pip install playwright
+python -m playwright install ffmpeg      # recording helper
+python -m playwright install chromium    # optional if Chrome is installed
 python demo/record_demo.py
 ```
 
@@ -35,15 +36,15 @@ gitignored `demo-out/` directory.
 ## Verified output
 
 - File: `demo-out/blackbox-lab-demo.mp4` (not committed; gitignored; included in private handoff ZIP)
-- 1920x1080, H.264 video, `yuv420p`, 30 fps, 140.00 s (2:20), 1,214,826 bytes
+- 1920x1080, H.264 video, `yuv420p`, 30 fps, 144.33 s (2:24), 3,731,520 bytes
 - No audio stream (`-an`)
-- Sequence: two separable boards at seed 0 -> agent recommendation with 1.00-bit
-  tie wording -> forecast before observation (90% interval) -> observation with
+- Sequence: two separable boards at seed 0 -> agent recommendation with two
+  scored tied options -> forecast before observation (90% interval) -> observation with
   updated candidate bars -> reveal and lesson review -> ambiguity lesson with
   unresolved warning and suggested added launch `probe(entry=1, angle=-45, speed=2)`
   -> forecast, run, reveal and structural-limit review with 0.00 expected bits ->
-  R-09 closing card (seed 2027, 12 two-world cases, 1.000 vs 0.667 vs 0.667 bits,
-  human learning not measured).
+  stress-check closing card (seed 2027, 150 4/8/16-world cases, 2.504 vs 1.801 vs
+  1.521 realized bits; live UI remains two-world and human learning is unmeasured).
 
 Check with:
 
@@ -51,6 +52,7 @@ Check with:
 ffprobe -v error -show_entries format=duration,size:stream=codec_name,pix_fmt,width,height,r_frame_rate -of default=noprint_wrappers=1 demo-out/blackbox-lab-demo.mp4
 ```
 
-Decoded frame checks at 18, 50, 85, 110 and 130 seconds are in `demo-out/check/`.
-The lead approved this replacement MP4 in chat on 31 December 2026.
+Decoded frame checks at 18, 50, 85, 110 and 130 seconds are in `demo-out/check-next/`.
+The lead approved the earlier replacement MP4 in chat on 31 December 2026; this
+updated recording has not yet received separate lead playback approval.
 Forge's original 145.53-second MP4 remains on its machine and was not transferred.

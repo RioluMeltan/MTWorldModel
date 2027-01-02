@@ -1,4 +1,6 @@
-# R-11 replacement video validation
+# R-11 demo video validation
+
+## 31 December 2026 initial replacement
 
 The original Forge recording could not be transferred from its machine. On 31 December
 2026 UTC, a replacement was captured from the committed live learner app using
@@ -21,7 +23,28 @@ structural limit, and R-09 result card are readable, with matching captions.
 The MP4 extracted from the private handoff ZIP also decoded end to end without
 errors and had the same SHA-256 as the local file.
 
-This capture uses four unique frames per second, so pointer motion is less fluid
-than Forge's original continuous recording. The lead approved this replacement
-video in chat on 31 December 2026. R-11 is accepted; use this MP4 for submission
-unless the lead changes the choice.
+That first capture used four unique frames per second, so pointer motion was less
+fluid than Forge's original continuous recording. The lead approved the first
+replacement in chat on 31 December 2026.
+
+## 2 January 2027 recapture
+
+The live UI gained scored recommended and next-option probes plus uncertainty
+before/after each launch. The proposal and closing card now use the separate
+150-case noisy selector stress check. `demo/record_demo.py` replayed both live
+lesson modes and produced a new continuous Playwright capture in
+`demo-out/blackbox-lab-demo.mp4`. The previous video was replaced locally.
+
+| Check | New result |
+| --- | --- |
+| Container/codec | MP4 / H.264 |
+| Dimensions/pixel format | 1920x1080 / yuv420p |
+| Duration/output rate | 144.33 s / 30 fps |
+| Audio | no audio stream; captions are burned in |
+| File bytes | 3,731,520 |
+| SHA-256 | `843b5bfc707204320fc9750a1f40e052e5ef8cb20f755d36acb2e68245814b6f` |
+
+The full MP4 decoded without errors. Frames at 18, 50, 85, 110 and 130 seconds
+were visually checked for scored advice, forecast and outcome, ambiguity, reveal,
+and the final 150-case card with matching captions. The updated recording still
+needs lead playback approval; the prior approval applied to the earlier MP4.
