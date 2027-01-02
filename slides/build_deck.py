@@ -12,7 +12,10 @@ The team name is Barmp; affiliations and individual roles remain placeholders
 for the lead (see progress/lead.md); never commit private identifiers.
 """
 
+from io import BytesIO
 from pathlib import Path
+
+from PIL import Image, ImageDraw
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -105,13 +108,47 @@ def segment(slide, x1, y1, x2, y2, color=TEAL, width=2):
     return connector
 
 
-def screenshot(slide, filename, l, t, w, h, top, bottom):
+def screenshot(slide, filename, l, t, w, h, top=0, bottom=0, left=0, right=0):
     pic = slide.shapes.add_picture(
         str(ASSETS / filename), Inches(l), Inches(t), width=Inches(w), height=Inches(h)
     )
     pic.crop_top = top
     pic.crop_bottom = bottom
+    pic.crop_left = left
+    pic.crop_right = right
     return pic
+
+
+def screenshot_detail(slide, filename, box, l, t, w, h):
+    """Crop the real UI capture before placing it, preserving readable type."""
+    crop = Image.open(ASSETS / filename).crop(box)
+    stream = BytesIO()
+    crop.save(stream, format="PNG")
+    stream.seek(0)
+    return slide.shapes.add_picture(stream, Inches(l), Inches(t),
+                                    width=Inches(w), height=Inches(h))
+
+
+def cover_art():
+    """Keep the source illustration separate from the editable slide copy."""
+    canvas = Image.open(ASSETS / "cover-concept.png").convert("RGBA")
+    canvas = canvas.resize((1600, 900), Image.Resampling.LANCZOS)
+    veil = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ink = ImageDraw.Draw(veil)
+    stops = [(0, 250), (580, 248), (810, 221), (1090, 120), (1450, 0)]
+    for x in range(canvas.width):
+        for (x0, a0), (x1, a1) in zip(stops, stops[1:]):
+            if x0 <= x <= x1:
+                alpha = int(a0 + (a1 - a0) * (x - x0) / (x1 - x0))
+                break
+        else:
+            alpha = 0
+        ink.line((x, 0, x, 899), fill=(8, 21, 28, alpha))
+    art = Image.alpha_composite(canvas, veil).convert("RGB")
+    stream = BytesIO()
+    art.save(stream, format="PNG", optimize=True)
+    stream.seek(0)
+    return stream
 
 
 def band_header(slide, eyebrow, title):
@@ -132,6 +169,8 @@ def notes(slide, text):
 
 # ---------------------------------------------------------------- slide 1
 s = new_slide()
+s.shapes.add_picture(cover_art(), 0, 0, width=prs.slide_width,
+                     height=prs.slide_height)
 shape(s, 0.0, 0.0, 0.14, 7.5, kind=MSO_SHAPE.RECTANGLE, fill=ACCENT, line=None)
 textbox(s, 0.82, 0.78, 6.0, 0.34,
         [{"runs": [{"text": "HONG KONG AI AGENTS CHALLENGE", "size": 11,
@@ -157,33 +196,12 @@ textbox(s, 0.82, 6.24, 5.85, 0.78, [
                "size": 10.5, "color": MUTED}]},
 ])
 
-# Editable illustration of the sealed synthetic board.
-shape(s, 7.12, 0.72, 5.42, 5.94, fill=PANEL, line=BORDER)
-textbox(s, 7.45, 1.04, 4.75, 0.34,
-        [{"runs": [{"text": "ONE HIDDEN BOARD", "size": 11,
-                     "bold": True, "color": TEAL}]}])
-shape(s, 7.47, 1.48, 4.68, 0.016, kind=MSO_SHAPE.RECTANGLE, fill=BORDER, line=None)
-shape(s, 7.48, 1.80, 4.65, 3.08, fill=BG, line=BORDER)
-for x in (8.10, 9.18, 10.26, 11.34):
-    segment(s, x, 2.08, x, 4.56, BORDER, 0.8)
-for y in (2.42, 3.44, 4.45):
-    segment(s, 7.78, y, 11.82, y, BORDER, 0.8)
-shape(s, 8.10, 3.27, 0.34, 0.34, kind=MSO_SHAPE.OVAL, fill=ACCENT, line=None)
-shape(s, 9.18, 3.27, 0.35, 0.35, kind=MSO_SHAPE.OVAL, fill=TEAL, line=None)
-shape(s, 10.62, 3.20, 0.27, 1.04, kind=MSO_SHAPE.RECTANGLE, fill=PANEL2, line=None)
-segment(s, 8.45, 3.44, 9.12, 3.44, ACCENT, 2.5)
-segment(s, 9.51, 3.44, 10.20, 2.80, ACCENT, 2.5)
-segment(s, 10.20, 2.80, 11.36, 2.80, ACCENT, 2.5)
-shape(s, 11.33, 2.66, 0.28, 0.28, kind=MSO_SHAPE.OVAL, fill=ACCENT, line=None)
-textbox(s, 7.53, 5.14, 4.50, 0.36,
-        [{"runs": [{"text": "Probe  →  observe  →  update", "size": 15,
-                     "bold": True, "color": TEXT}]}])
-textbox(s, 7.53, 5.58, 4.42, 0.72,
-        [{"runs": [{"text": "Illustration of the lesson. The true layout stays sealed until reveal.",
-                     "size": 11.5, "color": MUTED}]}])
+textbox(s, 9.44, 6.73, 3.06, 0.28,
+        [{"runs": [{"text": "Concept illustration", "size": 10,
+                     "color": MUTED}], "align": PP_ALIGN.RIGHT}])
 notes(s, "Title slide. Organizer confirmation: Open Challenge - Student Stream; each member's "
          "active-student eligibility remains to be verified (docs/08-DECISIONS.md D-02). Team name: Barmp; affiliations and individual "
-         "roles are still to be confirmed by the lead. The editable board is an illustration, "
+         "roles are still to be confirmed by the lead. The cover art is an illustration, "
          "not a screenshot or experimental result; never put the application ID or "
          "student documents in the slide.")
 
@@ -231,10 +249,12 @@ notes(s, "Problem and user (organizer requirement: problem, pain point, use case
 # ---------------------------------------------------------------- slide 3
 s = new_slide()
 band_header(s, "02 · LEARNER JOURNEY", "One lesson, from sealed board to review")
-shape(s, 0.6, 1.70, 7.14, 4.92, fill=PANEL, line=BORDER)
-screenshot(s, "06-review.png", 0.74, 1.84, 6.86, 4.43, top=0.30, bottom=0.02)
-textbox(s, 0.76, 6.36, 6.72, 0.3,
-        [{"runs": [{"text": "Live lesson after reveal, seed 0", "size": 10.5, "color": MUTED}]}])
+shape(s, 0.6, 1.70, 6.66, 4.67, fill=PANEL, line=BORDER)
+screenshot_detail(s, "06-review.png", (140, 788, 754, 1244),
+                  0.93, 1.82, 6.0, 4.45)
+textbox(s, 0.76, 6.43, 6.42, 0.3,
+        [{"runs": [{"text": "Live lesson: forecast, observation and review · seed 0",
+                     "size": 10.5, "color": MUTED}]}])
 steps = [
     ("01  Ask or choose", "The agent suggests a legal launch, or the learner chooses one."),
     ("02  Forecast and test", "A saved forecast precedes the noisy reading and belief update."),
@@ -242,12 +262,12 @@ steps = [
 ]
 for i, (lead, body) in enumerate(steps):
     y = 1.87 + 1.55 * i
-    textbox(s, 8.05, y, 4.55, 0.42,
+    textbox(s, 7.65, y, 4.95, 0.42,
             [{"runs": [{"text": lead, "size": 17, "bold": True, "color": ACCENT}]}])
-    textbox(s, 8.05, y + 0.48, 4.5, 0.78,
+    textbox(s, 7.65, y + 0.48, 4.95, 0.78,
             [{"runs": [{"text": body, "size": 13.5, "color": TEXT}]}])
     if i < 2:
-        shape(s, 8.05, y + 1.32, 4.42, 0.016, kind=MSO_SHAPE.RECTANGLE,
+        shape(s, 7.65, y + 1.32, 4.82, 0.016, kind=MSO_SHAPE.RECTANGLE,
               fill=BORDER, line=None)
 footer(s, "Local prototype with no GPU or hosted model. The screenshot shows the live learner "
           "page after explicit reveal.")
@@ -300,11 +320,22 @@ notes(s, "Agent architecture (organizer requirement: technical architecture, cor
 # ---------------------------------------------------------------- slide 5
 s = new_slide()
 band_header(s, "04 · DISTINCTIVE MOMENT", "The agent says when evidence is insufficient")
-shape(s, 0.6, 1.69, 7.03, 4.97, fill=PANEL, line=BORDER)
-screenshot(s, "07-ambiguity.png", 0.74, 1.83, 6.75, 4.48, top=0.25, bottom=0.07)
-textbox(s, 0.76, 6.37, 6.68, 0.24,
-        [{"runs": [{"text": "Live ambiguity lesson after asking the agent",
-                     "size": 10.5, "color": MUTED}]}])
+textbox(s, 0.62, 1.78, 6.76, 0.33,
+        [{"runs": [{"text": "LIVE AGENT RESPONSE", "size": 11,
+                     "bold": True, "color": TEAL}]}])
+shape(s, 0.6, 2.20, 7.03, 2.68, fill=PANEL, line=BORDER)
+screenshot_detail(s, "07-ambiguity.png", (140, 788, 754, 1002),
+                  0.72, 2.32, 6.79, 2.37)
+textbox(s, 0.62, 5.16, 6.88, 0.31,
+        [{"runs": [{"text": "27 standard launches", "size": 13,
+                     "bold": True, "color": TEXT}]}])
+segment(s, 3.46, 5.32, 4.02, 5.32, TEAL, 2)
+textbox(s, 4.14, 5.16, 3.2, 0.31,
+        [{"runs": [{"text": "same result for both boards", "size": 13,
+                     "color": TEAL}]}])
+textbox(s, 0.62, 5.63, 6.88, 0.31,
+        [{"runs": [{"text": "One proposed extra angle  →  different results in the model",
+                     "size": 13, "color": ACCENT}]}])
 textbox(s, 8.0, 1.84, 4.4, 0.82,
         [{"runs": [{"text": "0.00 bits", "size": 35, "bold": True,
                      "color": ACCENT}]}])
