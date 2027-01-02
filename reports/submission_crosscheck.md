@@ -6,7 +6,7 @@ Student Stream eligibility check or submission email.
 
 | Item | Current evidence | Result |
 | --- | --- | --- |
-| Proposal format | `slides/BLACK-BOX-Lab-proposal.pptx` opens in PowerPoint; 8 slides, 210,569 bytes | Within briefing limit of 10 pages / 10 MB |
+| Proposal format | `slides/BLACK-BOX-Lab-proposal.pptx` opens in PowerPoint; 8 slides, 210,250 bytes | Within briefing limit of 10 pages / 10 MB; redesigned pages rendered and inspected 31 December |
 | Human team | Slide 1 and slide 8 explicitly request confirmed names, affiliations and contributions; slide 8 labels AI tools separately from entrants | Lead must fill and approve |
 | Prior/new work | Slide 8 discloses imported MIT engine and new learner layer | Matches `docs/11-BASELINE.md` |
 | Evaluation | Slide 6 and video closing card say 12 synthetic two-world cases, 1.000 vs 0.667 vs 0.667 expected bits | Matches `reports/lab_evaluation.md`; no human-learning claim |

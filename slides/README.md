@@ -7,6 +7,8 @@ Rho creates `outline.md` in R-04 and the deck in R-10.
 - `build_deck.py` — rebuilds the deck; needs any Python with `python-pptx`.
 - `assets/` — screenshots captured from the live lesson (`uv run uvicorn lab.web:app`, seed 0, 1320 px desktop width).
 
+The visual pass uses a native PowerPoint board illustration on the cover, larger crops of the live lesson on slides 3 and 5, an editable bar comparison on slide 6, and simpler layouts across the deck. Rebuild from `build_deck.py` after changing the shared design. The video shows the same live app; its content did not change in this pass.
+
 The organizer confirmed **Barmp** in the **Open Challenge - Student Stream**; the cover now reflects that category. Before export, replace the human-member placeholder on slide 8 and the team line on slide 1 with confirmed names, affiliations and actual contributions. Verify every member's active-student status privately, and check every claim against `reports/lab_evaluation.md` and `docs/11-BASELINE.md`. The lead reviews each factual claim before submission. The briefing allows a PPT/PDF proposal of at most 10 pages and 10 MB; this draft has eight slides. Never add the application ID, student documents or personal contact details.
 
 The named agent seats in `AGENTS.md` are workflow labels, not human entrants. Slide 8 now labels AI tools separately. Editing the PPTX directly is fine for the final human roster; rebuilding with `build_deck.py` afterward will restore its placeholder unless the confirmed text is also added to the source privately.

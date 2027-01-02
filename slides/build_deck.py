@@ -16,7 +16,7 @@ from pathlib import Path
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
@@ -96,6 +96,24 @@ def shape(slide, l, t, w, h, kind=MSO_SHAPE.ROUNDED_RECTANGLE, fill=PANEL,
     return s
 
 
+def segment(slide, x1, y1, x2, y2, color=TEAL, width=2):
+    connector = slide.shapes.add_connector(
+        MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2)
+    )
+    connector.line.color.rgb = RGBColor.from_string(color)
+    connector.line.width = Pt(width)
+    return connector
+
+
+def screenshot(slide, filename, l, t, w, h, top, bottom):
+    pic = slide.shapes.add_picture(
+        str(ASSETS / filename), Inches(l), Inches(t), width=Inches(w), height=Inches(h)
+    )
+    pic.crop_top = top
+    pic.crop_bottom = bottom
+    return pic
+
+
 def band_header(slide, eyebrow, title):
     textbox(slide, 0.6, 0.42, 12.1, 0.3,
             [{"runs": [{"text": eyebrow, "size": 11, "bold": True, "color": TEAL}]}])
@@ -115,51 +133,74 @@ def notes(slide, text):
 # ---------------------------------------------------------------- slide 1
 s = new_slide()
 shape(s, 0.0, 0.0, 0.14, 7.5, kind=MSO_SHAPE.RECTANGLE, fill=ACCENT, line=None)
-textbox(s, 0.85, 0.95, 11.5, 0.3,
-        [{"runs": [{"text": "HONG KONG AI AGENTS CHALLENGE  ·  OPEN CHALLENGE  ·  STUDENT STREAM",
-                     "size": 12, "bold": True, "color": TEAL}]}])
-textbox(s, 0.85, 1.45, 11.5, 1.2,
-        [{"runs": [{"text": "BLACK BOX Lab", "size": 60, "bold": True, "color": TEXT}]}])
-textbox(s, 0.85, 2.78, 11.5, 0.6,
-        [{"runs": [{"text": "Learn to choose the next experiment",
-                     "size": 28, "bold": True, "color": ACCENT}]}])
-textbox(s, 0.85, 3.62, 10.6, 1.6, [
-    {"runs": [{"text": "An adaptive investigation coach. A learner explores a hidden simulated "
-                       "system; the agent recommends the most informative next experiment, "
-                       "forecasts an untried one, and says when the available measurements "
-                       "cannot decide.", "size": 17, "color": MUTED}], "space_after": 0},
+textbox(s, 0.82, 0.78, 6.0, 0.34,
+        [{"runs": [{"text": "HONG KONG AI AGENTS CHALLENGE", "size": 11,
+                     "bold": True, "color": TEAL}]}])
+textbox(s, 0.82, 1.12, 6.0, 0.32,
+        [{"runs": [{"text": "OPEN CHALLENGE  /  STUDENT STREAM", "size": 10.5,
+                     "color": MUTED}]}])
+textbox(s, 0.82, 1.77, 6.0, 1.50,
+        [{"runs": [{"text": "BLACK BOX\nLab", "size": 49,
+                     "bold": True, "color": TEXT}]}])
+textbox(s, 0.82, 3.44, 5.95, 0.72,
+        [{"runs": [{"text": "Choose the next experiment", "size": 25,
+                     "bold": True, "color": ACCENT}]}])
+textbox(s, 0.82, 4.36, 5.75, 1.20,
+        [{"runs": [{"text": "A learner tests a hidden system. The agent recommends a useful "
+                     "measurement and explains when the evidence cannot decide.",
+                     "size": 16.5, "color": MUTED}]}])
+shape(s, 0.82, 6.10, 5.85, 0.016, kind=MSO_SHAPE.RECTANGLE, fill=BORDER, line=None)
+textbox(s, 0.82, 6.24, 5.85, 0.78, [
+    {"runs": [{"text": "Proposal draft  |  Team Barmp", "size": 11.5,
+               "bold": True, "color": TEXT}], "space_after": 4},
+    {"runs": [{"text": "Affiliations and individual roles to be confirmed before export",
+               "size": 10.5, "color": MUTED}]},
 ])
-shape(s, 0.85, 6.15, 11.6, 0.015, kind=MSO_SHAPE.RECTANGLE, fill=BORDER, line=None)
-textbox(s, 0.85, 6.3, 11.6, 0.7, [
-    {"runs": [{"text": "Proposal draft · Submit by 3 January 2027, 11:59 PM HKT",
-               "size": 12, "color": MUTED}], "space_after": 3},
-    {"runs": [{"text": "Team: Barmp · affiliations and individual roles to be confirmed before export",
-               "size": 12, "color": MUTED}]},
-])
+
+# Editable illustration of the sealed synthetic board.
+shape(s, 7.12, 0.72, 5.42, 5.94, fill=PANEL, line=BORDER)
+textbox(s, 7.45, 1.04, 4.75, 0.34,
+        [{"runs": [{"text": "ONE HIDDEN BOARD", "size": 11,
+                     "bold": True, "color": TEAL}]}])
+shape(s, 7.47, 1.48, 4.68, 0.016, kind=MSO_SHAPE.RECTANGLE, fill=BORDER, line=None)
+shape(s, 7.48, 1.80, 4.65, 3.08, fill=BG, line=BORDER)
+for x in (8.10, 9.18, 10.26, 11.34):
+    segment(s, x, 2.08, x, 4.56, BORDER, 0.8)
+for y in (2.42, 3.44, 4.45):
+    segment(s, 7.78, y, 11.82, y, BORDER, 0.8)
+shape(s, 8.10, 3.27, 0.34, 0.34, kind=MSO_SHAPE.OVAL, fill=ACCENT, line=None)
+shape(s, 9.18, 3.27, 0.35, 0.35, kind=MSO_SHAPE.OVAL, fill=TEAL, line=None)
+shape(s, 10.62, 3.20, 0.27, 1.04, kind=MSO_SHAPE.RECTANGLE, fill=PANEL2, line=None)
+segment(s, 8.45, 3.44, 9.12, 3.44, ACCENT, 2.5)
+segment(s, 9.51, 3.44, 10.20, 2.80, ACCENT, 2.5)
+segment(s, 10.20, 2.80, 11.36, 2.80, ACCENT, 2.5)
+shape(s, 11.33, 2.66, 0.28, 0.28, kind=MSO_SHAPE.OVAL, fill=ACCENT, line=None)
+textbox(s, 7.53, 5.14, 4.50, 0.36,
+        [{"runs": [{"text": "Probe  →  observe  →  update", "size": 15,
+                     "bold": True, "color": TEXT}]}])
+textbox(s, 7.53, 5.58, 4.42, 0.72,
+        [{"runs": [{"text": "Illustration of the lesson. The true layout stays sealed until reveal.",
+                     "size": 11.5, "color": MUTED}]}])
 notes(s, "Title slide. Organizer confirmation: Open Challenge - Student Stream; each member's "
          "active-student eligibility remains to be verified (docs/08-DECISIONS.md D-02). Team name: Barmp; affiliations and individual "
-         "roles are still to be confirmed by the lead; never put the application ID or "
+         "roles are still to be confirmed by the lead. The editable board is an illustration, "
+         "not a screenshot or experimental result; never put the application ID or "
          "student documents in the slide.")
 
 # ---------------------------------------------------------------- slide 2
 s = new_slide()
 band_header(s, "01 · PROBLEM AND USER", "The next experiment should separate explanations")
 blocks = [
-    ("Who. ", "Introductory science and engineering students learning how to design an experiment."),
-    ("Task. ", "Given a hidden system and a small set of possible explanations, choose the "
-               "measurement that tells them apart."),
-    ("Pain. ", "In a step-by-step lab exercise, the next measurement can already be prescribed. "
-               "This lesson asks the learner to choose it and shows how much each option is "
-               "expected to reveal."),
-    ("The lesson. ", "One hidden simulated board, two candidate explanations, 27 legal "
-                     "launches. Each learner choice is judged against the explanations that "
-                     "remain possible."),
+    ("Learner  ", "Introductory science and engineering students practising experiment design."),
+    ("Task  ", "Choose a launch that distinguishes two possible explanations for a hidden board."),
+    ("Why  ", "In many exercises the next measurement is prescribed. Here the learner "
+               "makes that choice and sees its expected information value before running it."),
 ]
 paras = []
 for lead, body in blocks:
-    paras.append({"size": 15.5, "space_after": 14, "line_spacing": 1.12, "runs": [
-        {"text": lead, "bold": True, "color": ACCENT, "size": 15.5},
-        {"text": body, "color": TEXT, "size": 15.5},
+    paras.append({"size": 17, "space_after": 26, "line_spacing": 1.13, "runs": [
+        {"text": lead, "bold": True, "color": ACCENT, "size": 17},
+        {"text": body, "color": TEXT, "size": 17},
     ]})
 textbox(s, 0.6, 1.72, 6.45, 5.0, paras)
 
@@ -181,9 +222,8 @@ for i, (num, label) in enumerate(facts):
     textbox(s, 9.2, y + 0.04, 3.3, 0.7,
             [{"runs": [{"text": label, "size": 12.5, "color": MUTED}]}])
 
-footer(s, "Bounded synthetic lesson. It does not diagnose real equipment and does not yet "
-          "establish learning gains. Sources: docs/00-BRIEF.md · bbx/family.py (1 320 worlds) · "
-          "bbx/contracts.py (27 probes).")
+footer(s, "Synthetic lesson; no real-equipment diagnosis or measured learning gain. Counts from "
+          "the imported board family and probe space.")
 notes(s, "Problem and user (organizer requirement: problem, pain point, use case, target user). "
          "Numbers re-derived from the imported engine: enumerate_family() returns 1 320 worlds; "
          "ProbeSpace() returns 27 probes.")
@@ -191,180 +231,135 @@ notes(s, "Problem and user (organizer requirement: problem, pain point, use case
 # ---------------------------------------------------------------- slide 3
 s = new_slide()
 band_header(s, "02 · LEARNER JOURNEY", "One lesson, from sealed board to review")
-pic = s.shapes.add_picture(str(ASSETS / "06-review.png"), Inches(0.6), Inches(1.72), height=Inches(4.9))
-textbox(s, 0.6, 6.7, 4.9, 0.3,
-        [{"runs": [{"text": "Live prototype, seed 0 — lesson review after reveal (screenshot).",
-                     "size": 10, "color": MUTED}]}])
+shape(s, 0.6, 1.70, 7.14, 4.92, fill=PANEL, line=BORDER)
+screenshot(s, "06-review.png", 0.74, 1.84, 6.86, 4.43, top=0.30, bottom=0.02)
+textbox(s, 0.76, 6.36, 6.72, 0.3,
+        [{"runs": [{"text": "Live lesson after reveal, seed 0", "size": 10.5, "color": MUTED}]}])
 steps = [
-    ("1  Start.", " The board is sealed; two candidate explanations begin at 50/50 and 1.00 bit of uncertainty."),
-    ("2  Ask or choose.", " The learner asks the agent for a suggestion, or picks any legal launch themselves."),
-    ("3  Forecast.", " The agent predicts the result of an untried probe; the forecast is saved before it is run."),
-    ("4  Run the probe.", " A noisy reading arrives and the candidate probabilities and uncertainty update."),
-    ("5  Recognise the limit.", " When no legal launch can separate the boards, the agent says so and names the extra measurement that would."),
-    ("6  Reveal and review.", " The layout appears only on the explicit Reveal; the review links the learner's choices, the agent's advice and the remaining uncertainty."),
+    ("01  Ask or choose", "The agent suggests a legal launch, or the learner chooses one."),
+    ("02  Forecast and test", "A saved forecast precedes the noisy reading and belief update."),
+    ("03  Reveal and review", "The hidden board appears only when the learner ends the lesson."),
 ]
-paras = []
-for lead, body in steps:
-    paras.append({"size": 14.5, "space_after": 12, "line_spacing": 1.1, "runs": [
-        {"text": lead, "bold": True, "color": ACCENT, "size": 14.5},
-        {"text": body, "color": TEXT, "size": 14.5},
-    ]})
-textbox(s, 6.0, 1.72, 6.75, 4.9, paras)
-textbox(s, 6.0, 6.62, 6.75, 0.4,
-        [{"runs": [{"text": "Runs locally on a laptop — no GPU, no hosted LLM, no personal data.",
-                     "size": 11.5, "color": MUTED}]}])
+for i, (lead, body) in enumerate(steps):
+    y = 1.87 + 1.55 * i
+    textbox(s, 8.05, y, 4.55, 0.42,
+            [{"runs": [{"text": lead, "size": 17, "bold": True, "color": ACCENT}]}])
+    textbox(s, 8.05, y + 0.48, 4.5, 0.78,
+            [{"runs": [{"text": body, "size": 13.5, "color": TEXT}]}])
+    if i < 2:
+        shape(s, 8.05, y + 1.32, 4.42, 0.016, kind=MSO_SHAPE.RECTANGLE,
+              fill=BORDER, line=None)
+footer(s, "Local prototype with no GPU or hosted model. The screenshot shows the live learner "
+          "page after explicit reveal.")
 notes(s, "Learner journey (organizer requirement: user process, functionality and experience). "
          "Screenshot captured from lab/ui/index.html served by uv run uvicorn lab.web:app on "
          "127.0.0.1:8765, seed 0, standard lesson, after reveal.")
 
 # ---------------------------------------------------------------- slide 4
 s = new_slide()
-band_header(s, "03 · AGENT ARCHITECTURE", "Computed recommendations, not generated guesses")
-
-
-def node(l, t, w, h, head, body, head_color=TEXT, fill=PANEL):
-    shape(s, l, t, w, h, fill=fill, line=BORDER)
-    textbox(s, l + 0.16, t + 0.11, w - 0.32, 0.5,
-            [{"runs": [{"text": head, "size": 12.5, "bold": True, "color": head_color}]}])
-    textbox(s, l + 0.16, t + 0.62, w - 0.32, h - 0.7,
-            [{"runs": [{"text": body, "size": 10, "color": MUTED}], "space_after": 0}])
-
-
-def arrow(l, t, w, h, kind):
-    shape(s, l, t, w, h, kind=kind, fill=TEAL, line=None)
-
-
-rowA_top, rowA_h = 1.68, 1.36
-node(0.6, rowA_top, 3.0, rowA_h, "Belief", "p(world | evidence) over the public candidate family; exact for small sets.")
-arrow(3.72, rowA_top + 0.51, 0.36, 0.34, MSO_SHAPE.RIGHT_ARROW)
-node(4.2, rowA_top, 3.1, rowA_h, "Info-gain selector", "Scores every legal launch by expected uncertainty reduction under the current belief.")
-arrow(7.42, rowA_top + 0.51, 0.36, 0.34, MSO_SHAPE.RIGHT_ARROW)
-node(7.9, rowA_top, 3.2, rowA_h, "Recommendation + reason", "Best probe, runner-up gap, and tie or zero-value wording, all computed.", head_color=ACCENT)
-
-rowB_top = 3.78
-arrow(9.33, rowA_top + rowA_h + 0.06, 0.34, 0.62, MSO_SHAPE.DOWN_ARROW)
-node(7.9, rowB_top, 3.2, 1.22, "Learner decides", "Accepts the agent's suggestion or chooses a different launch.")
-arrow(7.42, rowB_top + 0.44, 0.36, 0.34, MSO_SHAPE.LEFT_ARROW)
-node(0.6, rowB_top, 6.7, 1.22, "Hidden board — simulator",
-     "Holds the true layout and returns a noisy reading [exit_x, exit_speed, flight_time]; the belief updates and the next recommendation is recomputed. The layout is never sent to the learner before the explicit reveal.")
-arrow(1.93, rowA_top + rowA_h + 0.06, 0.34, 0.62, MSO_SHAPE.UP_ARROW)
-
-shape(s, 0.6, 5.32, 2.35, 1.35, fill=PANEL2, line=BORDER)
-textbox(s, 0.78, 5.46, 2.0, 1.1,
-        [{"runs": [{"text": "Lean stack", "size": 12, "bold": True, "color": TEAL}], "space_after": 3},
-         {"runs": [{"text": "Python · numpy · FastAPI · uvicorn. Deterministic; no LLM in the decision loop.",
-                     "size": 10.5, "color": MUTED}]}])
-
-shape(s, 3.15, 5.32, 9.58, 1.35, fill=PANEL, line=BORDER)
-textbox(s, 3.38, 5.46, 9.1, 1.1, [
-    {"runs": [{"text": "Hidden truth stays in the simulator and the server session.", "size": 12.5,
-               "bold": True, "color": ACCENT}], "space_after": 3},
-    {"runs": [{"text": "Every ordinary learner response — state, recommend, predict, probe — carries no "
-                       "hidden-world data; the layout appears only on the explicit reveal call. "
-                       "Checked by the session tests and tools/smoke_lab.py (six pre-reveal payloads).",
-               "size": 10.5, "color": MUTED}]},
-])
+band_header(s, "03 · AGENT ARCHITECTURE", "Each recommendation comes from the current belief")
+nodes = [
+    ("01", "Public candidates", "Possible boards and their current weights"),
+    ("02", "Score probes", "Expected information gain for 27 legal launches"),
+    ("03", "Explain choice", "Best probe, tie and zero-gain wording"),
+    ("04", "Learner acts", "Accept advice or choose another launch"),
+]
+for i, (num, head, body) in enumerate(nodes):
+    x = 0.6 + i * 3.15
+    shape(s, x, 2.02, 2.72, 2.10, fill=PANEL, line=BORDER)
+    textbox(s, x + 0.18, 2.20, 2.30, 0.32,
+            [{"runs": [{"text": num, "size": 13, "bold": True, "color": ACCENT}]}])
+    textbox(s, x + 0.18, 2.68, 2.34, 0.42,
+            [{"runs": [{"text": head, "size": 15.5, "bold": True, "color": TEXT}]}])
+    textbox(s, x + 0.18, 3.19, 2.32, 0.74,
+            [{"runs": [{"text": body, "size": 12.2, "color": MUTED}]}])
+    if i < 3:
+        textbox(s, x + 2.82, 2.83, 0.32, 0.44,
+                [{"runs": [{"text": "→", "size": 22, "bold": True, "color": TEAL}]}])
+segment(s, 11.85, 4.27, 11.85, 4.72, TEAL, 2)
+segment(s, 11.85, 4.72, 1.1, 4.72, TEAL, 2)
+segment(s, 1.1, 4.72, 1.1, 4.27, TEAL, 2)
+textbox(s, 4.3, 4.87, 4.7, 0.34,
+        [{"runs": [{"text": "Reading updates the belief", "size": 13,
+                     "bold": True, "color": TEAL}], "align": PP_ALIGN.CENTER}])
+shape(s, 0.6, 5.42, 12.1, 1.10, fill=PANEL2, line=None)
+textbox(s, 0.85, 5.58, 11.55, 0.28,
+        [{"runs": [{"text": "HIDDEN-STATE BOUNDARY", "size": 11,
+                     "bold": True, "color": ACCENT}]}])
+textbox(s, 0.85, 5.92, 11.5, 0.48,
+        [{"runs": [{"text": "The simulator keeps the true layout. Ordinary responses contain "
+                     "candidates, advice and observations; only Reveal returns the answer.",
+                     "size": 13.5, "color": TEXT}]}])
+footer(s, "Python, numpy and FastAPI. Session tests and HTTP smoke checks covered public "
+          "payloads before reveal.")
 notes(s, "Agent architecture (organizer requirement: technical architecture, core agent workflow, "
          "tool calls, interaction design). The recommendation is computed from the current belief: "
          "expected information gain over the candidate set (R-05). No language model is involved "
-         "in the decision; an optional LLM narration is downstream and removable.")
+         "in the decision. Source: lab/session.py, lab/web.py and tools/smoke_lab.py.")
 
 # ---------------------------------------------------------------- slide 5
 s = new_slide()
-band_header(s, "04 · DISTINCTIVE MOMENT", "The agent knows what it cannot know")
-s.shapes.add_picture(str(ASSETS / "07-ambiguity.png"), Inches(0.6), Inches(1.58), height=Inches(5.32))
-paras = [
-    {"size": 14.5, "space_after": 12, "line_spacing": 1.1, "runs": [
-        {"text": "Two boards, no legal difference. ", "bold": True, "color": ACCENT, "size": 14.5},
-        {"text": "Worlds 193 and 1194 return the same noiseless result for all 27 standard launches.",
-         "size": 14.5, "color": TEXT}]},
-    {"size": 14.5, "space_after": 12, "line_spacing": 1.1, "runs": [
-        {"text": "The agent says so. ", "bold": True, "color": ACCENT, "size": 14.5},
-        {"text": "It reports 0.00 expected bits for every remaining legal test. The UI still "
-                 "highlights a tied legal probe, but explains that standard launches cannot distinguish the boards.",
-         "size": 14.5, "color": TEXT}]},
-    {"size": 14.5, "space_after": 12, "line_spacing": 1.1, "runs": [
-        {"text": "It names the measurement that would. ", "bold": True, "color": ACCENT, "size": 14.5},
-        {"text": "Entry 1, angle −45°, speed 2 — an added angle outside the current 27 legal probes, "
-                 "checked in an independent simulator run (1.00 bit in the noiseless model).",
-         "size": 14.5, "color": TEXT}]},
-    {"size": 14.5, "space_after": 0, "line_spacing": 1.1, "runs": [
-        {"text": "Honesty is the lesson. ", "bold": True, "color": ACCENT, "size": 14.5},
-        {"text": "Learning when evidence is insufficient is the point of the exercise; the unresolved "
-                 "state is shown as a result, not an error.", "size": 14.5, "color": TEXT}]},
-]
-textbox(s, 6.25, 1.72, 6.5, 4.6, paras)
-shape(s, 6.25, 6.35, 6.5, 0.62, fill=PANEL2, line=BORDER)
-textbox(s, 6.45, 6.48, 6.1, 0.4,
-        [{"runs": [{"text": "Screenshot: ambiguity lesson after “Ask the agent”. R-07 acceptance evidence.",
+band_header(s, "04 · DISTINCTIVE MOMENT", "The agent says when evidence is insufficient")
+shape(s, 0.6, 1.69, 7.03, 4.97, fill=PANEL, line=BORDER)
+screenshot(s, "07-ambiguity.png", 0.74, 1.83, 6.75, 4.48, top=0.25, bottom=0.07)
+textbox(s, 0.76, 6.37, 6.68, 0.24,
+        [{"runs": [{"text": "Live ambiguity lesson after asking the agent",
                      "size": 10.5, "color": MUTED}]}])
+textbox(s, 8.0, 1.84, 4.4, 0.82,
+        [{"runs": [{"text": "0.00 bits", "size": 35, "bold": True,
+                     "color": ACCENT}]}])
+textbox(s, 8.0, 2.76, 4.42, 0.82,
+        [{"runs": [{"text": "Expected gain from every remaining legal launch",
+                     "size": 16, "bold": True, "color": TEXT}]}])
+shape(s, 8.0, 3.78, 4.32, 0.016, kind=MSO_SHAPE.RECTANGLE,
+      fill=BORDER, line=None)
+textbox(s, 8.0, 4.04, 4.42, 0.96,
+        [{"runs": [{"text": "Two candidate boards give the same noiseless result "
+                     "for all 27 standard launches.", "size": 15, "color": TEXT}]}])
+textbox(s, 8.0, 5.25, 4.42, 1.13,
+        [{"runs": [{"text": "An added −45° angle separates them in the model. "
+                     "It is a proposed extension, not a current learner action.",
+                     "size": 14, "color": MUTED}]}])
+footer(s, "Worlds 193 and 1194; added probe entry 1, angle −45°, speed 2. "
+          "Verified in the independent simulator check.")
 notes(s, "Distinctive moment (organizer weight: technical innovation and safety, 30%). The "
          "ambiguity pair is structural, not noise: worlds 193 and 1194 coincide on every "
          "standard probe. The suggestion was verified by an independent simulator run (R-07 / "
-         "R-09 report). It is not a legal learner action today.")
+         "R-09 report). It is not a legal learner action today. The UI still highlights a "
+         "tied legal probe while explaining its zero expected gain.")
 
 # ---------------------------------------------------------------- slide 6
 s = new_slide()
-band_header(s, "05 · MEASURED EVIDENCE — NEW FOR THIS ENTRY",
-            "Measured: the agent's probe was the most informative")
-cards = [
-    ("1.000", "bits", "Agent's chosen probe", "mean expected information gain", ACCENT),
-    ("0.667", "bits", "Seeded random probe", "same 12 candidate sets", TEXT),
-    ("0.667", "bits", "Fixed first probe", "same 12 candidate sets", TEXT),
+band_header(s, "05 · NEW TECHNICAL EVIDENCE",
+            "The selected probe averaged more expected information")
+textbox(s, 0.6, 1.56, 11.9, 0.38,
+        [{"runs": [{"text": "Mean expected information gain across 12 synthetic two-world candidate sets",
+                     "size": 14, "color": MUTED}]}])
+bars = [
+    ("Agent choice", 1.000, ACCENT),
+    ("Seeded random", 0.667, TEAL),
+    ("Fixed first", 0.667, TEAL),
 ]
-xs = [0.6, 4.72, 8.84]
-for (num, unit, head, sub, col), x in zip(cards, xs):
-    shape(s, x, 1.62, 3.9, 1.6, fill=PANEL, line=BORDER)
-    textbox(s, x + 0.22, 1.74, 3.5, 0.6,
-            [{"runs": [{"text": num, "size": 34, "bold": True, "color": col},
-                        {"text": " " + unit, "size": 14, "color": MUTED}]}])
-    textbox(s, x + 0.22, 2.38, 3.5, 0.35,
-            [{"runs": [{"text": head, "size": 12.5, "bold": True, "color": TEXT}]}])
-    textbox(s, x + 0.22, 2.68, 3.5, 0.35,
-            [{"runs": [{"text": sub, "size": 10.5, "color": MUTED}]}])
-
-textbox(s, 0.6, 3.32, 12.1, 0.35, [
-    {"runs": [{"text": "Seed 2027 · 12 distinct two-world candidate sets · legal probes only · "
-                        "agent strictly beat random in 4/12 (remaining cases were ties) · "
-                        "command: python -m tools.evaluate_lab",
-               "size": 10.5, "color": MUTED}]}])
-
-checks = [
-    {"runs": [{"text": "Checks that passed", "size": 13.5, "bold": True, "color": ACCENT}], "space_after": 6},
-    {"size": 12.5, "space_after": 6, "runs": [
-        {"text": "Boundary: ", "bold": True, "color": TEXT},
-        {"text": "six pre-reveal payloads carried no hidden layout; the forecast was saved before "
-                 "its observation; the trace appeared only on explicit reveal.", "color": TEXT}]},
-    {"size": 12.5, "space_after": 6, "runs": [
-        {"text": "Ambiguity: ", "bold": True, "color": TEXT},
-        {"text": "worlds 193 and 1194 matched on all 27 noiseless launches; the suggested extra "
-                 "launch separated them in an independent simulator run.", "color": TEXT}]},
-    {"size": 12.5, "space_after": 0, "runs": [
-        {"text": "Comparison: ", "bold": True, "color": TEXT},
-        {"text": "the agent's best of 27 legal probes scored against one seeded random probe and "
-                 "the fixed first probe on the same sets.", "color": TEXT}]},
-]
-limits = [
-    {"runs": [{"text": "What this does not show", "size": 13.5, "bold": True, "color": TEAL}], "space_after": 6},
-    {"size": 12.5, "space_after": 6, "runs": [
-        {"text": "All cases are simulated. ", "bold": True, "color": TEXT},
-        {"text": "No human learning or classroom outcome has been measured.", "color": MUTED}]},
-    {"size": 12.5, "space_after": 6, "runs": [
-        {"text": "Expected information, not diagnosis. ", "bold": True, "color": TEXT},
-        {"text": "The comparison measures expected bits on two-world sets, not diagnosis accuracy "
-                 "or task completion.", "color": MUTED}]},
-    {"size": 12.5, "space_after": 6, "runs": [
-        {"text": "Noiseless ambiguity check. ", "bold": True, "color": TEXT},
-        {"text": "The added launch is a suggestion, not currently a legal learner action.", "color": MUTED}]},
-    {"size": 12.5, "space_after": 0, "runs": [
-        {"text": "Prototype scope. ", "bold": True, "color": TEXT},
-        {"text": "Sessions are in memory and reset with the server.", "color": MUTED}]},
-]
-textbox(s, 0.6, 3.85, 5.95, 2.7, checks)
-textbox(s, 6.75, 3.85, 5.95, 2.7, limits)
-footer(s, "Report: reports/lab_evaluation.md (raw per-case values, script hash and lockfile hash in "
-          "reports/lab_evaluation.json). Earlier BLACK BOX engine results are prior technical work "
-          "and are not used here as evidence of learning.")
+for i, (label, value, color) in enumerate(bars):
+    y = 2.22 + i * 1.13
+    textbox(s, 0.6, y + 0.10, 2.35, 0.44,
+            [{"runs": [{"text": label, "size": 17, "bold": i == 0,
+                         "color": TEXT}]}])
+    shape(s, 3.15, y, 8.0, 0.62, kind=MSO_SHAPE.RECTANGLE,
+          fill=PANEL2, line=None)
+    shape(s, 3.15, y, 8.0 * value, 0.62, kind=MSO_SHAPE.RECTANGLE,
+          fill=color, line=None)
+    textbox(s, 11.44, y + 0.02, 1.25, 0.55,
+            [{"runs": [{"text": f"{value:.3f}", "size": 22,
+                         "bold": True, "color": color}], "align": PP_ALIGN.RIGHT}])
+shape(s, 0.6, 5.80, 12.1, 0.016, kind=MSO_SHAPE.RECTANGLE,
+      fill=BORDER, line=None)
+textbox(s, 0.6, 5.96, 11.9, 0.75,
+        [{"runs": [{"text": "The agent strictly beat each baseline in 4 of 12 cases; "
+                     "the others were ties. These scores do not measure diagnosis or student learning.",
+                     "size": 13.5, "color": TEXT}]}])
+footer(s, "Seed 2027; best of 27 legal probes versus one seeded random and fixed-first "
+          "probe. Source: reports/lab_evaluation.md.")
 notes(s, "Measured evidence (organizer weights: technical innovation and safety 30%, functionality "
          "25%). Exact figures from reports/lab_evaluation.md: mean expected information gain agent "
          "1.000 bits, seeded random 0.667, fixed first 0.667 over 12 seeded two-world candidate "
@@ -374,42 +369,38 @@ notes(s, "Measured evidence (organizer weights: technical innovation and safety 
 # ---------------------------------------------------------------- slide 7
 s = new_slide()
 band_header(s, "06 · VALUE AND DEPLOYMENT PATH",
-            "A teaching aid for experiment design — still a hypothesis")
+            "The product works; learning impact remains to be tested")
 cols = [
-    ("Now", "Working prototype",
-     "A free, offline lesson for one learner: agent advice, forecast, uncertainty and a review, "
-     "on a laptop with no GPU, no hosted model and no personal data.",
-     "Runs today (R-02 to R-09)."),
-    ("Next", "Classroom or lab pilot",
-     "A short session with consenting learners: can they choose the informative probe and explain "
-     "why? Report the sample size, the raw answers and any failures.",
-     "Planned (R-15), after submission."),
-    ("Later", "Authoring and harder lessons",
-     "Teacher-set lesson goals and exported learner links, richer circuit lessons, and coaching "
-     "aimed at a specific learning decision.",
-     "Queued (R-16 to R-18)."),
+    ("NOW", "Working lesson",
+     "A learner chooses a test, sees agent advice, saves a forecast and gets a review.",
+     "Runs locally today"),
+    ("NEXT", "Learner pilot",
+     "Ask consenting learners to select a useful probe and explain their choice.",
+     "Record sample and failures"),
+    ("LATER", "Teacher tools",
+     "Add lesson authoring, shareable links and more difficult candidate systems.",
+     "Only after the pilot"),
 ]
 for i, (tag, head, body, state) in enumerate(cols):
     x = 0.6 + i * 4.12
-    shape(s, x, 1.7, 3.9, 3.5, fill=PANEL, line=BORDER)
-    textbox(s, x + 0.22, 1.86, 3.5, 0.3,
-            [{"runs": [{"text": tag.upper(), "size": 10.5, "bold": True, "color": TEAL}]}])
-    textbox(s, x + 0.22, 2.18, 3.5, 0.4,
-            [{"runs": [{"text": head, "size": 16, "bold": True, "color": ACCENT}]}])
-    textbox(s, x + 0.22, 2.68, 3.5, 1.9,
-            [{"runs": [{"text": body, "size": 12, "color": TEXT}], "line_spacing": 1.12}])
-    textbox(s, x + 0.22, 4.62, 3.5, 0.4,
-            [{"runs": [{"text": state, "size": 10.5, "color": MUTED}]}])
+    shape(s, x, 1.91, 3.76, 0.045, kind=MSO_SHAPE.RECTANGLE,
+          fill=ACCENT if i == 0 else TEAL, line=None)
+    textbox(s, x, 2.19, 3.65, 0.33,
+            [{"runs": [{"text": tag, "size": 11, "bold": True, "color": TEAL}]}])
+    textbox(s, x, 2.66, 3.65, 0.48,
+            [{"runs": [{"text": head, "size": 19, "bold": True, "color": TEXT}]}])
+    textbox(s, x, 3.40, 3.67, 1.38,
+            [{"runs": [{"text": body, "size": 14.5, "color": TEXT}]}])
+    textbox(s, x, 5.10, 3.67, 0.42,
+            [{"runs": [{"text": state, "size": 12.5, "bold": True,
+                         "color": ACCENT if i == 0 else MUTED}]}])
 
-shape(s, 0.6, 5.45, 12.1, 1.25, fill=PANEL2, line=BORDER)
-textbox(s, 0.85, 5.6, 11.6, 0.95, [
-    {"runs": [{"text": "Expected value, stated plainly", "size": 12.5, "bold": True, "color": ACCENT}],
-     "space_after": 3},
-    {"runs": [{"text": "Students who use the lesson practise reading uncertainty and choosing "
-                        "experiments deliberately. No learning gain is claimed before a learner "
-                        "check: the pilot measures whether learners can pick the informative probe "
-                        "and explain why it is informative.", "size": 12, "color": TEXT}], "space_after": 0},
-])
+shape(s, 0.6, 5.94, 12.1, 0.68, fill=PANEL2, line=None)
+textbox(s, 0.83, 6.08, 11.55, 0.44,
+        [{"runs": [{"text": "Pilot question: can students choose an informative probe and explain why?",
+                     "size": 15, "bold": True, "color": TEXT}]}])
+footer(s, "Educational benefit is an intended outcome. No human learning gain or classroom "
+          "outcome has been measured.")
 notes(s, "Value and deployment path (organizer weight: scenario fit 25%, business/social impact "
          "20%). Keep the impact claim a hypothesis: no consenting learner data exists yet. Pilot "
          "design is R-15 in docs/03-LADDER.md.")
@@ -418,66 +409,51 @@ notes(s, "Value and deployment path (organizer weight: scenario fit 25%, busines
 s = new_slide()
 band_header(s, "07 · TEAM, PROVENANCE AND NEXT STEPS",
             "A disclosed prior engine plus a new learner layer")
-tbl_shape = s.shapes.add_table(4, 3, Inches(0.6), Inches(1.72), Inches(7.3), Inches(3.3))
-table = tbl_shape.table
-table.columns[0].width = Inches(2.95)
-table.columns[1].width = Inches(2.55)
-table.columns[2].width = Inches(1.8)
-rows = [
-    ("Component", "Where it comes from", "Status"),
-    ("Board simulator, belief, expected-information selector, identifiability advisor",
-     "MTTWorldModel, commit b81eeae (MIT, pre-existing)", "Reused — prior work"),
-    ("Learner session, grounded advice, forecast, ambiguity guidance, lesson review, evaluation",
-     "This repository, R-02 to R-09", "New for this entry"),
-    ("Educational outcome claim", "None yet", "Unmeasured — pilot planned"),
-]
-for i, row in enumerate(rows):
-    for j, val in enumerate(row):
-        cell = table.cell(i, j)
-        cell.fill.solid()
-        cell.fill.fore_color.rgb = RGBColor.from_string(PANEL if i else PANEL2)
-        cell.margin_left = cell.margin_right = Inches(0.08)
-        cell.margin_top = cell.margin_bottom = Inches(0.05)
-        tf = cell.text_frame
-        tf.word_wrap = True
-        p = tf.paragraphs[0]
-        run = p.add_run()
-        run.text = val
-        run.font.name = FONT
-        run.font.size = Pt(10 if i else 10.5)
-        run.font.bold = (i == 0)
-        run.font.color.rgb = RGBColor.from_string(ACCENT if i == 0 else TEXT if j == 0 else MUTED)
+textbox(s, 0.6, 1.73, 6.70, 0.30,
+        [{"runs": [{"text": "WHAT ALREADY EXISTED", "size": 11,
+                     "bold": True, "color": TEAL}]}])
+textbox(s, 0.6, 2.12, 6.55, 0.46,
+        [{"runs": [{"text": "MIT-licensed BLACK BOX engine", "size": 19,
+                     "bold": True, "color": TEXT}]}])
+textbox(s, 0.6, 2.63, 6.60, 0.76,
+        [{"runs": [{"text": "Board simulator, belief update, probe selector and "
+                     "identifiability advisor from MTTWorldModel, commit b81eeae.",
+                     "size": 14, "color": MUTED}]}])
+shape(s, 0.6, 3.54, 6.62, 0.016, kind=MSO_SHAPE.RECTANGLE,
+      fill=BORDER, line=None)
+textbox(s, 0.6, 3.82, 6.70, 0.30,
+        [{"runs": [{"text": "WHAT THIS ENTRY ADDS", "size": 11,
+                     "bold": True, "color": ACCENT}]}])
+textbox(s, 0.6, 4.23, 6.58, 0.44,
+        [{"runs": [{"text": "The learner-facing Lab", "size": 19,
+                     "bold": True, "color": TEXT}]}])
+textbox(s, 0.6, 4.73, 6.60, 0.88,
+        [{"runs": [{"text": "Live session, grounded advice, prospective forecast, "
+                     "ambiguity guidance, review and a new synthetic evaluation.",
+                     "size": 14, "color": MUTED}]}])
+textbox(s, 0.6, 5.88, 6.58, 0.48,
+        [{"runs": [{"text": "Educational outcomes remain unmeasured; a pilot is planned.",
+                     "size": 13.5, "color": TEAL}]}])
 
-textbox(s, 8.25, 1.72, 4.45, 0.3,
-        [{"runs": [{"text": "TEAM BARMP — HUMAN MEMBERS", "size": 10.5, "bold": True, "color": TEAL}]}])
-team = [
-    {"size": 12, "space_after": 10, "runs": [
-        {"text": "Lead to insert each human member's name, affiliation and actual contribution before submission.",
-         "color": TEXT}]},
-    {"size": 11.5, "space_after": 10, "runs": [
-        {"text": "Verify Student Stream eligibility privately for everyone listed.",
-         "color": TEXT}]},
-    {"size": 10.5, "space_after": 0, "runs": [
-        {"text": "AI tools used: Codex, OpenCode and DeepSeek. Agent seat aliases are workflow labels, not entrants.",
-         "color": MUTED, "italic": True}]},
-]
-textbox(s, 8.25, 2.05, 4.45, 2.6, team)
-textbox(s, 8.25, 4.72, 4.45, 0.3,
-        [{"runs": [{"text": "RESOURCES", "size": 10.5, "bold": True, "color": TEAL}]}])
-textbox(s, 8.25, 5.02, 4.45, 1.2, [
-    {"size": 11.5, "space_after": 4, "runs": [
-        {"text": "Python, numpy, FastAPI, uvicorn; MIT licence; no GPU, no hosted LLM, no personal "
-                 "learner data.", "color": TEXT}]},
-    {"size": 11.5, "runs": [{"text": "github.com/RioluMeltan/MTWorldModel", "color": TEAL}]},
-])
-
-shape(s, 0.6, 5.35, 7.3, 1.35, fill=PANEL2, line=BORDER)
-textbox(s, 0.85, 5.5, 6.9, 1.05, [
-    {"runs": [{"text": "Next steps", "size": 12.5, "bold": True, "color": ACCENT}], "space_after": 3},
-    {"runs": [{"text": "Captioned live demo recorded · fresh-clone checks passed · lead to review "
-                        "claims and submit by 3 January 2027.",
-               "size": 11.5, "color": TEXT}]},
-])
+shape(s, 7.64, 1.70, 5.06, 4.93, fill=PANEL, line=BORDER)
+textbox(s, 7.93, 1.99, 4.46, 0.31,
+        [{"runs": [{"text": "TEAM BARMP — HUMAN MEMBERS", "size": 11,
+                     "bold": True, "color": TEAL}]}])
+textbox(s, 7.93, 2.46, 4.46, 1.31,
+        [{"runs": [{"text": "Lead to insert each member's name, affiliation "
+                     "and actual contribution before submission.",
+                     "size": 17.5, "bold": True, "color": TEXT}]}])
+shape(s, 7.93, 4.03, 4.42, 0.016, kind=MSO_SHAPE.RECTANGLE,
+      fill=BORDER, line=None)
+textbox(s, 7.93, 4.29, 4.42, 0.78,
+        [{"runs": [{"text": "Verify Student Stream eligibility privately "
+                     "for everyone listed.", "size": 13.5, "color": MUTED}]}])
+textbox(s, 7.93, 5.34, 4.42, 1.03,
+        [{"runs": [{"text": "AI tools: Codex, OpenCode and DeepSeek. Agent seat "
+                     "aliases are workflow labels, not entrants.",
+                     "size": 11.5, "italic": True, "color": MUTED}]}])
+footer(s, "Repository: github.com/RioluMeltan/MTWorldModel. Submission deadline: "
+          "3 January 2027, 11:59 PM HKT.")
 notes(s, "Team, provenance and next steps (organizer requirement: team roles, originality and "
          "resource disclosure, previous work, supporting links). Disclose the reused MTTWorldModel "
          "engine explicitly — it predates this competition. Team name is Barmp; replace the "
