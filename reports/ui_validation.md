@@ -30,3 +30,9 @@ The full before/after series is in [`ui-validation-before/`](ui-validation-befor
 | Desktop review | [1280 px separable review](ui-validation-before/ui-1280-standard-review.png) | [1280 px separable review](ui-1280-standard-review.png) |
 
 The desktop images were pixel-identical before and after. Mobile differences were limited to the current button focus ring after browser automation, with unchanged content and layout. Fresh `slides/assets/` captures show the current visible UI; slides 3 and 5 were visually checked after the deck rebuild.
+
+## 2 January follow-up — scored advice and uncertainty change
+
+The lead requested another product pass. The advice panel now shows the suggested legal launch and next option with their computed expected-information scores and reason. After a probe, the outcome says how model uncertainty changed. The review uses the singular “launch” when one test was run. The inference logic and API responses did not change.
+
+Ran `python -m pytest tests/test_lab_session.py -q` (7 passed) and `python tools/smoke_lab.py` (passed against the local server). A new Chrome walkthrough at 375 and 1280 px in both modes reached advice, forecast, observation and reveal. Each advice panel had two score rows; the separable fixture showed 1.00-bit tied options, and the ambiguous fixture showed 0.00-bit tied options. All four paths had no page error or horizontal overflow. The screenshots are [mobile separable](ui-375-standard-advice.png), [mobile ambiguous](ui-375-ambiguity-advice.png), [desktop separable](ui-1280-standard-advice.png) and [desktop ambiguous](ui-1280-ambiguity-advice.png). These are functional checks; no student learning outcome was measured. The eight proposal screenshots were refreshed via `slides/capture_assets.py`, and slides 3 and 5 were rendered in PowerPoint after the rebuild. The prior MP4 needs recapture to show this visible change.

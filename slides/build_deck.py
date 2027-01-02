@@ -323,19 +323,12 @@ band_header(s, "04 · DISTINCTIVE MOMENT", "The agent says when evidence is insu
 textbox(s, 0.62, 1.78, 6.76, 0.33,
         [{"runs": [{"text": "LIVE AGENT RESPONSE", "size": 11,
                      "bold": True, "color": TEAL}]}])
-shape(s, 0.6, 2.20, 7.03, 2.68, fill=PANEL, line=BORDER)
-screenshot_detail(s, "07-ambiguity.png", (140, 788, 754, 1002),
-                  0.72, 2.32, 6.79, 2.37)
-textbox(s, 0.62, 5.16, 6.88, 0.31,
-        [{"runs": [{"text": "27 standard launches", "size": 13,
-                     "bold": True, "color": TEXT}]}])
-segment(s, 3.46, 5.32, 4.02, 5.32, TEAL, 2)
-textbox(s, 4.14, 5.16, 3.2, 0.31,
-        [{"runs": [{"text": "same result for both boards", "size": 13,
-                     "color": TEAL}]}])
-textbox(s, 0.62, 5.63, 6.88, 0.31,
-        [{"runs": [{"text": "One proposed extra angle  →  different results in the model",
-                     "size": 13, "color": ACCENT}]}])
+shape(s, 0.6, 2.20, 7.03, 3.90, fill=PANEL, line=BORDER)
+screenshot_detail(s, "07-ambiguity.png", (140, 788, 754, 1117),
+                  0.72, 2.32, 6.79, 3.63)
+textbox(s, 0.76, 6.19, 6.75, 0.31,
+        [{"runs": [{"text": "Live lesson: tied zero-gain choices and an honest limit",
+                     "size": 10.5, "color": MUTED}]}])
 textbox(s, 8.0, 1.84, 4.4, 0.82,
         [{"runs": [{"text": "0.00 bits", "size": 35, "bold": True,
                      "color": ACCENT}]}])
